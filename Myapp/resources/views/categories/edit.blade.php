@@ -1,17 +1,17 @@
 @extends('layouts.default-layout.master')
 
-@section('title', 'Edit Category')
+@section('title', __('app.edit_category'))
 
 @section('content')
 <div class="container-fluid">
     <div class="page-header">
         <div class="row">
             <div class="col-sm-6">
-                <h3>Edit Category</h3>
+                <h3>{{ __('app.edit_category') }}</h3>
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('categories.index') }}">Categories</a></li>
-                    <li class="breadcrumb-item active">Edit</li>
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('app.dashboard') }}</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('categories.index') }}">{{ __('app.categories') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('app.edit') }}</li>
                 </ol>
             </div>
         </div>
@@ -21,7 +21,7 @@
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    <h5>Edit: {{ $category->name }}</h5>
+                    <h5>{{ __('app.edit') }}: {{ $category->name }}</h5>
                 </div>
                 <div class="card-body">
                     <form action="{{ route('categories.update', $category) }}" method="POST">
@@ -29,7 +29,7 @@
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label class="form-label">Name <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('app.type_name') }} <span class="text-danger">*</span></label>
                             <input type="text" name="name"
                                    class="form-control @error('name') is-invalid @enderror"
                                    value="{{ old('name', $category->name) }}">
@@ -39,7 +39,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Description</label>
+                            <label class="form-label">{{ __('app.description') }}</label>
                             <textarea name="description" rows="3"
                                       class="form-control @error('description') is-invalid @enderror">{{ old('description', $category->description) }}</textarea>
                             @error('description')
@@ -48,11 +48,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('app.status') }} <span class="text-danger">*</span></label>
                             <select name="status"
                                     class="form-select @error('status') is-invalid @enderror">
-                                <option value="1"   {{ old('status', $category->status) == '1'   ? 'selected' : '' }}>Active</option>
-                                <option value="0" {{ old('status', $category->status) == '0' ? 'selected' : '' }}>Inactive</option>
+                                <option value="1" {{ old('status', $category->status) == '1' ? 'selected' : '' }}>{{ __('app.active') }}</option>
+                                <option value="0" {{ old('status', $category->status) == '0' ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
                             </select>
                             @error('status')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -60,8 +60,8 @@
                         </div>
 
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-warning">Update</button>
-                            <a href="{{ route('categories.index') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-warning">{{ __('app.update') }}</button>
+                            <a href="{{ route('categories.index') }}" class="btn btn-secondary">{{ __('app.cancel') }}</a>
                         </div>
 
                     </form>

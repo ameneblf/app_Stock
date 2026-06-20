@@ -13,6 +13,12 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/lang/{locale}', function ($locale) {
+        if (in_array($locale, ['en', 'fr', 'ar'])) {
+            session(['locale' => $locale]);
+        }
+        return back();
+    })->name('lang.switch');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -31,4 +37,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

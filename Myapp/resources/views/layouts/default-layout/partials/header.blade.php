@@ -86,6 +86,38 @@
         <li>
             <div class="mode"><i class="fa fa-moon-o"></i></div>
         </li>
+        <li class="onhover-dropdown">
+          <div class="d-flex align-items-center" style="cursor:pointer; gap:6px;">
+              <i data-feather="globe"></i>
+              <span class="f-w-600">{{ strtoupper(app()->getLocale()) }}</span>
+          </div>
+          <ul class="profile-dropdown onhover-show-div">
+              <li>
+                  <a href="{{ route('lang.switch', 'en') }}" class="d-flex align-items-center justify-content-between">
+                      <span>🇬🇧 English</span>
+                      @if(app()->getLocale() == 'en')
+                          <i data-feather="check" class="font-primary" style="width:16px;height:16px;"></i>
+                      @endif
+                  </a>
+              </li>
+              <li>
+                  <a href="{{ route('lang.switch', 'fr') }}" class="d-flex align-items-center justify-content-between">
+                      <span>🇫🇷 Français</span>
+                      @if(app()->getLocale() == 'fr')
+                          <i data-feather="check" class="font-primary" style="width:16px;height:16px;"></i>
+                      @endif
+                  </a>
+              </li>
+              <li>
+                  <a href="{{ route('lang.switch', 'ar') }}" class="d-flex align-items-center justify-content-between">
+                      <span>🇲🇦 العربية</span>
+                      @if(app()->getLocale() == 'ar')
+                          <i data-feather="check" class="font-primary" style="width:16px;height:16px;"></i>
+                      @endif
+                  </a>
+              </li>
+          </ul>
+      </li>
         <li class="onhover-dropdown p-0">
           <form method="POST" action="{{ route('logout') }}">
               @csrf

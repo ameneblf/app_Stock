@@ -10,7 +10,7 @@
                     {{-- Dashboard --}}
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ routeActive('dashboard') }}" href="{{ route('dashboard') }}">
-                            <i data-feather="home"></i><span>Dashboard</span>
+                            <i data-feather="home"></i><span>{{ __('app.dashboard') }}</span>
                         </a>
                     </li>
 
@@ -18,7 +18,7 @@
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['categories.index','categories.create','categories.edit']) ? 'active' : '' }}"
                            href="{{ route('categories.index') }}">
-                            <i data-feather="tag"></i><span>Categories</span>
+                            <i data-feather="tag"></i><span>{{ __('app.categories') }}</span>
                         </a>
                     </li>
 
@@ -26,7 +26,7 @@
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['products.index','products.create','products.edit']) ? 'active' : '' }}"
                            href="{{ route('products.index') }}">
-                            <i data-feather="box"></i><span>Products</span>
+                            <i data-feather="box"></i><span>{{ __('app.products') }}</span>
                         </a>
                     </li>
 
@@ -34,25 +34,25 @@
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history']) ? 'active' : '' }}"
                            href="javascript:void(0)">
-                            <i data-feather="package"></i><span>Stock Management</span>
+                            <i data-feather="package"></i><span>{{ __('app.stock_management') }}</span>
                         </a>
                         <ul class="nav-submenu menu-content" style="display: {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history']) ? 'block' : 'none' }};">
                             <li>
                                 <a href="{{ route('stock.in') }}"
                                    class="{{ Route::currentRouteName() == 'stock.in' ? 'active' : '' }}">
-                                    <i data-feather="arrow-down-circle"></i> Stock In
+                                    <i data-feather="arrow-down-circle"></i> {{ __('app.stock_in') }}
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ route('stock.out') }}"
                                    class="{{ Route::currentRouteName() == 'stock.out' ? 'active' : '' }}">
-                                    <i data-feather="arrow-up-circle"></i> Stock Out
+                                    <i data-feather="arrow-up-circle"></i> {{ __('app.stock_out') }}
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ route('stock.history') }}"
                                    class="{{ Route::currentRouteName() == 'stock.history' ? 'active' : '' }}">
-                                    <i data-feather="clock"></i> History
+                                    <i data-feather="clock"></i> {{ __('app.history') }}
                                 </a>
                             </li>
                         </ul>
@@ -62,13 +62,13 @@
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['users.index','users.create','users.edit']) ? 'active' : '' }}"
                            href="javascript:void(0)">
-                            <i data-feather="settings"></i><span>Administration</span>
+                            <i data-feather="settings"></i><span>{{ __('app.administration') }}</span>
                         </a>
                         <ul class="nav-submenu menu-content" style="display: {{ in_array(Route::currentRouteName(), ['users.index','users.create','users.edit']) ? 'block' : 'none' }};">
                             <li>
                                 <a href="{{ route('users.index') }}"
                                    class="{{ in_array(Route::currentRouteName(), ['users.index','users.create','users.edit']) ? 'active' : '' }}">
-                                    <i data-feather="users"></i> Users
+                                    <i data-feather="users"></i> {{ __('app.users') }}
                                 </a>
                             </li>
                         </ul>

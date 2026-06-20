@@ -49,7 +49,7 @@
                                     <th>Image</th>
                                     <th>Reference</th>
                                     <th>Name</th>
-                                    <th>Category</th>
+                                    <th>Type</th>
                                     <th>Quantity</th>
                                     <th>Min Qty</th>
                                     <th>Status</th>
