@@ -1,8 +1,18 @@
 <div class="page-main-header">
   <div class="main-header-right row m-0">
     <div class="main-header-left">
-      <div class="logo-wrapper"><a href="{{ route('dashboard') }}"><img class="img-fluid" src="{{asset('assets/images/logo/logo.png')}}" alt=""></a></div>
-      <div class="dark-logo-wrapper"><a href="{{ route('dashboard') }}"><img class="img-fluid" src="{{asset('assets/images/logo/dark-logo.png')}}" alt=""></a></div>
+        <div class="main-header-left p-0">
+  <div class="logo-wrapper">
+    <a href="{{ route('dashboard') }}">
+      <span class="riad-stone-logo">RIAD STONE</span>
+    </a>
+  </div>
+  <div class="dark-logo-wrapper">
+    <a href="{{ route('dashboard') }}">
+      <span class="riad-stone-logo">RIAD STONE</span>
+    </a>
+  </div>
+</div>
       <div class="toggle-sidebar"><i class="status_toggle middle" data-feather="align-center" id="sidebar-toggle">    </i></div>
     </div>
     <div class="left-menu-header col">
@@ -103,12 +113,29 @@
           </ul>
       </li>
         <li class="onhover-dropdown p-0">
-          <form method="POST" action="{{ route('logout') }}">
-              @csrf
-              <button type="submit" class="btn btn-primary-light">
-                  <i data-feather="log-out"></i> {{ __('app.logout') }}
-              </button>
-          </form>
+          <div class="d-flex align-items-center" style="cursor:pointer; gap:8px;">
+              <img class="img-fluid rounded-circle" style="width:32px;height:32px;object-fit:cover;"
+                   src="{{ auth()->user()->avatar ? asset('storage/'.auth()->user()->avatar) : asset('assets/images/user/7.jpg') }}"
+                   alt="{{ auth()->user()->name }}" />
+              <span class="f-w-600">{{ auth()->user()->name }}</span>
+          </div>
+          <ul class="profile-dropdown onhover-show-div">
+              <li>
+                  <a href="{{ route('profile.edit') }}" class="d-flex align-items-center" style="gap:8px;">
+                      <i data-feather="user" style="width:16px;height:16px;"></i>
+                      <span class="f-12">{{ __('app.profile') }}</span>
+                  </a>
+              </li>
+              <li>
+                  <a href="#" onclick="event.preventDefault(); document.getElementById('header-logout-form').submit();" class="d-flex align-items-center" style="gap:8px;">
+                      <i data-feather="log-out" style="width:16px;height:16px;"></i>
+                      <span class="f-12">{{ __('app.logout') }}</span>
+                  </a>
+                  <form id="header-logout-form" method="POST" action="{{ route('logout') }}" class="d-none">
+                      @csrf
+                  </form>
+              </li>
+          </ul>
         </li>
       </ul>
     </div>

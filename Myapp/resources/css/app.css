@@ -26,3 +26,23 @@
     background-color: rgba(13, 202, 240, 0.15) !important;
     color: #0dcaf0 !important;
 }
+
+.riad-stone-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: #2c2c2c;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.riad-stone-logo::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background-color: #b08d57;
+    margin-top: 4px;
+    border-radius: 2px;
+}
