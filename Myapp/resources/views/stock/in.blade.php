@@ -31,7 +31,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('stock.in.store') }}" method="POST">
+                    <form action="{{ route('stock.in.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-3">
