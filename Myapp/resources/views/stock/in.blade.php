@@ -50,15 +50,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">{{ __('app.bon_entree') }}</label>
-                            <input type="text" name="bon_number"
-                                class="form-control @error('bon_number') is-invalid @enderror"
-                                value="{{ old('bon_number') }}">
-                            @error('bon_number')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                        
 
                         <div class="mb-3">
                             <label class="form-label">Quantity <span class="text-danger">*</span></label>

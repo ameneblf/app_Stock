@@ -69,19 +69,19 @@
                                     </td>
                                     <td>
                                         <a href="{{ route('users.edit', $user) }}"
-                                           class="btn btn-warning btn-xs">
-                                            <i class="fa fa-pencil"></i> {{ __('app.edit') }}
+                                        class="btn btn-warning btn">
+                                            <i class="fa fa-pencil"></i> 
                                         </a>
                                         @if(auth()->id() !== $user->id)
-                                        <form action="{{ route('users.destroy', $user) }}"
-                                              method="POST" class="d-inline"
-                                              onsubmit="return confirm('{{ __('app.confirm_delete') }}')">
+                                        <form id="delete-form-{{ $user->id }}"
+                                            action="{{ route('users.destroy', $user) }}"
+                                            method="POST" class="d-none">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-danger btn-xs">
-                                                <i class="fa fa-trash"></i> {{ __('app.delete') }}
-                                            </button>
                                         </form>
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="confirmDelete({{ $user->id }})">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
                                         @endif
                                     </td>
                                 </tr>
@@ -91,16 +91,7 @@
                                 </tr>
                                 @endforelse
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>#</th>
-                                    <th>{{ __('app.name') }}</th>
-                                    <th>{{ __('app.email') }}</th>
-                                    <th>{{ __('app.role') }}</th>
-                                    <th>{{ __('app.status') }}</th>
-                                    <th>{{ __('app.actions') }}</th>
-                                </tr>
-                            </tfoot>
+                            
                         </table>
                     </div>
 
@@ -120,6 +111,8 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
+
 <script>
     $(document).ready(function() {
         $('#users-table').DataTable({
@@ -130,6 +123,23 @@
                 { orderable: false, targets: 5 }
             ]
         });
+        
     });
+    function confirmDelete(id) {
+            swal({
+                title: '{{ __('app.confirm_delete_title') }}',
+                text: '{{ __('app.confirm_delete_text') }}',
+                icon: 'warning',
+                buttons: {
+                    cancel: '{{ __('app.cancel') }}',
+                    confirm: '{{ __('app.yes_delete') }}'
+                },
+                dangerMode: true,
+            }).then((willDelete) => {
+                if (willDelete) {
+                    document.getElementById('delete-form-' + id).submit();
+                }
+            });
+        }
 </script>
 @endpush
