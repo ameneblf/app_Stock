@@ -124,5 +124,10 @@ return [
     'width'  => 'العرض',
     'image_bon_entree' => 'صورة سند الإدخال',
     'image_bon_sortie' => 'صورة سند الإخراج',
+    'login'             => 'تسجيل الدخول',
+    'welcome_back'       => 'مرحباً بعودتك! سجّل الدخول إلى حسابك.',
+    'remember_password'  => 'تذكرني',
+    'forgot_password'    => 'نسيت كلمة المرور؟',
+    'sign_in'            => 'تسجيل الدخول',
 
 ];

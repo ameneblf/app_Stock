@@ -1,7 +1,7 @@
 @extends('admin.authentication.master')
 
 @section('title')
-    Login
+    {{ __('app.login') }}
 @endsection
 
 @section('content')
@@ -18,15 +18,15 @@
                     <form class="theme-form login-form" method="POST" action="{{ route('login') }}">
                         @csrf
 
-                        <h4>Login</h4>
-                        <h6>Welcome back! Log in to your account.</h6>
+                        <h4>{{ __('app.login') }}</h4>
+                        <h6>{{ __('app.welcome_back') }}</h6>
 
                         @if(session('status'))
                             <div class="alert alert-success mb-3">{{ session('status') }}</div>
                         @endif
 
                         <div class="form-group">
-                            <label>Email Address</label>
+                            <label>{{ __('app.email') }}</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="icon-email"></i></span>
                                 <input class="form-control @error('email') is-invalid @enderror"
@@ -41,7 +41,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Password</label>
+                            <label>{{ __('app.password') }}</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="icon-lock"></i></span>
                                 <input class="form-control @error('password') is-invalid @enderror"
@@ -58,15 +58,15 @@
                         <div class="form-group">
                             <div class="checkbox">
                                 <input id="checkbox1" type="checkbox" name="remember" />
-                                <label class="text-muted" for="checkbox1">Remember password</label>
+                                <label class="text-muted" for="checkbox1">{{ __('app.remember_password') }}</label>
                             </div>
                             @if(Route::has('password.request'))
-                                <a class="link" href="{{ route('password.request') }}">Forgot password?</a>
+                                <a class="link" href="{{ route('password.request') }}">{{ __('app.forgot_password') }}</a>
                             @endif
                         </div>
 
                         <div class="form-group">
-                            <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+                            <button class="btn btn-primary btn-block" type="submit">{{ __('app.sign_in') }}</button>
                         </div>
 
                     </form>

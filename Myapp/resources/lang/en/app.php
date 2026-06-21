@@ -124,5 +124,10 @@ return [
     'width'  => 'Width',
     'image_bon_entree' => 'Bon Entrée Image',
     'image_bon_sortie' => 'Bon Sortie Image',
+    'login'             => 'Login',
+    'welcome_back'       => 'Welcome back! Log in to your account.',
+    'remember_password'  => 'Remember password',
+    'forgot_password'    => 'Forgot password?',
+    'sign_in'            => 'Sign in',
 
 ];

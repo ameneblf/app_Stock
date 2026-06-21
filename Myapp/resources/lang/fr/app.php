@@ -124,5 +124,10 @@ return [
     'width'  => 'Largeur',
     'image_bon_entree' => 'Image Bon Entrée',
     'image_bon_sortie' => 'Image Bon Sortie',
+    'login'             => 'Connexion',
+'welcome_back'       => 'Bon retour ! Connectez-vous à votre compte.',
+'remember_password'  => 'Se souvenir du mot de passe',
+'forgot_password'    => 'Mot de passe oublié ?',
+'sign_in'            => 'Se connecter',
 
 ];

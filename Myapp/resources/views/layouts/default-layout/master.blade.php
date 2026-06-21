@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,8 +18,7 @@
     <!-- Font Awesome-->
     @includeIf('layouts.default-layout.partials.css')
   </head>
-  <body>
-    <!-- Loader starts-->
+<body class="{{ app()->getLocale() === 'ar' ? 'rtl' : '' }}">    <!-- Loader starts-->
     <div class="loader-wrapper">
       <div class="theme-loader"></div>
     </div>
