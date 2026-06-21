@@ -92,15 +92,17 @@
                                            class="btn btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form action="{{ route('products.destroy', $product) }}"
-                                              method="POST" class="d-inline"
-                                              onsubmit="return confirm('{{ __('app.confirm_delete') }}')">
+                                        
+                                        <form id="delete-form-{{ $product->id }}"
+                                            action="{{ route('products.destroy', $product) }}"
+                                            method="POST" class="d-none">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-danger">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
                                         </form>
+
+                                        <button type="button" class="btn btn-danger" onclick="confirmDelete({{ $product->id }})">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
                                     </td>
                                 </tr>
                                 @empty
@@ -109,19 +111,7 @@
                                 </tr>
                                 @endforelse
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>#</th>
-                                    <th>{{ __('app.image') }}</th>
-                                    <th>{{ __('app.reference') }}</th>
-                                    <th>{{ __('app.name') }}</th>
-                                    <th>{{ __('app.category') }}</th>
-                                    <th>{{ __('app.quantity') }}</th>
-                                    <th>{{ __('app.minimum_quantity') }}</th>
-                                    <th>{{ __('app.status') }}</th>
-                                    <th>{{ __('app.actions') }}</th>
-                                </tr>
-                            </tfoot>
+                            
                         </table>
                     </div>
 
@@ -141,6 +131,7 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
 <script>
     $(document).ready(function() {
         $('#products-table').DataTable({
@@ -152,5 +143,21 @@
             ]
         });
     });
+    function confirmDelete(id) {
+    swal({
+        title: '{{ __('app.confirm_delete_title') }}',
+        text: '{{ __('app.confirm_delete_text') }}',
+        icon: 'warning',
+        buttons: {
+            cancel: '{{ __('app.cancel') }}',
+            confirm: '{{ __('app.yes_delete') }}'
+        },
+        dangerMode: true,
+    }).then((willDelete) => {
+        if (willDelete) {
+            document.getElementById('delete-form-' + id).submit();
+        }
+    });
+}
 </script>
 @endpush

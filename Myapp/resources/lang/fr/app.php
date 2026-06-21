@@ -125,9 +125,12 @@ return [
     'image_bon_entree' => 'Image Bon Entrée',
     'image_bon_sortie' => 'Image Bon Sortie',
     'login'             => 'Connexion',
-'welcome_back'       => 'Bon retour ! Connectez-vous à votre compte.',
-'remember_password'  => 'Se souvenir du mot de passe',
-'forgot_password'    => 'Mot de passe oublié ?',
-'sign_in'            => 'Se connecter',
+    'welcome_back'       => 'Bon retour ! Connectez-vous à votre compte.',
+    'remember_password'  => 'Se souvenir du mot de passe',
+    'forgot_password'    => 'Mot de passe oublié ?',
+    'sign_in'            => 'Se connecter',
+    'confirm_delete_title' => 'Êtes-vous sûr ?',
+    'confirm_delete_text'  => 'Cette action est irréversible.',
+    'yes_delete'            => 'Oui, supprimer',
 
 ];

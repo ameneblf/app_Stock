@@ -129,5 +129,8 @@ return [
     'remember_password'  => 'تذكرني',
     'forgot_password'    => 'نسيت كلمة المرور؟',
     'sign_in'            => 'تسجيل الدخول',
+    'confirm_delete_title' => 'هل أنت متأكد؟',
+    'confirm_delete_text'  => 'لا يمكن التراجع عن هذا الإجراء.',
+    'yes_delete'            => 'نعم، احذف',
 
 ];

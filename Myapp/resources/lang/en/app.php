@@ -129,5 +129,8 @@ return [
     'remember_password'  => 'Remember password',
     'forgot_password'    => 'Forgot password?',
     'sign_in'            => 'Sign in',
+    'confirm_delete_title' => 'Are you sure?',
+    'confirm_delete_text'  => 'This action cannot be undone.',
+    'yes_delete'            => 'Yes, delete it',
 
 ];
