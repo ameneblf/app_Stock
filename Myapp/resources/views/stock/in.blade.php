@@ -50,6 +50,15 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.bon_entree') }}</label>
+                            <input type="text" name="bon_number"
+                                class="form-control @error('bon_number') is-invalid @enderror"
+                                value="{{ old('bon_number') }}">
+                            @error('bon_number')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
                         <div class="mb-3">
                             <label class="form-label">Quantity <span class="text-danger">*</span></label>
@@ -57,6 +66,24 @@
                                    class="form-control @error('quantity') is-invalid @enderror"
                                    value="{{ old('quantity') }}">
                             @error('quantity')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.bon_entree') }}</label>
+                            <input type="text" name="bon_number"
+                                class="form-control @error('bon_number') is-invalid @enderror"
+                                value="{{ old('bon_number') }}">
+                            @error('bon_number')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.image_bon_entree') }}</label>
+                            <input type="file" name="image_bon_entree" accept="image/*"
+                                class="form-control @error('image_bon_entree') is-invalid @enderror">
+                            @error('image_bon_entree')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

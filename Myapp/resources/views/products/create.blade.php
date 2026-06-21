@@ -98,21 +98,42 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.color') }}</label>
-                                <input type="text" name="color"
-                                       class="form-control @error('color') is-invalid @enderror"
-                                       value="{{ old('color') }}">
-                                @error('color')
+                                <label class="form-label">{{ __('app.block_number') }}</label>
+                                <input type="text" name="block_number"
+                                       class="form-control @error('block_number') is-invalid @enderror"
+                                       value="{{ old('block_number') }}">
+                                @error('block_number')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.thickness') }}</label>
-                                <input type="text" name="thickness"
+                                <input type="number" step="0.01" name="thickness"
                                        class="form-control @error('thickness') is-invalid @enderror"
-                                       value="{{ old('thickness') }}">
+                                       value="{{ old('thickness') }}" placeholder="2">
+                                <small class="text-muted">{{ __('app.thickness_default_hint') }}</small>
                                 @error('thickness')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ __('app.length') }}</label>
+                                <input type="number" step="0.01" name="length"
+                                       class="form-control @error('length') is-invalid @enderror"
+                                       value="{{ old('length') }}">
+                                @error('length')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ __('app.width') }}</label>
+                                <input type="number" step="0.01" name="width"
+                                       class="form-control @error('width') is-invalid @enderror"
+                                       value="{{ old('width') }}">
+                                @error('width')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

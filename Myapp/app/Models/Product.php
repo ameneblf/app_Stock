@@ -12,16 +12,17 @@ class Product extends Model
     protected $fillable = [
         'category_id',
         'reference',
+        'block_number',
         'name',
-        'color',
-        'thickness',
-        'length',
-        'width',
+        'description',
         'quantity',
         'minimum_quantity',
+        'length',
+        'width',
+        'thickness',
         'location',
         'image',
-        'status'
+        'status',
     ];
 
     public function category()

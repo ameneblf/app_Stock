@@ -1,6 +1,6 @@
 @extends('layouts.default-layout.master')
 
-@section('title', 'Products')
+@section('title', __('app.products'))
 
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
@@ -12,15 +12,15 @@
     <div class="page-header">
         <div class="row">
             <div class="col-sm-6">
-                <h3>Products</h3>
+                <h3>{{ __('app.products') }}</h3>
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item active">Products</li>
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('app.dashboard') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('app.products') }}</li>
                 </ol>
             </div>
             <div class="col-sm-6 text-end">
                 <a href="{{ route('products.create') }}" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Add Product
+                    <i class="fa fa-plus"></i> {{ __('app.add_product') }}
                 </a>
             </div>
         </div>
@@ -30,7 +30,7 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header">
-                    <h5>All Products</h5>
+                    <h5>{{ __('app.all_products') }}</h5>
                 </div>
                 <div class="card-body">
 
@@ -46,14 +46,14 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Image</th>
-                                    <th>Reference</th>
-                                    <th>Name</th>
-                                    <th>Type</th>
-                                    <th>Quantity</th>
-                                    <th>Min Qty</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('app.image') }}</th>
+                                    <th>{{ __('app.reference') }}</th>
+                                    <th>{{ __('app.name') }}</th>
+                                    <th>{{ __('app.category') }}</th>
+                                    <th>{{ __('app.quantity') }}</th>
+                                    <th>{{ __('app.minimum_quantity') }}</th>
+                                    <th>{{ __('app.status') }}</th>
+                                    <th>{{ __('app.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -82,44 +82,44 @@
                                     <td>{{ $product->minimum_quantity }}</td>
                                     <td>
                                         @if($product->status == 1)
-                                            <span class="badge badge-light-success">Active</span>
+                                            <span class="badge badge-light-success">{{ __('app.active') }}</span>
                                         @else
-                                            <span class="badge badge-light-danger">Inactive</span>
+                                            <span class="badge badge-light-danger">{{ __('app.inactive') }}</span>
                                         @endif
                                     </td>
                                     <td>
                                         <a href="{{ route('products.edit', $product) }}"
                                            class="btn btn-warning">
-                                            <i class="fa fa-pencil"></i> 
+                                            <i class="fa fa-pencil"></i>
                                         </a>
                                         <form action="{{ route('products.destroy', $product) }}"
                                               method="POST" class="d-inline"
-                                              onsubmit="return confirm('Delete this product?')">
+                                              onsubmit="return confirm('{{ __('app.confirm_delete') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button class="btn btn-danger">
-                                                <i class="fa fa-trash"></i> 
+                                                <i class="fa fa-trash"></i>
                                             </button>
                                         </form>
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="9" class="text-center text-muted">No products found.</td>
+                                    <td colspan="9" class="text-center text-muted">{{ __('app.no_products') }}</td>
                                 </tr>
                                 @endforelse
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th>#</th>
-                                    <th>Image</th>
-                                    <th>Reference</th>
-                                    <th>Name</th>
-                                    <th>Category</th>
-                                    <th>Quantity</th>
-                                    <th>Min Qty</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('app.image') }}</th>
+                                    <th>{{ __('app.reference') }}</th>
+                                    <th>{{ __('app.name') }}</th>
+                                    <th>{{ __('app.category') }}</th>
+                                    <th>{{ __('app.quantity') }}</th>
+                                    <th>{{ __('app.minimum_quantity') }}</th>
+                                    <th>{{ __('app.status') }}</th>
+                                    <th>{{ __('app.actions') }}</th>
                                 </tr>
                             </tfoot>
                         </table>

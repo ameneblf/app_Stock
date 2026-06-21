@@ -113,5 +113,16 @@ return [
     'in'         => 'IN',
     'out'        => 'OUT',
     'adjustment' => 'ADJUSTMENT',
+    'block_number'           => 'N° Block',
+    'weight'                 => 'Weight',
+    'height'                 => 'Height',
+    'thickness_default_hint' => 'Leave empty for default value (2cm)',
+    'bon_number'             => 'Bon N°',
+    'bon_entree'             => 'N° Bon Entrée',
+    'bon_sortie'             => 'N° Bon Sortie',
+    'length' => 'Length',
+    'width'  => 'Width',
+    'image_bon_entree' => 'Bon Entrée Image',
+    'image_bon_sortie' => 'Bon Sortie Image',
 
 ];

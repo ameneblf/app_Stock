@@ -1,6 +1,6 @@
 @extends('layouts.default-layout.master')
 
-@section('title', 'Users')
+@section('title', __('app.users'))
 
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
@@ -12,15 +12,15 @@
     <div class="page-header">
         <div class="row">
             <div class="col-sm-6">
-                <h3>Users</h3>
+                <h3>{{ __('app.users') }}</h3>
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item active">Users</li>
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('app.dashboard') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('app.users') }}</li>
                 </ol>
             </div>
             <div class="col-sm-6 text-end">
                 <a href="{{ route('users.create') }}" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Add User
+                    <i class="fa fa-plus"></i> {{ __('app.add_user') }}
                 </a>
             </div>
         </div>
@@ -30,7 +30,7 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header">
-                    <h5>All Users</h5>
+                    <h5>{{ __('app.all_users') }}</h5>
                 </div>
                 <div class="card-body">
 
@@ -46,11 +46,11 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('app.name') }}</th>
+                                    <th>{{ __('app.email') }}</th>
+                                    <th>{{ __('app.role') }}</th>
+                                    <th>{{ __('app.status') }}</th>
+                                    <th>{{ __('app.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,24 +62,24 @@
                                     <td>{{ $user->roles->pluck('name')->join(', ') ?: '—' }}</td>
                                     <td>
                                         @if($user->status == 1)
-                                            <span class="badge badge-light-success">Active</span>
+                                            <span class="badge badge-light-success">{{ __('app.active') }}</span>
                                         @else
-                                            <span class="badge badge-light-danger">Inactive</span>
+                                            <span class="badge badge-light-danger">{{ __('app.inactive') }}</span>
                                         @endif
                                     </td>
                                     <td>
                                         <a href="{{ route('users.edit', $user) }}"
                                            class="btn btn-warning btn-xs">
-                                            <i class="fa fa-pencil"></i> Edit
+                                            <i class="fa fa-pencil"></i> {{ __('app.edit') }}
                                         </a>
                                         @if(auth()->id() !== $user->id)
                                         <form action="{{ route('users.destroy', $user) }}"
                                               method="POST" class="d-inline"
-                                              onsubmit="return confirm('Delete this user?')">
+                                              onsubmit="return confirm('{{ __('app.confirm_delete') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button class="btn btn-danger btn-xs">
-                                                <i class="fa fa-trash"></i> Delete
+                                                <i class="fa fa-trash"></i> {{ __('app.delete') }}
                                             </button>
                                         </form>
                                         @endif
@@ -87,18 +87,18 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-muted">No users found.</td>
+                                    <td colspan="6" class="text-center text-muted">{{ __('app.no_users') }}</td>
                                 </tr>
                                 @endforelse
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th>#</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('app.name') }}</th>
+                                    <th>{{ __('app.email') }}</th>
+                                    <th>{{ __('app.role') }}</th>
+                                    <th>{{ __('app.status') }}</th>
+                                    <th>{{ __('app.actions') }}</th>
                                 </tr>
                             </tfoot>
                         </table>

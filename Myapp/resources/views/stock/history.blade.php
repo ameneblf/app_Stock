@@ -1,6 +1,6 @@
 @extends('layouts.default-layout.master')
 
-@section('title', 'Stock History')
+@section('title', __('app.history'))
 
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
@@ -12,10 +12,10 @@
     <div class="page-header">
         <div class="row">
             <div class="col-sm-6">
-                <h3>Stock History</h3>
+                <h3>{{ __('app.history') }}</h3>
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item active">History</li>
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('app.dashboard') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('app.history') }}</li>
                 </ol>
             </div>
         </div>
@@ -25,7 +25,7 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header">
-                    <h5>All Movements</h5>
+                    <h5>{{ __('app.all_movements') }}</h5>
                 </div>
                 <div class="card-body">
                     <div class="dt-ext table-responsive">
@@ -33,14 +33,16 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Date</th>
-                                    <th>Product</th>
-                                    <th>Type</th>
-                                    <th>Quantity</th>
-                                    <th>Before</th>
-                                    <th>After</th>
-                                    <th>User</th>
-                                    <th>Reason</th>
+                                    <th>{{ __('app.date') }}</th>
+                                    <th>{{ __('app.product') }}</th>
+                                    <th>{{ __('app.movement_type') }}</th>
+                                    <th>{{ __('app.quantity') }}</th>
+                                    <th>{{ __('app.before') }}</th>
+                                    <th>{{ __('app.after') }}</th>
+                                    <th>{{ __('app.bon_number') }}</th>
+                                    <th>{{ __('app.image') }}</th>
+                                    <th>{{ __('app.user') }}</th>
+                                    <th>{{ __('app.reason') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -51,36 +53,53 @@
                                     <td>{{ $movement->product->name ?? '—' }}</td>
                                     <td>
                                         @if($movement->type === 'IN')
-                                            <span class="badge badge-light-success">IN</span>
+                                            <span class="badge badge-light-success">{{ __('app.in') }}</span>
                                         @elseif($movement->type === 'OUT')
-                                            <span class="badge badge-light-danger">OUT</span>
+                                            <span class="badge badge-light-danger">{{ __('app.out') }}</span>
                                         @else
-                                            <span class="badge badge-light-warning">ADJUSTMENT</span>
+                                            <span class="badge badge-light-warning">{{ __('app.adjustment') }}</span>
                                         @endif
                                     </td>
                                     <td>{{ $movement->quantity }}</td>
                                     <td>{{ $movement->stock_before }}</td>
                                     <td>{{ $movement->stock_after }}</td>
+                                    <td>{{ $movement->bon_number ?? '—' }}</td>
+                                    <td>
+                                        @php
+                                            $bonImage = $movement->type === 'IN' ? $movement->image_bon_entree : $movement->image_bon_sortie;
+                                        @endphp
+                                        @if($bonImage)
+                                            <a href="{{ asset('storage/'.$bonImage) }}" target="_blank">
+                                                <img src="{{ asset('storage/'.$bonImage) }}"
+                                                     width="40" height="40"
+                                                     style="object-fit:cover;border-radius:4px;">
+                                            </a>
+                                        @else
+                                            <span class="text-muted">—</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $movement->user->name ?? '—' }}</td>
                                     <td>{{ $movement->reason ?? '—' }}</td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="9" class="text-center text-muted">No movements found.</td>
+                                    <td colspan="11" class="text-center text-muted">{{ __('app.no_movements') }}</td>
                                 </tr>
                                 @endforelse
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th>#</th>
-                                    <th>Date</th>
-                                    <th>Product</th>
-                                    <th>Type</th>
-                                    <th>Quantity</th>
-                                    <th>Before</th>
-                                    <th>After</th>
-                                    <th>User</th>
-                                    <th>Reason</th>
+                                    <th>{{ __('app.date') }}</th>
+                                    <th>{{ __('app.product') }}</th>
+                                    <th>{{ __('app.movement_type') }}</th>
+                                    <th>{{ __('app.quantity') }}</th>
+                                    <th>{{ __('app.before') }}</th>
+                                    <th>{{ __('app.after') }}</th>
+                                    <th>{{ __('app.bon_number') }}</th>
+                                    <th>{{ __('app.image') }}</th>
+                                    <th>{{ __('app.user') }}</th>
+                                    <th>{{ __('app.reason') }}</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -107,7 +126,10 @@
             dom: 'Bfrtip',
             buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
             responsive: true,
-            order: [[1, 'desc']]
+            order: [[1, 'desc']],
+            columnDefs: [
+                { orderable: false, targets: 8 }
+            ]
         });
     });
 </script>

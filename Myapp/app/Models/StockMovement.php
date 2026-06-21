@@ -13,10 +13,13 @@ class StockMovement extends Model
         'product_id',
         'user_id',
         'type',
+        'bon_number',
+        'image_bon_entree',
+        'image_bon_sortie',
         'quantity',
         'stock_before',
         'stock_after',
-        'reason'
+        'reason',
     ];
 
     public function product()

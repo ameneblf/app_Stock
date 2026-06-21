@@ -15,35 +15,41 @@ class ProductController extends Controller
         return view('products.index', compact('products'));
     }
 
-    public function create()
-    {
-        $categories = Category::where('status', 1)->get();
-        return view('products.create', compact('categories'));
-    }
-
     public function store(Request $request)
     {
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
             'reference'        => 'required|string|max:255|unique:products,reference',
+            'block_number'     => 'nullable|string|max:255',
             'name'             => 'required|string|max:255',
             'description'      => 'nullable|string',
             'quantity'         => 'required|integer|min:0',
             'minimum_quantity' => 'required|integer|min:0',
-            'color'            => 'nullable|string|max:100',
-            'thickness'        => 'nullable|string|max:100',
+            'weight'           => 'nullable|numeric|min:0',
+            'height'           => 'nullable|numeric|min:0',
+            'thickness'        => 'nullable|numeric|min:0',
             'location'         => 'nullable|string|max:255',
             'image'            => 'nullable|image|max:2048',
             'status'           => 'required|in:active,inactive',
         ]);
 
         $data = $request->only([
-            'category_id', 'reference', 'name', 'description',
-            'quantity', 'minimum_quantity', 'color', 'thickness',
+            'category_id',
+            'reference',
+            'block_number',
+            'name',
+            'description',
+            'quantity',
+            'minimum_quantity',
+            'weight',
+            'height',
+            'length',
+            'width',
             'location'
         ]);
 
-        $data['status'] = $request->status === 'active' ? 1 : 0;
+        $data['thickness'] = $request->filled('thickness') ? $request->thickness : 2;
+        $data['status']    = $request->status === 'active' ? 1 : 0;
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
@@ -52,13 +58,7 @@ class ProductController extends Controller
         Product::create($data);
 
         return redirect()->route('products.index')
-            ->with('success', 'Product created successfully.');
-    }
-
-    public function edit(Product $product)
-    {
-        $categories = Category::where('status', 1)->get();
-        return view('products.edit', compact('product', 'categories'));
+            ->with('success', __('app.product_created'));
     }
 
     public function update(Request $request, Product $product)
@@ -66,24 +66,35 @@ class ProductController extends Controller
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
             'reference'        => 'required|string|max:255|unique:products,reference,' . $product->id,
+            'block_number'     => 'nullable|string|max:255',
             'name'             => 'required|string|max:255',
             'description'      => 'nullable|string',
             'quantity'         => 'required|integer|min:0',
             'minimum_quantity' => 'required|integer|min:0',
-            'color'            => 'nullable|string|max:100',
-            'thickness'        => 'nullable|string|max:100',
+            'width'            => 'nullable|numeric|min:0',
+            'length'           => 'nullable|numeric|min:0',
+            'thickness'        => 'nullable|numeric|min:0',
             'location'         => 'nullable|string|max:255',
             'image'            => 'nullable|image|max:2048',
             'status'           => 'required|in:active,inactive',
         ]);
 
         $data = $request->only([
-            'category_id', 'reference', 'name', 'description',
-            'quantity', 'minimum_quantity', 'color', 'thickness',
+            'category_id',
+            'reference',
+            'block_number',
+            'name',
+            'description',
+            'quantity',
+            'minimum_quantity',
+            'width',
+            'length',
+            'thickness',
             'location'
         ]);
 
-        $data['status'] = $request->status === 'active' ? 1 : 0;
+        $data['thickness'] = $request->filled('thickness') ? $request->thickness : 2;
+        $data['status']    = $request->status === 'active' ? 1 : 0;
 
         if ($request->hasFile('image')) {
             if ($product->image) {
@@ -95,8 +106,24 @@ class ProductController extends Controller
         $product->update($data);
 
         return redirect()->route('products.index')
-            ->with('success', 'Product updated successfully.');
+            ->with('success', __('app.product_updated'));
     }
+
+    public function create()
+    {
+        $categories = Category::where('status', 1)->get();
+        return view('products.create', compact('categories'));
+    }
+
+
+
+    public function edit(Product $product)
+    {
+        $categories = Category::where('status', 1)->get();
+        return view('products.edit', compact('product', 'categories'));
+    }
+
+
 
     public function destroy(Product $product)
     {
