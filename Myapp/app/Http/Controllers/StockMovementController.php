@@ -115,13 +115,13 @@ class StockMovementController extends Controller
 
     public function edit(StockMovement $stockMovement)
     {
-        abort_unless(auth()->user()->hasRole('Admin'), 403);
+        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
         return view('stock.edit', compact('stockMovement'));
     }
 
     public function update(Request $request, StockMovement $stockMovement)
     {
-        abort_unless(auth()->user()->hasRole('Admin'), 403);
+        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
 
         $request->validate([
             'bon_number' => 'nullable|string|max:255',
@@ -196,7 +196,7 @@ class StockMovementController extends Controller
 
     public function destroy(StockMovement $stockMovement)
     {
-        abort_unless(auth()->user()->hasRole('Admin'), 403);
+        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
 
         $product = $stockMovement->product;
 
