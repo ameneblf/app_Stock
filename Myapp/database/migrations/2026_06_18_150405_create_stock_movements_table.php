@@ -28,11 +28,11 @@ return new class extends Migration
                 'ADJUSTMENT'
             ]);
 
-            $table->integer('quantity');
+            $table->decimal('quantity', 15, 2);
 
-            $table->integer('stock_before');
+            $table->decimal('stock_before', 15, 2);
 
-            $table->integer('stock_after');
+            $table->decimal('stock_after', 15, 2);
 
             $table->text('reason')->nullable();
 

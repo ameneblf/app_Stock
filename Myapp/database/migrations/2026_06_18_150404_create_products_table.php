@@ -18,19 +18,19 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->string('reference')->unique();
 
             $table->string('name');
 
-            $table->string('color')->nullable();
 
             $table->decimal('thickness', 8, 2)->nullable();
+            $table->string('description', 255)->nullable();
+
 
             $table->decimal('length', 8, 2)->nullable();
 
             $table->decimal('width', 8, 2)->nullable();
 
-            $table->integer('quantity')->default(0);
+            $table->decimal('quantity', 8, 2)->nullable();
 
             $table->integer('minimum_quantity')->default(5);
 

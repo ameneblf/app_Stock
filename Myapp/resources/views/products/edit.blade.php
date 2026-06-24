@@ -80,7 +80,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.quantity') }} <span class="text-danger">*</span></label>
-                                <input type="number" name="quantity" min="0"
+                                <input type="text" name="quantity" inputmode="decimal"
                                        class="form-control @error('quantity') is-invalid @enderror"
                                        value="{{ old('quantity', $product->quantity) }}">
                                 @error('quantity')
@@ -90,7 +90,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.minimum_quantity') }} <span class="text-danger">*</span></label>
-                                <input type="number" name="minimum_quantity" min="0"
+                                <input type="text" name="minimum_quantity" inputmode="decimal"
                                        class="form-control @error('minimum_quantity') is-invalid @enderror"
                                        value="{{ old('minimum_quantity', $product->minimum_quantity) }}">
                                 @error('minimum_quantity')
@@ -110,7 +110,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.thickness') }}</label>
-                                <input type="number" step="0.01" name="thickness"
+                                <input type="text" inputmode="decimal" name="thickness"
                                        class="form-control @error('thickness') is-invalid @enderror"
                                        value="{{ old('thickness', $product->thickness) }}" placeholder="2">
                                 <small class="text-muted">{{ __('app.thickness_default_hint') }}</small>
@@ -121,7 +121,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.length') }}</label>
-                                <input type="number" step="0.01" name="length"
+                                <input type="text" inputmode="decimal" name="length"
                                        class="form-control @error('length') is-invalid @enderror"
                                        value="{{ old('length', $product->length) }}">
                                 @error('length')
@@ -131,7 +131,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.width') }}</label>
-                                <input type="number" step="0.01" name="width"
+                                <input type="text" inputmode="decimal" name="width"
                                        class="form-control @error('width') is-invalid @enderror"
                                        value="{{ old('width', $product->width) }}">
                                 @error('width')

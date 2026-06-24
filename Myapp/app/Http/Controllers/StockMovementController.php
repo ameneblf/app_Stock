@@ -32,18 +32,22 @@ class StockMovementController extends Controller
 
     public function storeIn(Request $request)
     {
+        $this->normalizeDecimalInputs($request, ['quantity']);
+
         $request->validate([
             'product_id'       => 'required|exists:products,id',
-            'quantity'         => 'required|integer|min:1',
+            'quantity'         => 'required|numeric|min:0',
             'bon_number'       => 'nullable|string|max:255',
-            'image_bon_entree' => 'nullable|image|max:2048',
+            'date_entre_stock' => 'nullable|date',
+            'image_bon_entree' => 'nullable|image|max:4048',
             'reason'           => 'nullable|string|max:255',
         ]);
 
         $product = Product::findOrFail($request->product_id);
         $before  = $product->quantity;
+        $quantity = (float) $request->quantity;
 
-        $product->quantity += $request->quantity;
+        $product->quantity += $quantity;
         $product->save();
 
         $imagePath = null;
@@ -57,7 +61,8 @@ class StockMovementController extends Controller
             'type'             => 'IN',
             'bon_number'       => $request->bon_number,
             'image_bon_entree' => $imagePath,
-            'quantity'         => $request->quantity,
+            'date_entre_stock' => $request->date_entre_stock,
+            'quantity'         => $quantity,
             'stock_before'     => $before,
             'stock_after'      => $product->quantity,
             'reason'           => $request->reason,
@@ -69,17 +74,37 @@ class StockMovementController extends Controller
 
     public function storeOut(Request $request)
     {
+        $this->normalizeDecimalInputs($request, [
+            'quantity',
+            'price_total',
+            'price_paid',
+        ]);
+
         $request->validate([
             'product_id'      => 'required|exists:products,id',
-            'quantity'        => 'required|integer|min:1',
+            'quantity'        => 'required|numeric|min:0',
             'bon_number'      => 'nullable|string|max:255',
-            'image_bon_sortie'=> 'nullable|image|max:2048',
+            'block_number'    => 'nullable|string|max:255',
+            'date_sortee_stock' => 'nullable|date',
+            'price_total'     => 'nullable|numeric|min:0',
+            'price_paid'      => 'nullable|numeric|min:0',
+            'image_bon_sortie'=> 'nullable|image|max:4048',
             'reason'          => 'nullable|string|max:255',
         ]);
 
-        $product = Product::findOrFail($request->product_id);
+        $priceTotal = $request->filled('price_total') ? (float) $request->price_total : null;
+        $pricePaid = $request->filled('price_paid') ? (float) $request->price_paid : null;
 
-        if ($request->quantity > $product->quantity) {
+        if ($priceTotal !== null && $pricePaid !== null && $pricePaid > $priceTotal) {
+            return back()
+                ->withErrors(['price_paid' => __('app.price_paid_exceeds_total')])
+                ->withInput();
+        }
+
+        $product = Product::findOrFail($request->product_id);
+        $quantity = (float) $request->quantity;
+
+        if ($quantity > $product->quantity) {
             return back()
                 ->withErrors(['quantity' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
                 ->withInput();
@@ -87,7 +112,7 @@ class StockMovementController extends Controller
 
         $before = $product->quantity;
 
-        $product->quantity -= $request->quantity;
+        $product->quantity -= $quantity;
         $product->save();
 
         $imagePath = null;
@@ -100,8 +125,13 @@ class StockMovementController extends Controller
             'user_id'         => auth()->id(),
             'type'            => 'OUT',
             'bon_number'      => $request->bon_number,
+            'block_number'    => $request->block_number,
             'image_bon_sortie'=> $imagePath,
-            'quantity'        => $request->quantity,
+            'date_sortee_stock' => $request->date_sortee_stock,
+            'price_total'     => $priceTotal,
+            'price_paid'      => $pricePaid,
+            'price_rest'      => $this->calculatePriceRest($priceTotal, $pricePaid),
+            'quantity'        => $quantity,
             'stock_before'    => $before,
             'stock_after'     => $product->quantity,
             'reason'          => $request->reason,
@@ -115,23 +145,50 @@ class StockMovementController extends Controller
 
     public function edit(StockMovement $stockMovement)
     {
-        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
+        abort_unless(auth()->user() && auth()->user()->hasRole('Admin'), 403);
         return view('stock.edit', compact('stockMovement'));
     }
 
     public function update(Request $request, StockMovement $stockMovement)
     {
-        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
+        abort_unless(auth()->user() && auth()->user()->hasRole('Admin'), 403);
+
+        $this->normalizeDecimalInputs($request, [
+            'quantity',
+            'price_total',
+            'price_paid',
+        ]);
 
         $request->validate([
-            'bon_number' => 'nullable|string|max:255',
-            'quantity'   => 'required|integer|min:1',
-            'reason'     => 'nullable|string|max:255',
-            'image_bon'  => 'nullable|image|max:2048',
+            'bon_number'        => 'nullable|string|max:255',
+            'block_number'      => 'nullable|string|max:255',
+            'date_entre_stock'  => 'nullable|date',
+            'date_sortee_stock' => 'nullable|date',
+            'price_total'       => 'nullable|numeric|min:0',
+            'price_paid'        => 'nullable|numeric|min:0',
+            'quantity'          => 'required|numeric|min:0',
+            'reason'            => 'nullable|string|max:255',
+            'image_bon'         => 'nullable|image|max:4048',
         ]);
 
         $product = $stockMovement->product;
-        $diff    = $request->quantity - $stockMovement->quantity;
+        $quantity = (float) $request->quantity;
+        $diff    = $quantity - $stockMovement->quantity;
+
+        $priceTotal = $request->filled('price_total') ? (float) $request->price_total : null;
+        $pricePaid = $request->filled('price_paid') ? (float) $request->price_paid : null;
+
+        if ($stockMovement->type === 'OUT' && $priceTotal !== null && $pricePaid !== null && $pricePaid > $priceTotal) {
+            return back()
+                ->withErrors(['price_paid' => __('app.price_paid_exceeds_total')])
+                ->withInput();
+        }
+
+        if ($stockMovement->type === 'OUT' && $diff > $product->quantity) {
+            return back()
+                ->withErrors(['quantity' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
+                ->withInput();
+        }
 
         // ─── 1. تحديث quantity المنتج ─────────────────────────────────────────
         if ($stockMovement->type === 'IN') {
@@ -155,17 +212,31 @@ class StockMovementController extends Controller
 
         // ─── 3. حفظ الحركة الحالية ───────────────────────────────────────────
         $newStockAfter = $stockMovement->stock_before + (
-            $stockMovement->type === 'IN'  ?  $request->quantity :
-           ($stockMovement->type === 'OUT' ? -$request->quantity : 0)
+            $stockMovement->type === 'IN'  ?  $quantity :
+           ($stockMovement->type === 'OUT' ? -$quantity : 0)
         );
 
-        $stockMovement->update([
+        $movementData = [
             'bon_number'  => $request->bon_number,
-            'quantity'    => $request->quantity,
+            'quantity'    => $quantity,
             'reason'      => $request->reason,
             'stock_after' => $newStockAfter,
             $imageField   => $imagePath,
-        ]);
+        ];
+
+        if ($stockMovement->type === 'IN') {
+            $movementData['date_entre_stock'] = $request->date_entre_stock;
+        }
+
+        if ($stockMovement->type === 'OUT') {
+            $movementData['block_number'] = $request->block_number;
+            $movementData['date_sortee_stock'] = $request->date_sortee_stock;
+            $movementData['price_total'] = $priceTotal;
+            $movementData['price_paid'] = $pricePaid;
+            $movementData['price_rest'] = $this->calculatePriceRest($priceTotal, $pricePaid);
+        }
+
+        $stockMovement->update($movementData);
 
         // ─── 4. Recalculate الحركات اللي بعدها ───────────────────────────────
         $laterMovements = StockMovement::where('product_id', $product->id)
@@ -196,7 +267,7 @@ class StockMovementController extends Controller
 
     public function destroy(StockMovement $stockMovement)
     {
-        abort_unless(auth()->user() && auth()->user()->role === 'Admin', 403);
+        abort_unless(auth()->user() && auth()->user()->hasRole('Admin'), 403);
 
         $product = $stockMovement->product;
 
@@ -250,5 +321,42 @@ class StockMovementController extends Controller
 
         return redirect()->route('stock.history')
             ->with('success', __('app.movement_deleted'));
+    }
+
+    private function normalizeDecimalInputs(Request $request, array $fields): void
+    {
+        $normalized = [];
+
+        foreach ($fields as $field) {
+            if (!$request->has($field) || $request->input($field) === null || $request->input($field) === '') {
+                continue;
+            }
+
+            $normalized[$field] = $this->normalizeDecimal($request->input($field));
+        }
+
+        if ($normalized) {
+            $request->merge($normalized);
+        }
+    }
+
+    private function normalizeDecimal(string|int|float $value): string
+    {
+        $value = str_replace(' ', '', trim((string) $value));
+
+        if (str_contains($value, ',') && str_contains($value, '.')) {
+            $value = str_replace('.', '', $value);
+        }
+
+        return str_replace(',', '.', $value);
+    }
+
+    private function calculatePriceRest(?float $priceTotal, ?float $pricePaid): ?float
+    {
+        if ($priceTotal === null && $pricePaid === null) {
+            return null;
+        }
+
+        return ($priceTotal ?? 0) - ($pricePaid ?? 0);
     }
 }

@@ -53,12 +53,59 @@
 
                         <div class="mb-3">
                             <label class="form-label">{{ __('app.quantity') }} <span class="text-danger">*</span></label>
-                            <input type="number" name="quantity" min="1"
+                            <input type="text" name="quantity" inputmode="decimal"
                                    class="form-control @error('quantity') is-invalid @enderror"
                                    value="{{ old('quantity') }}">
                             @error('quantity')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.block_number') }}</label>
+                            <input type="text" name="block_number"
+                                   class="form-control @error('block_number') is-invalid @enderror"
+                                   value="{{ old('block_number') }}">
+                            @error('block_number')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.date_sortee_stock') }}</label>
+                            <input type="date" name="date_sortee_stock"
+                                   class="form-control @error('date_sortee_stock') is-invalid @enderror"
+                                   value="{{ old('date_sortee_stock', now()->format('Y-m-d')) }}">
+                            @error('date_sortee_stock')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">{{ __('app.price_total') }}</label>
+                                <input type="text" name="price_total" inputmode="decimal"
+                                       class="form-control price-input @error('price_total') is-invalid @enderror"
+                                       value="{{ old('price_total') }}">
+                                @error('price_total')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">{{ __('app.price_paid') }}</label>
+                                <input type="text" name="price_paid" inputmode="decimal"
+                                       class="form-control price-input @error('price_paid') is-invalid @enderror"
+                                       value="{{ old('price_paid') }}">
+                                @error('price_paid')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">{{ __('app.price_rest') }}</label>
+                                <input type="text" id="price-rest-preview" class="form-control" readonly>
+                            </div>
                         </div>
 
                         <div class="mb-3">
@@ -102,3 +149,32 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    function parseDecimal(value) {
+        if (!value) {
+            return 0;
+        }
+
+        value = value.toString().trim().replace(/\s/g, '');
+        if (value.includes(',') && value.includes('.')) {
+            value = value.replace(/\./g, '');
+        }
+
+        return parseFloat(value.replace(',', '.')) || 0;
+    }
+
+    function updatePriceRest() {
+        const total = parseDecimal(document.querySelector('[name="price_total"]').value);
+        const paid = parseDecimal(document.querySelector('[name="price_paid"]').value);
+        document.getElementById('price-rest-preview').value = (total - paid).toFixed(2);
+    }
+
+    document.querySelectorAll('.price-input').forEach((input) => {
+        input.addEventListener('input', updatePriceRest);
+    });
+
+    updatePriceRest();
+</script>
+@endpush

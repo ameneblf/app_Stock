@@ -53,10 +53,20 @@
 
                         <div class="mb-3">
                             <label class="form-label">{{ __('app.quantity') }} <span class="text-danger">*</span></label>
-                            <input type="number" name="quantity" min="1"
+                            <input type="text" name="quantity" inputmode="decimal"
                                    class="form-control @error('quantity') is-invalid @enderror"
                                    value="{{ old('quantity') }}">
                             @error('quantity')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.date_entre_stock') }}</label>
+                            <input type="date" name="date_entre_stock"
+                                   class="form-control @error('date_entre_stock') is-invalid @enderror"
+                                   value="{{ old('date_entre_stock', now()->format('Y-m-d')) }}">
+                            @error('date_entre_stock')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

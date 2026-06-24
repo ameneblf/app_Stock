@@ -17,16 +17,22 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        $this->normalizeDecimalInputs($request, [
+            'quantity',
+            'minimum_quantity',
+            'width',
+            'length',
+            'thickness',
+        ]);
+
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
-            'reference'        => 'required|string|max:255|unique:products,reference',
-            'block_number'     => 'nullable|string|max:255',
             'name'             => 'required|string|max:255',
             'description'      => 'nullable|string',
-            'quantity'         => 'required|integer|min:0',
-            'minimum_quantity' => 'required|integer|min:0',
-            'weight'           => 'nullable|numeric|min:0',
-            'height'           => 'nullable|numeric|min:0',
+            'quantity'         => 'required|numeric|min:0',
+            'minimum_quantity' => 'required|numeric|min:0',
+            'width'            => 'nullable|numeric|min:0',
+            'length'           => 'nullable|numeric|min:0',
             'thickness'        => 'nullable|numeric|min:0',
             'location'         => 'nullable|string|max:255',
             'image'            => 'nullable|image|max:2048',
@@ -35,17 +41,16 @@ class ProductController extends Controller
 
         $data = $request->only([
             'category_id',
-            'reference',
-            'block_number',
             'name',
             'description',
             'quantity',
             'minimum_quantity',
-            'weight',
-            'height',
-            'length',
             'width',
-            'location'
+            'length',
+            'thickness',
+            'location',
+            'image',
+            'status'
         ]);
 
         $data['thickness'] = $request->filled('thickness') ? $request->thickness : 2;
@@ -63,14 +68,20 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
+        $this->normalizeDecimalInputs($request, [
+            'quantity',
+            'minimum_quantity',
+            'width',
+            'length',
+            'thickness',
+        ]);
+
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
-            'reference'        => 'required|string|max:255|unique:products,reference,' . $product->id,
-            'block_number'     => 'nullable|string|max:255',
             'name'             => 'required|string|max:255',
             'description'      => 'nullable|string',
-            'quantity'         => 'required|integer|min:0',
-            'minimum_quantity' => 'required|integer|min:0',
+            'quantity'         => 'required|numeric|min:0',
+            'minimum_quantity' => 'required|numeric|min:0',
             'width'            => 'nullable|numeric|min:0',
             'length'           => 'nullable|numeric|min:0',
             'thickness'        => 'nullable|numeric|min:0',
@@ -81,8 +92,6 @@ class ProductController extends Controller
 
         $data = $request->only([
             'category_id',
-            'reference',
-            'block_number',
             'name',
             'description',
             'quantity',
@@ -90,7 +99,9 @@ class ProductController extends Controller
             'width',
             'length',
             'thickness',
-            'location'
+            'location',
+            'image',
+            'status'
         ]);
 
         $data['thickness'] = $request->filled('thickness') ? $request->thickness : 2;
@@ -134,5 +145,33 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')
             ->with('success', 'Product deleted successfully.');
+    }
+
+    private function normalizeDecimalInputs(Request $request, array $fields): void
+    {
+        $normalized = [];
+
+        foreach ($fields as $field) {
+            if (!$request->has($field) || $request->input($field) === null || $request->input($field) === '') {
+                continue;
+            }
+
+            $normalized[$field] = $this->normalizeDecimal($request->input($field));
+        }
+
+        if ($normalized) {
+            $request->merge($normalized);
+        }
+    }
+
+    private function normalizeDecimal(string|int|float $value): string
+    {
+        $value = str_replace(' ', '', trim((string) $value));
+
+        if (str_contains($value, ',') && str_contains($value, '.')) {
+            $value = str_replace('.', '', $value);
+        }
+
+        return str_replace(',', '.', $value);
     }
 }

@@ -28,15 +28,7 @@
                         @csrf
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.reference') }} <span class="text-danger">*</span></label>
-                                <input type="text" name="reference"
-                                       class="form-control @error('reference') is-invalid @enderror"
-                                       value="{{ old('reference') }}">
-                                @error('reference')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
+                            
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.name') }} <span class="text-danger">*</span></label>
@@ -79,7 +71,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.quantity') }} <span class="text-danger">*</span></label>
-                                <input type="number" name="quantity" min="0"
+                                <input type="text" name="quantity" inputmode="decimal"
                                        class="form-control @error('quantity') is-invalid @enderror"
                                        value="{{ old('quantity', 0) }}">
                                 @error('quantity')
@@ -89,7 +81,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.minimum_quantity') }} <span class="text-danger">*</span></label>
-                                <input type="number" name="minimum_quantity" min="0"
+                                <input type="text" name="minimum_quantity" inputmode="decimal"
                                        class="form-control @error('minimum_quantity') is-invalid @enderror"
                                        value="{{ old('minimum_quantity', 0) }}">
                                 @error('minimum_quantity')
@@ -97,19 +89,11 @@
                                 @enderror
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.block_number') }}</label>
-                                <input type="text" name="block_number"
-                                       class="form-control @error('block_number') is-invalid @enderror"
-                                       value="{{ old('block_number') }}">
-                                @error('block_number')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
+
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.thickness') }}</label>
-                                <input type="number" step="0.01" name="thickness"
+                                <input type="text" inputmode="decimal" name="thickness"
                                        class="form-control @error('thickness') is-invalid @enderror"
                                        value="{{ old('thickness') }}" placeholder="2">
                                 <small class="text-muted">{{ __('app.thickness_default_hint') }}</small>
@@ -120,7 +104,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.length') }}</label>
-                                <input type="number" step="0.01" name="length"
+                                <input type="text" inputmode="decimal" name="length"
                                        class="form-control @error('length') is-invalid @enderror"
                                        value="{{ old('length') }}">
                                 @error('length')
@@ -130,7 +114,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.width') }}</label>
-                                <input type="number" step="0.01" name="width"
+                                <input type="text" inputmode="decimal" name="width"
                                        class="form-control @error('width') is-invalid @enderror"
                                        value="{{ old('width') }}">
                                 @error('width')

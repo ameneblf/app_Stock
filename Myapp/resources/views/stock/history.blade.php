@@ -39,11 +39,19 @@
                                     <th>{{ __('app.quantity') }}</th>
                                     <th>{{ __('app.before') }}</th>
                                     <th>{{ __('app.after') }}</th>
+                                    <th>{{ __('app.date_entre_stock') }}</th>
+                                    <th>{{ __('app.date_sortee_stock') }}</th>
                                     <th>{{ __('app.bon_number') }}</th>
+                                    <th>{{ __('app.block_number') }}</th>
+                                    <th>{{ __('app.price_total') }}</th>
+                                    <th>{{ __('app.price_paid') }}</th>
+                                    <th>{{ __('app.price_rest') }}</th>
                                     <th>{{ __('app.image') }}</th>
                                     <th>{{ __('app.user') }}</th>
                                     <th>{{ __('app.reason') }}</th>
-                                    <th>{{ __('app.actions') }}</th>
+                                    @role('Admin')
+                                        <th>{{ __('app.actions') }}</th>
+                                    @endrole
                                 </tr>
                             </thead>
                             <tbody>
@@ -64,7 +72,13 @@
                                     <td>{{ $movement->quantity }}</td>
                                     <td>{{ $movement->stock_before }}</td>
                                     <td>{{ $movement->stock_after }}</td>
+                                    <td>{{ optional($movement->date_entre_stock)->format('d/m/Y') ?? '—' }}</td>
+                                    <td>{{ optional($movement->date_sortee_stock)->format('d/m/Y') ?? '—' }}</td>
                                     <td>{{ $movement->bon_number ?? '—' }}</td>
+                                    <td>{{ $movement->block_number ?? '—' }}</td>
+                                    <td>{{ $movement->price_total ?? '—' }}</td>
+                                    <td>{{ $movement->price_paid ?? '—' }}</td>
+                                    <td>{{ $movement->price_rest ?? '—' }}</td>
                                     <td>
                                         @php
                                             $bonImage = $movement->type === 'IN' ? $movement->image_bon_entree : $movement->image_bon_sortie;
@@ -102,7 +116,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="11" class="text-center text-muted">{{ __('app.no_movements') }}</td>
+                                    <td colspan="{{ auth()->user() && auth()->user()->hasRole('Admin') ? 18 : 17 }}" class="text-center text-muted">{{ __('app.no_movements') }}</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -136,7 +150,7 @@
             responsive: true,
             order: [[1, 'desc']],
             columnDefs: [
-                { orderable: false, targets: 8 }
+                { orderable: false, targets: 14 }
             ]
         });
     });

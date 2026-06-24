@@ -47,7 +47,6 @@
                                 <tr>
                                     <th>#</th>
                                     <th>{{ __('app.image') }}</th>
-                                    <th>{{ __('app.reference') }}</th>
                                     <th>{{ __('app.name') }}</th>
                                     <th>{{ __('app.category') }}</th>
                                     <th>{{ __('app.quantity') }}</th>
@@ -69,7 +68,6 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td>{{ $product->reference }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->category->name ?? '—' }}</td>
                                     <td>
