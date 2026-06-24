@@ -23,6 +23,15 @@ class Product extends Model
         'status',
     ];
 
+    protected $casts = [
+        'quantity' => 'decimal:2',
+        'minimum_quantity' => 'decimal:2',
+        'length' => 'decimal:2',
+        'width' => 'decimal:2',
+        'thickness' => 'decimal:2',
+        'status' => 'boolean',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);
