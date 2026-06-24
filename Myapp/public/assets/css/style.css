@@ -7451,6 +7451,7 @@ table tbody .border-bottom-warning td {
   overflow-y: auto;
   color: rgba(0, 0, 0, 0);
   padding-bottom: 15px;
+  padding-top: 15px;
 }
 
 .page-wrapper.compact-wrapper .page-body-wrapper header.main-nav .main-navbar .nav-menu.custom-scrollbar::-webkit-scrollbar-track {

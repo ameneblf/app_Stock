@@ -16,16 +16,28 @@
       <div class="toggle-sidebar"><i class="status_toggle middle" data-feather="align-center" id="sidebar-toggle">    </i></div>
     </div>
     <div class="left-menu-header col">
-      <ul>
-        <li>
-          <form class="form-inline search-form">
-            <div class="search-bg"><i class="fa fa-search"></i>
-              <input class="form-control-plaintext" placeholder="{{ __('app.search') }}">
-            </div>
-          </form>
-          <span class="d-sm-none mobile-search search-bg"><i class="fa fa-search"></i></span>
-        </li>
-      </ul>
+        <ul>
+            <li style="position:relative;">
+                <form class="form-inline search-form" onsubmit="return false;">
+                    <div class="search-bg">
+                        <i class="fa fa-search"></i>
+                        <input class="form-control-plaintext"
+                            id="global-search-input"
+                            placeholder="{{ __('app.search') }}"
+                            autocomplete="off">
+                    </div>
+                </form>
+                <span class="d-sm-none mobile-search search-bg"><i class="fa fa-search"></i></span>
+
+                {{-- Dropdown Results --}}
+                <div id="global-search-results"
+                    style="display:none; position:absolute; top:100%; left:0;
+                            width:360px; background:#fff; border:1px solid #e6edef;
+                            border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.1);
+                            z-index:9999; max-height:400px; overflow-y:auto;">
+                </div>
+            </li>
+        </ul>
     </div>
     <div class="nav-right col pull-right right-menu p-0">
       <ul class="nav-menus">
@@ -77,9 +89,9 @@
               @endif
           </ul>
         </li>
-        <li>
+        {{-- <li>
             <div class="mode"><i class="fa fa-moon-o"></i></div>
-        </li>
+        </li> --}}
         <li class="onhover-dropdown">
           <div class="d-flex align-items-center" style="cursor:pointer; gap:6px;">
               <i data-feather="globe"></i>
@@ -142,3 +154,110 @@
     <div class="d-lg-none mobile-toggle pull-right w-auto"><i data-feather="more-horizontal"></i></div>
   </div>
 </div>
+
+@push('scripts')
+<script>
+(function () {
+    const input   = document.getElementById('global-search-input');
+    const results = document.getElementById('global-search-results');
+
+    if (!input) return;
+
+    let timer;
+
+    const icons = {
+        product:  'box',
+        category: 'tag',
+        user:     'user',
+    };
+
+    const labels = {
+        product:  '{{ __("app.products") }}',
+        category: '{{ __("app.categories") }}',
+        user:     '{{ __("app.users") }}',
+    };
+
+    input.addEventListener('input', function () {
+        clearTimeout(timer);
+        const q = this.value.trim();
+
+        if (q.length < 2) {
+            results.style.display = 'none';
+            results.innerHTML = '';
+            return;
+        }
+
+        timer = setTimeout(() => {
+            fetch(`{{ route('search') }}?q=${encodeURIComponent(q)}`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (!data.length) {
+                    results.innerHTML = `
+                        <div style="padding:16px; text-align:center; color:#aaa;">
+                            {{ __('app.no_results') }}
+                        </div>`;
+                    results.style.display = 'block';
+                    return;
+                }
+
+                // Group by type
+                const grouped = {};
+                data.forEach(item => {
+                    if (!grouped[item.type]) grouped[item.type] = [];
+                    grouped[item.type].push(item);
+                });
+
+                let html = '';
+                Object.keys(grouped).forEach(type => {
+                    html += `
+                        <div style="padding:8px 14px 4px; font-size:11px;
+                                    font-weight:700; color:#aaa; text-transform:uppercase;
+                                    letter-spacing:1px;">
+                            ${labels[type] || type}
+                        </div>`;
+                    grouped[type].forEach(item => {
+                        html += `
+                            <a href="${item.url}"
+                               style="display:flex; align-items:center; gap:10px;
+                                      padding:10px 14px; text-decoration:none;
+                                      color:#2b2b2b; border-bottom:1px solid #f4f4f4;
+                                      transition:background .15s;"
+                               onmouseover="this.style.background='#f8f9fa'"
+                               onmouseout="this.style.background='transparent'">
+                                <span style="width:32px;height:32px; border-radius:50%;
+                                             background:#f0f3ff; display:flex;
+                                             align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i data-feather="${item.icon}" style="width:15px;height:15px;color:#5867dd;"></i>
+                                </span>
+                                <span>
+                                    <span style="display:block;font-size:13px;font-weight:600;">
+                                        ${item.label}
+                                    </span>
+                                    <span style="display:block;font-size:11px;color:#aaa;">
+                                        ${item.sub}
+                                    </span>
+                                </span>
+                            </a>`;
+                    });
+                });
+
+                results.innerHTML = html;
+                results.style.display = 'block';
+
+                // Re-render feather icons
+                if (typeof feather !== 'undefined') feather.replace();
+            });
+        }, 300);
+    });
+
+    // إخفاء النتائج عند الضغط خارجها
+    document.addEventListener('click', function (e) {
+        if (!input.contains(e.target) && !results.contains(e.target)) {
+            results.style.display = 'none';
+        }
+    });
+})();
+</script>
+@endpush

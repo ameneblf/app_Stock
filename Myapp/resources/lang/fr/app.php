@@ -147,6 +147,7 @@ return [
     'update_password_desc' => 'Assurez-vous que votre compte utilise un mot de passe long et aléatoire pour rester sécurisé.',
     'current_password' => 'Mot de passe actuel',
     'new_password' => 'Nouveau mot de passe',
+    'no_results' => 'Aucun résultat trouvé.',
 
 
     'delete_account' => 'Supprimer le compte',

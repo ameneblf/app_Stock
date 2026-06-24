@@ -157,6 +157,7 @@ return [
     'forgot_password_hint' => 'Enter your email and we will send you a reset link.',
     'send_reset_link'      => 'Send Reset Link',
 
+    'no_results' => 'No results found.',
     'delete_account' => 'Delete Account',
     'delete_account_desc' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
     'delete_account_confirm_title' => 'Are you sure you want to delete your account?',

@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -39,6 +40,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/stock/{stockMovement}', [StockMovementController::class, 'destroy'])->name('stock.destroy');
     Route::get('/stock/{stockMovement}/edit', [StockMovementController::class, 'edit'])->name('stock.edit');
     Route::patch('/stock/{stockMovement}', [StockMovementController::class, 'update'])->name('stock.update');
+    Route::get('/search', [SearchController::class, 'index'])->name('search')->middleware(['auth']);
 });
 
 require __DIR__ . '/auth.php';
