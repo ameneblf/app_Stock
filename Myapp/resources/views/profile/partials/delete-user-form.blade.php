@@ -1,43 +1,68 @@
-<button
-    type="button"
-    class="btn btn-danger"
-    x-data=""
-    x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
->{{ __('app.delete_account') }}</button>
+{{-- Trigger Button --}}
+<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+    {{ __('app.delete_account') }}
+</button>
 
-<x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-    <form method="post" action="{{ route('profile.destroy') }}" class="p-4">
-        @csrf
-        @method('delete')
+{{-- Bootstrap Modal --}}
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1"
+     aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
 
-        <h5>{{ __('app.delete_account_confirm_title') }}</h5>
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                    {{ __('app.delete_account_confirm_title') }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
 
-        <p class="mt-1 text-sm f-light">
-            {{ __('app.delete_account_confirm_desc') }}
-        </p>
+            <form method="POST" action="{{ route('profile.destroy') }}">
+                @csrf
+                @method('DELETE')
 
-        <div class="mt-3">
-            <x-input-label for="password" value="{{ __('app.password') }}" class="sr-only" />
+                <div class="modal-body">
+                    <p class="text-muted">
+                        {{ __('app.delete_account_confirm_desc') }}
+                    </p>
 
-            <x-text-input
-                id="password"
-                name="password"
-                type="password"
-                class="form-control mt-1"
-                placeholder="{{ __('app.password') }}"
-            />
+                    <div class="mt-3">
+                        <label for="password" class="form-label">
+                            {{ __('app.password') }}
+                        </label>
+                        <input id="password"
+                               name="password"
+                               type="password"
+                               class="form-control @if($errors->userDeletion->has('password')) is-invalid @endif"
+                               placeholder="{{ __('app.password') }}"
+                               required />
+                        @if($errors->userDeletion->has('password'))
+                            <div class="invalid-feedback">
+                                {{ $errors->userDeletion->first('password') }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
 
-            <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        {{ __('app.cancel') }}
+                    </button>
+                    <button type="submit" class="btn btn-danger">
+                        {{ __('app.delete_account') }}
+                    </button>
+                </div>
+
+            </form>
         </div>
+    </div>
+</div>
 
-        <div class="mt-3 d-flex justify-content-end">
-            <button type="button" class="btn btn-light" x-on:click="$dispatch('close')">
-                {{ __('app.cancel') }}
-            </button>
-
-            <button type="submit" class="btn btn-danger ms-3">
-                {{ __('app.delete_account') }}
-            </button>
-        </div>
-    </form>
-</x-modal>
+{{-- إعادة فتح الـ modal إذا كان في error --}}
+@if($errors->userDeletion->isNotEmpty())
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var modal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
+        modal.show();
+    });
+</script>
+@endif
