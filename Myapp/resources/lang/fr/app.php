@@ -150,6 +150,11 @@ return [
     'no_results' => 'Aucun résultat trouvé.',
 
 
+    'stock'              => 'Stock',
+    'reason_placeholder' => 'Raison (optionnelle)',
+
+
+
     'delete_account' => 'Supprimer le compte',
     'delete_account_desc' => 'Une fois votre compte supprimé, toutes ses ressources et données seront définitivement supprimées. Avant de supprimer votre compte, veuillez télécharger toutes les données ou informations que vous souhaitez conserver.',
     'delete_account_confirm_title' => 'Êtes-vous sûr de vouloir supprimer votre compte ?',

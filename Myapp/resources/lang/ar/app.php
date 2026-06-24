@@ -165,4 +165,8 @@ return [
     'send_reset_link'      => 'إرسال رابط الإعادة',
     'no_results' => 'لا توجد نتائج.',
 
+    'stock'              => 'المخزون',
+    'reason_placeholder' => 'سبب (اختياري)',
+
+
 ];

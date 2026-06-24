@@ -42,13 +42,17 @@
 
                         <div class="form-group">
                             <label>{{ __('app.password') }}</label>
-                            <div class="input-group">
+                            <div class="input-group" style="position: relative;">
                                 <span class="input-group-text"><i class="icon-lock"></i></span>
                                 <input class="form-control @error('password') is-invalid @enderror"
                                        type="password" name="password"
+                                       id="password-input"
                                        required
                                        placeholder="*********" />
-                                <div class="show-hide"><span class="show"></span></div>
+                                <span id="toggle-password"
+                                      style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10; color: #999;">
+                                    <i id="eye-icon" class="fa fa-eye"></i>
+                                </span>
                             </div>
                             @error('password')
                                 <span class="text-danger small">{{ $message }}</span>
@@ -75,4 +79,22 @@
         </div>
     </div>
 </section>
+
+<script>
+    document.getElementById('toggle-password').addEventListener('click', function () {
+        const input = document.getElementById('password-input');
+        const icon  = document.getElementById('eye-icon');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+</script>
+
 @endsection

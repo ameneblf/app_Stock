@@ -37,6 +37,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::put('/password', [App\Http\Controllers\Auth\PasswordController::class, 'update'])->name('password.update');
+
     Route::delete('/stock/{stockMovement}', [StockMovementController::class, 'destroy'])->name('stock.destroy');
     Route::get('/stock/{stockMovement}/edit', [StockMovementController::class, 'edit'])->name('stock.edit');
     Route::patch('/stock/{stockMovement}', [StockMovementController::class, 'update'])->name('stock.update');
