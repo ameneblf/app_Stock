@@ -126,35 +126,41 @@ return [
     'image_bon_sortie' => 'Image Bon Sortie',
     'login'             => 'Connexion',
     'welcome_back'       => 'Bon retour ! Connectez-vous à votre compte.',
-    'remember_password'  => 'Se souvenir du mot de passe',
+    'remember_me'  => 'Se souvenir de moi',
     'forgot_password'    => 'Mot de passe oublié ?',
     'sign_in'            => 'Se connecter',
     'confirm_delete_title' => 'Êtes-vous sûr ?',
     'confirm_delete_text'  => 'Cette action est irréversible.',
     'yes_delete'            => 'Oui, supprimer',
     // ===== Profile Page =====
-    'profile' => 'Profil',
+
     'profile_information' => 'Informations du profil',
     'profile_information_desc' => "Mettez à jour les informations du profil de votre compte et votre adresse e-mail.",
-    'name' => 'Nom',
-    'email' => 'E-mail',
+
     'email_unverified' => 'Votre adresse e-mail n\'est pas vérifiée.',
     'resend_verification' => 'Cliquez ici pour renvoyer l\'e-mail de vérification.',
     'verification_link_sent' => 'Un nouveau lien de vérification a été envoyé à votre adresse e-mail.',
-    'save' => 'Enregistrer',
+
     'saved' => 'Enregistré.',
 
     'update_password' => 'Modifier le mot de passe',
     'update_password_desc' => 'Assurez-vous que votre compte utilise un mot de passe long et aléatoire pour rester sécurisé.',
     'current_password' => 'Mot de passe actuel',
     'new_password' => 'Nouveau mot de passe',
-    'confirm_password' => 'Confirmer le mot de passe',
-    'password' => 'Mot de passe',
+
 
     'delete_account' => 'Supprimer le compte',
     'delete_account_desc' => 'Une fois votre compte supprimé, toutes ses ressources et données seront définitivement supprimées. Avant de supprimer votre compte, veuillez télécharger toutes les données ou informations que vous souhaitez conserver.',
     'delete_account_confirm_title' => 'Êtes-vous sûr de vouloir supprimer votre compte ?',
     'delete_account_confirm_desc' => 'Une fois votre compte supprimé, toutes ses ressources et données seront définitivement supprimées. Veuillez saisir votre mot de passe pour confirmer que vous souhaitez supprimer définitivement votre compte.',
-    'cancel' => 'Annuler',
+
+    'edit_movement'    => 'Modifier le mouvement',
+    'movement_updated' => 'Mouvement mis à jour avec succès.',
+    'movement_deleted' => 'Mouvement supprimé avec succès.',
+    'bon_number_in'    => 'N° Bon Entrée',
+    'bon_number_out'   => 'N° Bon Sortie',
+    'image_bon'        => 'Image du bon',
+    'forgot_password_hint' => 'Entrez votre email et nous vous enverrons un lien de réinitialisation.',
+    'send_reset_link'      => 'Envoyer le lien',
 
 ];

@@ -58,7 +58,8 @@
                         </ul>
                     </li>
 
-                    {{-- Administration --}}
+                    {{-- Administration (Admin only) --}}
+                    @role('Admin')
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['users.index','users.create','users.edit']) ? 'active' : '' }}"
                            href="javascript:void(0)">
@@ -73,6 +74,7 @@
                             </li>
                         </ul>
                     </li>
+                    @endrole
 
                 </ul>
             </div>

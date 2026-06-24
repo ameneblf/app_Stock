@@ -43,6 +43,7 @@
                                     <th>{{ __('app.image') }}</th>
                                     <th>{{ __('app.user') }}</th>
                                     <th>{{ __('app.reason') }}</th>
+                                    <th>{{ __('app.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -80,6 +81,24 @@
                                     </td>
                                     <td>{{ $movement->user->name ?? '—' }}</td>
                                     <td>{{ $movement->reason ?? '—' }}</td>
+                                    @role('Admin')
+                                    <td>
+                                        <a href="{{ route('stock.edit', $movement->id) }}" class="btn btn-sm btn-primary">
+                                            <i data-feather="edit-2"></i>
+                                        </a>
+
+                                        <form id="delete-form-{{ $movement->id }}"
+                                            action="{{ route('stock.destroy', $movement->id) }}"
+                                            method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                        </form>
+                                        <button type="button" class="btn btn-sm btn-danger"
+                                                onclick="confirmDelete({{ $movement->id }})">
+                                            <i data-feather="trash-2"></i>
+                                        </button>
+                                    </td>
+                                    @endrole
                                 </tr>
                                 @empty
                                 <tr>
@@ -87,21 +106,8 @@
                                 </tr>
                                 @endforelse
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>#</th>
-                                    <th>{{ __('app.date') }}</th>
-                                    <th>{{ __('app.product') }}</th>
-                                    <th>{{ __('app.movement_type') }}</th>
-                                    <th>{{ __('app.quantity') }}</th>
-                                    <th>{{ __('app.before') }}</th>
-                                    <th>{{ __('app.after') }}</th>
-                                    <th>{{ __('app.bon_number') }}</th>
-                                    <th>{{ __('app.image') }}</th>
-                                    <th>{{ __('app.user') }}</th>
-                                    <th>{{ __('app.reason') }}</th>
-                                </tr>
-                            </tfoot>
+                            
+
                         </table>
                     </div>
                 </div>
@@ -120,6 +126,8 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
+
 <script>
     $(document).ready(function() {
         $('#history-table').DataTable({
@@ -132,5 +140,21 @@
             ]
         });
     });
+    function confirmDelete(id) {
+        swal({
+            title: '{{ __('app.confirm_delete_title') }}',
+            text: '{{ __('app.confirm_delete_text') }}',
+            icon: 'warning',
+            buttons: {
+                cancel: '{{ __('app.cancel') }}',
+                confirm: '{{ __('app.yes_delete') }}'
+            },
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        });
+    }
 </script>
 @endpush

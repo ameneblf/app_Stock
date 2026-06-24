@@ -70,15 +70,17 @@
                                            class="btn btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form action="{{ route('categories.destroy', $category) }}"
-                                              method="POST" class="d-inline"
-                                              onsubmit="return confirm('{{ __('app.confirm_delete') }}')">
+
+                                        <form id="delete-form-{{ $category->id }}"
+                                              action="{{ route('categories.destroy', $category) }}"
+                                              method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-danger">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
                                         </form>
+                                        <button type="button" class="btn btn-danger"
+                                                onclick="confirmDelete({{ $category->id }})">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
                                     </td>
                                 </tr>
                                 @empty
@@ -115,6 +117,7 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
 <script>
     $(document).ready(function() {
         $('#categories-table').DataTable({
@@ -126,5 +129,22 @@
             ]
         });
     });
+
+    function confirmDelete(id) {
+        swal({
+            title: '{{ __('app.confirm_delete_title') }}',
+            text: '{{ __('app.confirm_delete_text') }}',
+            icon: 'warning',
+            buttons: {
+                cancel: '{{ __('app.cancel') }}',
+                confirm: '{{ __('app.yes_delete') }}'
+            },
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        });
+    }
 </script>
 @endpush

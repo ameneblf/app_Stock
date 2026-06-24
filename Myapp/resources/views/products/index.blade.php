@@ -144,20 +144,20 @@
         });
     });
     function confirmDelete(id) {
-    swal({
-        title: '{{ __('app.confirm_delete_title') }}',
-        text: '{{ __('app.confirm_delete_text') }}',
-        icon: 'warning',
-        buttons: {
-            cancel: '{{ __('app.cancel') }}',
-            confirm: '{{ __('app.yes_delete') }}'
-        },
-        dangerMode: true,
-    }).then((willDelete) => {
-        if (willDelete) {
-            document.getElementById('delete-form-' + id).submit();
-        }
-    });
-}
+        swal({
+            title: '{{ __('app.confirm_delete_title') }}',
+            text: '{{ __('app.confirm_delete_text') }}',
+            icon: 'warning',
+            buttons: {
+                cancel: '{{ __('app.cancel') }}',
+                confirm: '{{ __('app.yes_delete') }}'
+            },
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        });
+    }
 </script>
 @endpush

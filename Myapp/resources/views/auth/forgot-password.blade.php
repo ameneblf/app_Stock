@@ -1,25 +1,64 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+@extends('admin.authentication.master')
+
+@section('title', __('app.forgot_password'))
+
+@section('content')
+<section>
+    <div class="container-fluid p-0">
+        <div class="row m-0">
+            <div class="col-12 p-0">
+                <div class="login-card">
+                    <div class="login-main">
+
+                        <form class="theme-form login-form" method="POST" action="{{ route('password.email') }}">
+                            @csrf
+
+                            <h4>{{ __('app.forgot_password') }}</h4>
+                            <h6>{{ __('app.forgot_password_hint') }}</h6>
+
+                            {{-- Session Status --}}
+                            @if(session('status'))
+                                <div class="alert alert-success mb-3">
+                                    {{ session('status') }}
+                                </div>
+                            @endif
+
+                            {{-- Email --}}
+                            <div class="form-group">
+                                <label>{{ __('app.email') }}</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="icon-email"></i></span>
+                                    <input class="form-control @error('email') is-invalid @enderror"
+                                           type="email"
+                                           name="email"
+                                           value="{{ old('email') }}"
+                                           required
+                                           autofocus
+                                           placeholder="{{ __('app.email') }}">
+                                </div>
+                                @error('email')
+                                    <div class="text-danger mt-1" style="font-size:13px;">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            {{-- Submit --}}
+                            <div class="form-group">
+                                <button class="btn btn-primary btn-block" type="submit">
+                                    {{ __('app.send_reset_link') }}
+                                </button>
+                            </div>
+
+                            <p class="text-center mt-2">
+                                {{ __('app.remember_password') }}
+                                <a class="ms-1" href="{{ route('login') }}">{{ __('app.sign_in') }}</a>
+                            </p>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+</section>
+@endsection

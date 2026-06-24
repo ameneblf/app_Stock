@@ -58,7 +58,7 @@
                         <div class="form-group">
                             <div class="checkbox">
                                 <input id="checkbox1" type="checkbox" name="remember" />
-                                <label class="text-muted" for="checkbox1">{{ __('app.remember_password') }}</label>
+                                <label class="text-muted" for="checkbox1">{{ __('app.remember_me') }}</label>
                             </div>
                             @if(Route::has('password.request'))
                                 <a class="link" href="{{ route('password.request') }}">{{ __('app.forgot_password') }}</a>
