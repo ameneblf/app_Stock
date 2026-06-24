@@ -41,7 +41,7 @@
     </div>
     <div class="nav-right col pull-right right-menu p-0">
       <ul class="nav-menus">
-        <li><a class="text-dark" href="#!" onclick="javascript:toggleFullScreen()"><i data-feather="maximize"></i></a></li>
+        <li><a class="text-dark" href="#!" onclick="event.preventDefault(); toggleFullScreen();"><i data-feather="maximize"></i></a></li>
 
         <li class="onhover-dropdown">
           <div class="notification-box">
