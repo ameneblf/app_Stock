@@ -82,6 +82,54 @@
         </div>
     </div>
 
+    {{-- Stock Out Finance Widgets --}}
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card o-hidden border-0">
+                <div class="bg-primary b-r-4 card-body">
+                    <div class="media static-top-widget">
+                        <div class="align-self-center text-center"><i data-feather="dollar-sign"></i></div>
+                        <div class="media-body">
+                            <span class="m-0">{{ __('app.stock_out_total_price') }}</span>
+                            <h4 class="mb-0">{{ number_format($stockOutTotalPrice, 2, ',', ' ') }}</h4>
+                            <i class="icon-bg" data-feather="dollar-sign"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card o-hidden border-0">
+                <div class="bg-secondary b-r-4 card-body">
+                    <div class="media static-top-widget">
+                        <div class="align-self-center text-center"><i data-feather="credit-card"></i></div>
+                        <div class="media-body">
+                            <span class="m-0">{{ __('app.stock_out_paid_price') }}</span>
+                            <h4 class="mb-0">{{ number_format($stockOutPaidPrice, 2, ',', ' ') }}</h4>
+                            <i class="icon-bg" data-feather="credit-card"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card o-hidden border-0">
+                <div class="bg-primary b-r-4 card-body">
+                    <div class="media static-top-widget">
+                        <div class="align-self-center text-center"><i data-feather="clock"></i></div>
+                        <div class="media-body">
+                            <span class="m-0">{{ __('app.stock_out_rest_price') }}</span>
+                            <h4 class="mb-0">{{ number_format($stockOutRestPrice, 2, ',', ' ') }}</h4>
+                            <i class="icon-bg" data-feather="clock"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="row">
         {{-- Chart --}}
         <div class="col-xl-8">

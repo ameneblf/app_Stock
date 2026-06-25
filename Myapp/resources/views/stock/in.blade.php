@@ -62,10 +62,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">{{ __('app.date_entre_stock') }}</label>
+                            <label class="form-label">{{ __('app.date_entre_stock') }} <span class="text-danger">*</span></label>
                             <input type="date" name="date_entre_stock"
                                    class="form-control @error('date_entre_stock') is-invalid @enderror"
-                                   value="{{ old('date_entre_stock', now()->format('Y-m-d')) }}">
+                                   value="{{ old('date_entre_stock', now()->format('Y-m-d')) }}"
+                                   required>
                             @error('date_entre_stock')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

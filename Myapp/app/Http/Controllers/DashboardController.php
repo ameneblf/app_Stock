@@ -14,6 +14,9 @@ class DashboardController extends Controller
         $totalCategories = Category::count();
         $totalQuantity   = Product::sum('quantity');
         $lowStock        = Product::whereColumn('quantity', '<=', 'minimum_quantity')->count();
+        $stockOutTotalPrice = StockMovement::where('type', 'OUT')->sum('price_total');
+        $stockOutPaidPrice  = StockMovement::where('type', 'OUT')->sum('price_paid');
+        $stockOutRestPrice  = StockMovement::where('type', 'OUT')->sum('price_rest');
 
         $recentMovements = StockMovement::with(['product', 'user'])
             ->latest()
@@ -43,6 +46,9 @@ class DashboardController extends Controller
             'totalCategories',
             'totalQuantity',
             'lowStock',
+            'stockOutTotalPrice',
+            'stockOutPaidPrice',
+            'stockOutRestPrice',
             'recentMovements',
             'chartLabels',
             'chartIn',

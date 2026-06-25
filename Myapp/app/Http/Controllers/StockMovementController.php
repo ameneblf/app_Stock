@@ -38,7 +38,7 @@ class StockMovementController extends Controller
             'product_id'       => 'required|exists:products,id',
             'quantity'         => 'required|numeric|min:0',
             'bon_number'       => 'nullable|string|max:255',
-            'date_entre_stock' => 'nullable|date',
+            'date_entre_stock' => 'required|date',
             'image_bon_entree' => 'nullable|image|max:4048',
             'reason'           => 'nullable|string|max:255',
         ]);
@@ -85,7 +85,7 @@ class StockMovementController extends Controller
             'quantity'        => 'required|numeric|min:0',
             'bon_number'      => 'nullable|string|max:255',
             'block_number'    => 'nullable|string|max:255',
-            'date_sortee_stock' => 'nullable|date',
+            'date_sortee_stock' => 'required|date',
             'price_total'     => 'nullable|numeric|min:0',
             'price_paid'      => 'nullable|numeric|min:0',
             'image_bon_sortie'=> 'nullable|image|max:4048',
