@@ -196,6 +196,5 @@ return [
 'show_weekends' => 'Afficher les week-ends',
 'start_monday'  => 'Commencer par lundi',
 'narrow_weekend'=> 'Week-ends réduits',
-'view_all'      => 'Tout afficher',
 
 ];

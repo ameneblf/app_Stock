@@ -43,7 +43,7 @@
           <div class="container-fluid">
             <div class="row">
               <div class="col-md-6 footer-copyright">
-                <p class="mb-0">Copyright {{date('Y')}}-{{date('y', strtotime('+1 year'))}} © Medamene All rights reserved.</p>
+                <p class="mb-0">Copyright {{date('Y')}}-{{date('y', strtotime('+1 year'))}} © <a href="https://github.com/ameneblf" target="_blank" class="text-decoration-underline " >Medamene</a> All rights reserved.</p>
               </div>
               {{-- <div class="col-md-6">
                 <p class="pull-right mb-0">Medamene </p>
