@@ -23,11 +23,17 @@ class StockMovementController extends Controller
 
     public function history()
     {
-        $movements = StockMovement::with(['product', 'user'])
+        $movementsIn = StockMovement::with(['product', 'user'])
+            ->where('type', 'IN')
             ->latest()
-            ->paginate(15);
+            ->get();
 
-        return view('stock.history', compact('movements'));
+        $movementsOut = StockMovement::with(['product', 'user'])
+            ->where('type', 'OUT')
+            ->latest()
+            ->get();
+
+        return view('stock.history', compact('movementsIn', 'movementsOut'));
     }
 
     public function storeIn(Request $request)
@@ -88,7 +94,7 @@ class StockMovementController extends Controller
             'date_sortee_stock' => 'required|date',
             'price_total'     => 'nullable|numeric|min:0',
             'price_paid'      => 'nullable|numeric|min:0',
-            'image_bon_sortie'=> 'nullable|image|max:4048',
+            'image_bon_sortie' => 'nullable|image|max:4048',
             'reason'          => 'nullable|string|max:255',
         ]);
 
@@ -126,7 +132,7 @@ class StockMovementController extends Controller
             'type'            => 'OUT',
             'bon_number'      => $request->bon_number,
             'block_number'    => $request->block_number,
-            'image_bon_sortie'=> $imagePath,
+            'image_bon_sortie' => $imagePath,
             'date_sortee_stock' => $request->date_sortee_stock,
             'price_total'     => $priceTotal,
             'price_paid'      => $pricePaid,
@@ -212,8 +218,7 @@ class StockMovementController extends Controller
 
         // ─── 3. حفظ الحركة الحالية ───────────────────────────────────────────
         $newStockAfter = $stockMovement->stock_before + (
-            $stockMovement->type === 'IN'  ?  $quantity :
-           ($stockMovement->type === 'OUT' ? -$quantity : 0)
+            $stockMovement->type === 'IN'  ?  $quantity : ($stockMovement->type === 'OUT' ? -$quantity : 0)
         );
 
         $movementData = [
