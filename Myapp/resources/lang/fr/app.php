@@ -186,5 +186,16 @@ return [
     'reset'      => 'Réinitialiser',
     'copy'       => 'Copier',
     'print'      => 'Imprimer',
+    'calendar' => 'Calendrier',
+    'today'    => "Aujourd'hui",
+    'daily'    => 'Jour',
+    'weekly'   => 'Semaine',
+    'monthly'  => 'Mois',
+    'two_weeks'     => '2 semaines',
+'three_weeks'   => '3 semaines',
+'show_weekends' => 'Afficher les week-ends',
+'start_monday'  => 'Commencer par lundi',
+'narrow_weekend'=> 'Week-ends réduits',
+'view_all'      => 'Tout afficher',
 
 ];

@@ -13,6 +13,13 @@
                             <i data-feather="home"></i><span>{{ __('app.dashboard') }}</span>
                         </a>
                     </li>
+                    {{-- Calendar --}}
+                    <li class="dropdown">
+                        <a class="nav-link menu-title {{ routeActive('calendar.index') }}"
+                        href="{{ route('calendar.index') }}">
+                            <i data-feather="calendar"></i><span>{{ __('app.calendar') }}</span>
+                        </a>
+                    </li>
 
                     {{-- Categories --}}
                     <li class="dropdown">

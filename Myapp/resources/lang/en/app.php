@@ -175,6 +175,17 @@ return [
     'copy'       => 'Copy',
     'print'      => 'Print',
 
+    'calendar' => 'Calendar',
+    'today'    => 'Today',
+    'daily'    => 'Daily',
+    'weekly'   => 'Weekly',
+    'monthly'  => 'Monthly',
+    'two_weeks'     => '2 weeks',
+    'three_weeks'   => '3 weeks',
+    'show_weekends' => 'Show weekends',
+    'start_monday'  => 'Start week on Monday',
+    'narrow_weekend' => 'Narrower than weekdays',
+
     'stock'            => 'Stock',
     'reason_placeholder' => 'Optional reason',
     'no_results' => 'No results found.',
