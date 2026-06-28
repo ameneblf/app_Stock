@@ -60,7 +60,7 @@ return [
     'date'             => 'Date',
     'date_stock'       => 'Date stock',
     'date_entre_stock' => 'Date entrée stock',
-    'date_sortee_stock'=> 'Date sortie stock',
+    'date_sortee_stock' => 'Date sortie stock',
     'product'          => 'Produit',
     'type'             => 'Type',
     'movement_type'    => 'Type',
@@ -179,5 +179,12 @@ return [
     'image_bon'        => 'Image du bon',
     'forgot_password_hint' => 'Entrez votre email et nous vous enverrons un lien de réinitialisation.',
     'send_reset_link'      => 'Envoyer le lien',
+
+    'all'        => 'Tous',
+    'date_from'  => 'Date début',
+    'date_to'    => 'Date fin',
+    'reset'      => 'Réinitialiser',
+    'copy'       => 'Copier',
+    'print'      => 'Imprimer',
 
 ];

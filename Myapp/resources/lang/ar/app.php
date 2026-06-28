@@ -60,7 +60,7 @@ return [
     'date'             => 'التاريخ',
     'date_stock'       => 'تاريخ المخزون',
     'date_entre_stock' => 'تاريخ دخول المخزون',
-    'date_sortee_stock'=> 'تاريخ خروج المخزون',
+    'date_sortee_stock' => 'تاريخ خروج المخزون',
     'product'          => 'المنتج',
     'type'             => 'النوع',
     'movement_type'    => 'النوع',
@@ -178,6 +178,11 @@ return [
 
     'stock'              => 'المخزون',
     'reason_placeholder' => 'سبب (اختياري)',
-
+    'all'        => 'الكل',
+    'date_from'  => 'من تاريخ',
+    'date_to'    => 'إلى تاريخ',
+    'reset'      => 'إعادة تعيين',
+    'copy'       => 'نسخ',
+    'print'      => 'طباعة',
 
 ];

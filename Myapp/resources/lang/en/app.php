@@ -60,7 +60,7 @@ return [
     'date'             => 'Date',
     'date_stock'       => 'Stock date',
     'date_entre_stock' => 'Stock entry date',
-    'date_sortee_stock'=> 'Stock exit date',
+    'date_sortee_stock' => 'Stock exit date',
     'product'          => 'Product',
     'type'             => 'Type',
     'movement_type'    => 'Type',
@@ -168,7 +168,12 @@ return [
     'forgot_password_hint' => 'Enter your email and we will send you a reset link.',
     'send_reset_link'      => 'Send Reset Link',
 
-    
+    'all'        => 'All',
+    'date_from'  => 'Date from',
+    'date_to'    => 'Date to',
+    'reset'      => 'Reset',
+    'copy'       => 'Copy',
+    'print'      => 'Print',
 
     'stock'            => 'Stock',
     'reason_placeholder' => 'Optional reason',

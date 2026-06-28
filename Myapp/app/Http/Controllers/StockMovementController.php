@@ -33,7 +33,11 @@ class StockMovementController extends Controller
             ->latest()
             ->get();
 
-        return view('stock.history', compact('movementsIn', 'movementsOut'));
+        $products = Product::where('status', 1)->orderBy('name')->get();
+
+        $users = \App\Models\User::orderBy('name')->get();
+
+        return view('stock.history', compact('movementsIn', 'movementsOut', 'products', 'users'));
     }
 
     public function storeIn(Request $request)

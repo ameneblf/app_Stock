@@ -6,17 +6,66 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatable-extension.css') }}">
 <style>
-    .nav-tabs.border-tab.nav-primary .nav-link.active {
-        border-bottom: 2px solid #5867dd;
-        color: #5867dd;
+    /* ── Tabs ── */
+    .nav-tabs.border-tab .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
-    .dt-ext table {
-        width: 100% !important;
+    .nav-tabs.border-tab .nav-link svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
-    .dt-ext th, .dt-ext td {
-        vertical-align: middle;
-        white-space: nowrap;
+
+    /* ── Filters bar ── */
+    .history-filters {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
     }
+    .history-filters .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 150px;
+    }
+    .history-filters .filter-group label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin: 0;
+    }
+    .history-filters .filter-group select,
+    .history-filters .filter-group input {
+        font-size: 13px;
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+    .history-filters .btn-reset {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 13px;
+        align-self: flex-end;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* ── Table ── */
+    .dt-ext table { width: 100% !important; }
+    .dt-ext th, .dt-ext td { vertical-align: middle; white-space: nowrap; }
+
     .history-export-actions {
         display: flex;
         flex-wrap: wrap;
@@ -50,19 +99,18 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header pb-0">
-                    {{-- Tabs --}}
                     <ul class="nav nav-tabs border-tab nav-primary" id="history-tab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" id="tab-in-tab" data-bs-toggle="tab"
-                               href="#tab-in" role="tab" aria-selected="true">
+                            <a class="nav-link active" id="tab-in-tab"
+                               data-bs-toggle="tab" href="#tab-in" role="tab">
                                 <i data-feather="arrow-down-circle"></i>
                                 {{ __('app.stock_in') }}
                                 <span class="badge badge-light-success ms-1">{{ $movementsIn->count() }}</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" id="tab-out-tab" data-bs-toggle="tab"
-                               href="#tab-out" role="tab" aria-selected="false">
+                            <a class="nav-link" id="tab-out-tab"
+                               data-bs-toggle="tab" href="#tab-out" role="tab">
                                 <i data-feather="arrow-up-circle"></i>
                                 {{ __('app.stock_out') }}
                                 <span class="badge badge-light-danger ms-1">{{ $movementsOut->count() }}</span>
@@ -74,9 +122,43 @@
                 <div class="card-body">
                     <div class="tab-content" id="history-tabContent">
 
-                        {{-- ═══════════════ TAB IN ═══════════════ --}}
+                        {{-- ══════════════════ TAB IN ══════════════════ --}}
                         <div class="tab-pane fade show active" id="tab-in" role="tabpanel">
-                            <div class="dt-ext table-responsive mt-3">
+
+                            {{-- Filters IN --}}
+                            <div class="history-filters mt-3">
+                                <div class="filter-group">
+                                    <label>{{ __('app.product') }}</label>
+                                    <select id="filter-in-product">
+                                        <option value="">— {{ __('app.all') }} —</option>
+                                        @foreach($products as $p)
+                                            <option value="{{ $p->name }}">{{ $p->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.user') }}</label>
+                                    <select id="filter-in-user">
+                                        <option value="">— {{ __('app.all') }} —</option>
+                                        @foreach($users as $u)
+                                            <option value="{{ $u->name }}">{{ $u->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.date_entre_stock') }} — {{ __('app.date_from') }}</label>
+                                    <input type="date" id="filter-in-date-from">
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.date_entre_stock') }} — {{ __('app.date_to') }}</label>
+                                    <input type="date" id="filter-in-date-to">
+                                </div>
+                                <button class="btn btn-outline-secondary btn-reset" id="reset-in">
+                                    <i data-feather="x-circle"></i> {{ __('app.reset') }}
+                                </button>
+                            </div>
+
+                            <div class="dt-ext table-responsive">
                                 <table class="display table table-striped table-hover nowrap" id="table-in">
                                     <thead>
                                         <tr>
@@ -106,7 +188,9 @@
                                             <td>{{ $movement->quantity }}</td>
                                             <td>{{ $movement->stock_before }}</td>
                                             <td>{{ $movement->stock_after }}</td>
-                                            <td>{{ optional($movement->date_entre_stock)->format('d/m/Y') ?? '—' }}</td>
+                                            <td data-order="{{ optional($movement->date_entre_stock)->timestamp ?? 0 }}">
+                                                {{ optional($movement->date_entre_stock)->format('d/m/Y') ?? '—' }}
+                                            </td>
                                             <td>{{ $movement->bon_number ?? '—' }}</td>
                                             <td>
                                                 @if($movement->image_bon_entree)
@@ -121,7 +205,9 @@
                                             </td>
                                             <td>{{ $movement->user->name ?? '—' }}</td>
                                             <td>{{ $movement->reason ?? '—' }}</td>
-                                            <td>{{ $movement->created_at->format('d/m/Y H:i') }}</td>
+                                            <td data-order="{{ $movement->created_at->timestamp }}">
+                                                {{ $movement->created_at->format('d/m/Y H:i') }}
+                                            </td>
                                             @role('Admin')
                                             <td>
                                                 <a href="{{ route('stock.edit', $movement->id) }}"
@@ -131,8 +217,7 @@
                                                 <form id="delete-form-in-{{ $movement->id }}"
                                                       action="{{ route('stock.destroy', $movement->id) }}"
                                                       method="POST" style="display:inline;">
-                                                    @csrf
-                                                    @method('DELETE')
+                                                    @csrf @method('DELETE')
                                                 </form>
                                                 <button type="button" class="btn btn-sm btn-danger"
                                                         onclick="confirmDelete('in', {{ $movement->id }})">
@@ -153,9 +238,43 @@
                             </div>
                         </div>
 
-                        {{-- ═══════════════ TAB OUT ═══════════════ --}}
+                        {{-- ══════════════════ TAB OUT ══════════════════ --}}
                         <div class="tab-pane fade" id="tab-out" role="tabpanel">
-                            <div class="dt-ext table-responsive mt-3">
+
+                            {{-- Filters OUT --}}
+                            <div class="history-filters mt-3">
+                                <div class="filter-group">
+                                    <label>{{ __('app.product') }}</label>
+                                    <select id="filter-out-product">
+                                        <option value="">— {{ __('app.all') }} —</option>
+                                        @foreach($products as $p)
+                                            <option value="{{ $p->name }}">{{ $p->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.user') }}</label>
+                                    <select id="filter-out-user">
+                                        <option value="">— {{ __('app.all') }} —</option>
+                                        @foreach($users as $u)
+                                            <option value="{{ $u->name }}">{{ $u->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.date_sortee_stock') }} — {{ __('app.date_from') }}</label>
+                                    <input type="date" id="filter-out-date-from">
+                                </div>
+                                <div class="filter-group">
+                                    <label>{{ __('app.date_sortee_stock') }} — {{ __('app.date_to') }}</label>
+                                    <input type="date" id="filter-out-date-to">
+                                </div>
+                                <button class="btn btn-outline-secondary btn-reset" id="reset-out">
+                                    <i data-feather="x-circle"></i> {{ __('app.reset') }}
+                                </button>
+                            </div>
+
+                            <div class="dt-ext table-responsive">
                                 <table class="display table table-striped table-hover nowrap" id="table-out">
                                     <thead>
                                         <tr>
@@ -189,7 +308,9 @@
                                             <td>{{ $movement->quantity }}</td>
                                             <td>{{ $movement->stock_before }}</td>
                                             <td>{{ $movement->stock_after }}</td>
-                                            <td>{{ optional($movement->date_sortee_stock)->format('d/m/Y') ?? '—' }}</td>
+                                            <td data-order="{{ optional($movement->date_sortee_stock)->timestamp ?? 0 }}">
+                                                {{ optional($movement->date_sortee_stock)->format('d/m/Y') ?? '—' }}
+                                            </td>
                                             <td>{{ $movement->block_number ?? '—' }}</td>
                                             <td>{{ $movement->bon_number ?? '—' }}</td>
                                             <td>{{ $movement->price_total ?? '—' }}</td>
@@ -208,7 +329,9 @@
                                             </td>
                                             <td>{{ $movement->user->name ?? '—' }}</td>
                                             <td>{{ $movement->reason ?? '—' }}</td>
-                                            <td>{{ $movement->created_at->format('d/m/Y H:i') }}</td>
+                                            <td data-order="{{ $movement->created_at->timestamp }}">
+                                                {{ $movement->created_at->format('d/m/Y H:i') }}
+                                            </td>
                                             @role('Admin')
                                             <td>
                                                 <a href="{{ route('stock.edit', $movement->id) }}"
@@ -218,8 +341,7 @@
                                                 <form id="delete-form-out-{{ $movement->id }}"
                                                       action="{{ route('stock.destroy', $movement->id) }}"
                                                       method="POST" style="display:inline;">
-                                                    @csrf
-                                                    @method('DELETE')
+                                                    @csrf @method('DELETE')
                                                 </form>
                                                 <button type="button" class="btn btn-sm btn-danger"
                                                         onclick="confirmDelete('out', {{ $movement->id }})">
@@ -264,17 +386,50 @@
 <script>
 $(document).ready(function () {
 
+    // ─── Custom date range filter ─────────────────────────────────────────────
+    // يشتغل على date_entre_stock (col 6) لـ IN
+    // و date_sortee_stock (col 6) لـ OUT
+    $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+        const tableId = settings.nTable.id;
+
+        let dateFrom, dateTo;
+
+        if (tableId === 'table-in') {
+            dateFrom = $('#filter-in-date-from').val();
+            dateTo   = $('#filter-in-date-to').val();
+        } else if (tableId === 'table-out') {
+            dateFrom = $('#filter-out-date-from').val();
+            dateTo   = $('#filter-out-date-to').val();
+        } else {
+            return true;
+        }
+
+        if (!dateFrom && !dateTo) return true;
+
+        // col index 6 في كلا الـ tables = date_entre_stock أو date_sortee_stock
+        const cell  = settings.aoData[dataIndex].anCells?.[6];
+        const rowTs = cell ? parseInt(cell.getAttribute('data-order') || 0) : 0;
+
+        // سجل بدون تاريخ — ما يظهرش عند الفلترة
+        if (rowTs === 0) return false;
+
+        const from = dateFrom ? new Date(dateFrom).getTime() / 1000 : null;
+        const to   = dateTo   ? (new Date(dateTo).getTime() / 1000) + 86399 : null;
+
+        if (from && rowTs < from) return false;
+        if (to   && rowTs > to)   return false;
+        return true;
+    });
+
+    // ─── Export buttons factory ───────────────────────────────────────────────
     const exportFormatter = {
         body: function (data) {
             return $('<div>').html(data).text().replace(/\s+/g, ' ').trim();
         }
     };
 
-    const dtConfig = (tableId, filename, title, adminTargets) => ({
-        dom: "<'history-export-actions'B><'row'<'col-sm-6'l><'col-sm-6'f>>" +
-             "<'row'<'col-sm-12'tr>>" +
-             "<'row'<'col-sm-5'i><'col-sm-7'p>>",
-        buttons: [
+    function makeButtons(filename, title) {
+        return [
             {
                 extend: 'copy', text: '{{ __('app.copy') }}',
                 exportOptions: { columns: ':visible:not(.no-export)', format: exportFormatter }
@@ -296,7 +451,7 @@ $(document).ready(function () {
                     doc.styles.tableHeader.fontSize = 8;
                     doc.styles.title.fontSize = 14;
                     doc.pageMargins = [18, 28, 18, 28];
-                    if (doc.content[1] && doc.content[1].table) {
+                    if (doc.content[1]?.table) {
                         doc.content[1].layout = 'lightHorizontalLines';
                         doc.content[1].table.widths =
                             Array(doc.content[1].table.body[0].length).fill('*');
@@ -307,60 +462,97 @@ $(document).ready(function () {
                 extend: 'print', text: '{{ __('app.print') }}', title: title,
                 exportOptions: { columns: ':visible:not(.no-export)', format: exportFormatter }
             }
-        ],
+        ];
+    }
+
+    // ─── drawCallback مشترك ───────────────────────────────────────────────────
+    function drawCallback() {
+        const pageInfo = this.api().page.info();
+        this.api().column(0, { page: 'current' }).nodes().each(function (cell, i) {
+            cell.innerHTML = pageInfo.start + i + 1;
+        });
+        if (typeof feather !== 'undefined') feather.replace();
+    }
+
+    // ─── DataTable IN ─────────────────────────────────────────────────────────
+    const dtIn = $('#table-in').DataTable({
+        dom: "<'history-export-actions'B><'row'<'col-sm-6'l><'col-sm-6'f>>" +
+             "<'row'<'col-sm-12'tr>>" +
+             "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: makeButtons('Stock_IN', '{{ __('app.stock_in') }}'),
         responsive: true,
         pageLength: 15,
         lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
         order: [[11, 'desc']],
         columnDefs: [
             { orderable: false, searchable: false, targets: [0, 8] },
-            ...(adminTargets ? [{ orderable: false, searchable: false, targets: adminTargets }] : [])
-        ],
-        drawCallback: function () {
-            const pageInfo = this.api().page.info();
-            this.api().column(0, { page: 'current' }).nodes().each(function (cell, i) {
-                cell.innerHTML = pageInfo.start + i + 1;
-            });
-        }
-    });
-
-    // ─── DataTable IN ─────────────────────────────────────────────────────────
-    @role('Admin')
-    const tableIn = $('#table-in').DataTable({
-        ...dtConfig('Stock_IN', '{{ __('app.stock_in') }}', [12]),
-    });
-    @else
-    const tableIn = $('#table-in').DataTable({
-        ...dtConfig('Stock_IN', '{{ __('app.stock_in') }}', null),
-        columnDefs: [{ orderable: false, searchable: false, targets: [0, 8] }]
-    });
-    @endrole
-
-    // ─── DataTable OUT ────────────────────────────────────────────────────────
-    // يتهيأ عند أول فتح للـ tab لتفادي مشكلة الـ width
-    let tableOutInit = false;
-    $('#tab-out-tab').on('shown.bs.tab', function () {
-        if (!tableOutInit) {
             @role('Admin')
-            $('#table-out').DataTable({
-                ...dtConfig('Stock_OUT', '{{ __('app.stock_out') }}', [16]),
-            });
-            @else
-            $('#table-out').DataTable({
-                ...dtConfig('Stock_OUT', '{{ __('app.stock_out') }}', null),
-                columnDefs: [{ orderable: false, searchable: false, targets: [0, 12] }]
-            });
+            { orderable: false, searchable: false, targets: [12] },
             @endrole
-            tableOutInit = true;
-        }
+        ],
+        drawCallback: drawCallback
     });
 
-    // ─── Feather Icons refresh بعد كل render ─────────────────────────────────
-    $('#table-in, #table-out').on('draw.dt', function () {
-        if (typeof feather !== 'undefined') feather.replace();
+    // فلاتر IN
+    $('#filter-in-product').on('change', function () {
+        dtIn.column(2).search(this.value).draw();
     });
+    $('#filter-in-user').on('change', function () {
+        dtIn.column(9).search(this.value).draw();
+    });
+    $('#filter-in-date-from, #filter-in-date-to').on('change', function () {
+        dtIn.draw();
+    });
+    $('#reset-in').on('click', function () {
+        $('#filter-in-product, #filter-in-user').val('');
+        $('#filter-in-date-from, #filter-in-date-to').val('');
+        dtIn.search('').columns().search('').draw();
+    });
+
+    // ─── DataTable OUT — lazy init ────────────────────────────────────────────
+    let dtOut = null;
+
+    $('#tab-out-tab').on('shown.bs.tab', function () {
+        if (dtOut) return;
+
+        dtOut = $('#table-out').DataTable({
+            dom: "<'history-export-actions'B><'row'<'col-sm-6'l><'col-sm-6'f>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            buttons: makeButtons('Stock_OUT', '{{ __('app.stock_out') }}'),
+            responsive: true,
+            pageLength: 15,
+            lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
+            order: [[15, 'desc']],
+            columnDefs: [
+                { orderable: false, searchable: false, targets: [0, 12] },
+                @role('Admin')
+                { orderable: false, searchable: false, targets: [16] },
+                @endrole
+            ],
+            drawCallback: drawCallback
+        });
+
+        // فلاتر OUT
+        $('#filter-out-product').on('change', function () {
+            dtOut.column(2).search(this.value).draw();
+        });
+        $('#filter-out-user').on('change', function () {
+            dtOut.column(13).search(this.value).draw();
+        });
+        $('#filter-out-date-from, #filter-out-date-to').on('change', function () {
+            dtOut.draw();
+        });
+        $('#reset-out').on('click', function () {
+            $('#filter-out-product, #filter-out-user').val('');
+            $('#filter-out-date-from, #filter-out-date-to').val('');
+            dtOut.search('').columns().search('').draw();
+        });
+    });
+
 });
 
+// ─── Confirm Delete ───────────────────────────────────────────────────────────
 function confirmDelete(prefix, id) {
     swal({
         title: '{{ __('app.confirm_delete_title') }}',
