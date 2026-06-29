@@ -259,4 +259,4 @@ This project is proprietary. All rights reserved.
 ## 👨‍💻 Author
 
 **Mohamed Amine Belfencha** — Full-Stack Developer & Graphic Designer  
-[LinkedIn](https://www.linkedin.com/in/medamene/) · [Behance](behance.net/Medamene)
+[LinkedIn](https://www.linkedin.com/in/medamene/) · [Behance](https://behance.net/Medamene/)
