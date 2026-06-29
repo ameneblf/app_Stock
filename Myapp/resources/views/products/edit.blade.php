@@ -29,15 +29,6 @@
                         @method('PUT')
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.reference') }} <span class="text-danger">*</span></label>
-                                <input type="text" name="reference"
-                                       class="form-control @error('reference') is-invalid @enderror"
-                                       value="{{ old('reference', $product->reference) }}">
-                                @error('reference')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.name') }} <span class="text-danger">*</span></label>
@@ -70,8 +61,9 @@
                                 <label class="form-label">{{ __('app.status') }} <span class="text-danger">*</span></label>
                                 <select name="status"
                                         class="form-select @error('status') is-invalid @enderror">
-                                    <option value="active"   {{ old('status', $product->status) == 1 ? 'selected' : '' }}>{{ __('app.active') }}</option>
-                                    <option value="inactive" {{ old('status', $product->status) == 0 ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
+                                    {{-- FIX: compare string 'active'/'inactive' not 1/0 --}}
+                                    <option value="active"   {{ old('status', $product->status) == 'active'   ? 'selected' : '' }}>{{ __('app.active') }}</option>
+                                    <option value="inactive" {{ old('status', $product->status) == 'inactive' ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
                                 </select>
                                 @error('status')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -94,16 +86,6 @@
                                        class="form-control @error('minimum_quantity') is-invalid @enderror"
                                        value="{{ old('minimum_quantity', $product->minimum_quantity) }}">
                                 @error('minimum_quantity')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.block_number') }}</label>
-                                <input type="text" name="block_number"
-                                       class="form-control @error('block_number') is-invalid @enderror"
-                                       value="{{ old('block_number', $product->block_number) }}">
-                                @error('block_number')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
