@@ -1,0 +1,3 @@
+.DS_Store
+Myapp_electron/release/
+Myapp_electron/database/database.sqlite

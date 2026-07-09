@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Custom Badges */
+.badge-light-success {
+    background-color: rgba(81, 187, 37, 0.15) !important;
+    color: #51bb25 !important;
+}
+
+.badge-light-danger {
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    color: #dc3545 !important;
+}
+
+.badge-light-warning {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    color: #ffc107 !important;
+}
+
+.badge-light-primary {
+    background-color: rgba(88, 103, 221, 0.15) !important;
+    color: #5867dd !important;
+}
+
+.badge-light-info {
+    background-color: rgba(13, 202, 240, 0.15) !important;
+    color: #0dcaf0 !important;
+}
+
+.riad-stone-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: #2c2c2c;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.riad-stone-logo::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background-color: #b08d57;
+    margin-top: 4px;
+    border-radius: 2px;
+}

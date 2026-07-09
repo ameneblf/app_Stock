@@ -1,0 +1,7 @@
+{
+    "mode": "client",
+    "serverHost": "127.0.0.1",
+    "serverPort": null,
+    "serverUrl": "http://192.168.1.10:8000",
+    "publicUrl": null
+}
