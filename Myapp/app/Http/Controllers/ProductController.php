@@ -17,6 +17,10 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge([
+            'status' => $request->input('status') ?: 'active',
+        ]);
+
         $this->normalizeDecimalInputs($request, [
             'quantity',
             'minimum_quantity',

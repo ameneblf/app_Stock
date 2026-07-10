@@ -61,9 +61,9 @@
                                 <label class="form-label">{{ __('app.status') }} <span class="text-danger">*</span></label>
                                 <select name="status"
                                         class="form-select @error('status') is-invalid @enderror">
-                                    {{-- FIX: compare string 'active'/'inactive' not 1/0 --}}
-                                    <option value="active"   {{ old('status', $product->status) == 'active'   ? 'selected' : '' }}>{{ __('app.active') }}</option>
-                                    <option value="inactive" {{ old('status', $product->status) == 'inactive' ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
+                                    @php($currentStatus = old('status', $product->status ? 'active' : 'inactive'))
+                                    <option value="active"   {{ $currentStatus == 'active'   ? 'selected' : '' }}>{{ __('app.active') }}</option>
+                                    <option value="inactive" {{ $currentStatus == 'inactive' ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
                                 </select>
                                 @error('status')
                                     <div class="invalid-feedback">{{ $message }}</div>

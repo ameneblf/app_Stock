@@ -61,7 +61,7 @@
                                 <label class="form-label">{{ __('app.status') }} <span class="text-danger">*</span></label>
                                 <select name="status"
                                         class="form-select @error('status') is-invalid @enderror">
-                                    <option value="active"   {{ old('status') == 'active'   ? 'selected' : '' }}>{{ __('app.active') }}</option>
+                                    <option value="active"   {{ old('status', 'active') == 'active'   ? 'selected' : '' }}>{{ __('app.active') }}</option>
                                     <option value="inactive" {{ old('status') == 'inactive' ? 'selected' : '' }}>{{ __('app.inactive') }}</option>
                                 </select>
                                 @error('status')
