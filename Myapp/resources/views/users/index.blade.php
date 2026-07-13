@@ -34,13 +34,6 @@
                 </div>
                 <div class="card-body">
 
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-
                     <div class="dt-ext table-responsive">
                         <table class="display" id="users-table">
                             <thead>

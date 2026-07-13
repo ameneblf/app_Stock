@@ -24,13 +24,6 @@
                 </div>
                 <div class="card-body">
 
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-
                     <form action="{{ route('stock.out.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
@@ -67,6 +60,16 @@
                                    class="form-control @error('block_number') is-invalid @enderror"
                                    value="{{ old('block_number') }}">
                             @error('block_number')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ __('app.customer') }}</label>
+                            <input type="text" name="customer_name"
+                                   class="form-control @error('customer_name') is-invalid @enderror"
+                                   value="{{ old('customer_name') }}">
+                            @error('customer_name')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

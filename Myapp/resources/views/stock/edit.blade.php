@@ -118,6 +118,18 @@
                             </div>
 
                             <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.customer') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="customer_name"
+                                           class="form-control @error('customer_name') is-invalid @enderror"
+                                           value="{{ old('customer_name', $stockMovement->customer_name) }}">
+                                    @error('customer_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">{{ __('app.date_sortee_stock') }}</label>
                                 <div class="col-sm-9">
                                     <input type="date" name="date_sortee_stock"

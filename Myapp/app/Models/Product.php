@@ -12,7 +12,9 @@ class Product extends Model
     protected $fillable = [
         'category_id',
         'name',
+        'reference',
         'description',
+        'color',
         'quantity',
         'minimum_quantity',
         'length',
@@ -40,5 +42,10 @@ class Product extends Model
     public function movements()
     {
         return $this->hasMany(StockMovement::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
     }
 }

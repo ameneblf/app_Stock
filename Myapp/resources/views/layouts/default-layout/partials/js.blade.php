@@ -8,6 +8,8 @@
 <!-- Bootstrap js-->
 <script src="{{asset('assets/js/bootstrap/popper.min.js')}}"></script>
 <script src="{{asset('assets/js/bootstrap/bootstrap.min.js')}}"></script>
+<script src="{{asset('assets/js/notify/bootstrap-notify.min.js')}}"></script>
+@includeIf('layouts.default-layout.partials.flash-notifications')
 <!-- Plugins JS start-->
 @stack('scripts')
 <!-- Plugins JS Ends-->

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -32,7 +33,9 @@ class ProductController extends Controller
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
             'name'             => 'required|string|max:255',
+            'reference'        => 'nullable|string|max:255',
             'description'      => 'nullable|string',
+            'color'            => 'nullable|string|max:255',
             'quantity'         => 'required|numeric|min:0',
             'minimum_quantity' => 'required|numeric|min:0',
             'width'            => 'nullable|numeric|min:0',
@@ -40,13 +43,17 @@ class ProductController extends Controller
             'thickness'        => 'nullable|numeric|min:0',
             'location'         => 'nullable|string|max:255',
             'image'            => 'nullable|image|max:2048',
+            'images'           => 'nullable|array|max:8',
+            'images.*'         => 'image|max:4096',
             'status'           => 'required|in:active,inactive',
         ]);
 
         $data = $request->only([
             'category_id',
             'name',
+            'reference',
             'description',
+            'color',
             'quantity',
             'minimum_quantity',
             'width',
@@ -64,7 +71,9 @@ class ProductController extends Controller
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        Product::create($data);
+        $product = Product::create($data);
+
+        $this->storeGalleryImages($request, $product);
 
         return redirect()->route('products.index')
             ->with('success', __('app.product_created'));
@@ -83,7 +92,9 @@ class ProductController extends Controller
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
             'name'             => 'required|string|max:255',
+            'reference'        => 'nullable|string|max:255',
             'description'      => 'nullable|string',
+            'color'            => 'nullable|string|max:255',
             'quantity'         => 'required|numeric|min:0',
             'minimum_quantity' => 'required|numeric|min:0',
             'width'            => 'nullable|numeric|min:0',
@@ -91,13 +102,17 @@ class ProductController extends Controller
             'thickness'        => 'nullable|numeric|min:0',
             'location'         => 'nullable|string|max:255',
             'image'            => 'nullable|image|max:2048',
+            'images'           => 'nullable|array|max:8',
+            'images.*'         => 'image|max:4096',
             'status'           => 'required|in:active,inactive',
         ]);
 
         $data = $request->only([
             'category_id',
             'name',
+            'reference',
             'description',
+            'color',
             'quantity',
             'minimum_quantity',
             'width',
@@ -119,6 +134,7 @@ class ProductController extends Controller
         }
 
         $product->update($data);
+        $this->storeGalleryImages($request, $product);
 
         return redirect()->route('products.index')
             ->with('success', __('app.product_updated'));
@@ -130,11 +146,18 @@ class ProductController extends Controller
         return view('products.create', compact('categories'));
     }
 
+    public function show(Product $product)
+    {
+        $product->load(['category', 'images']);
+        return view('products.show', compact('product'));
+    }
+
 
 
     public function edit(Product $product)
     {
         $categories = Category::where('status', 1)->get();
+        $product->load('images');
         return view('products.edit', compact('product', 'categories'));
     }
 
@@ -145,10 +168,33 @@ class ProductController extends Controller
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }
+
+        foreach ($product->images as $image) {
+            Storage::disk('public')->delete($image->path);
+        }
+
         $product->delete();
 
         return redirect()->route('products.index')
             ->with('success', 'Product deleted successfully.');
+    }
+
+    public function destroyImage(ProductImage $productImage)
+    {
+        Storage::disk('public')->delete($productImage->path);
+        $productImage->delete();
+
+        return back()->with('success', __('app.product_image_deleted'));
+    }
+
+    public function destroyMainImage(Product $product)
+    {
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
+            $product->update(['image' => null]);
+        }
+
+        return back()->with('success', __('app.product_image_deleted'));
     }
 
     private function normalizeDecimalInputs(Request $request, array $fields): void
@@ -177,5 +223,18 @@ class ProductController extends Controller
         }
 
         return str_replace(',', '.', $value);
+    }
+
+    private function storeGalleryImages(Request $request, Product $product): void
+    {
+        if (!$request->hasFile('images')) {
+            return;
+        }
+
+        foreach ($request->file('images') as $image) {
+            $product->images()->create([
+                'path' => $image->store('products/gallery', 'public'),
+            ]);
+        }
     }
 }

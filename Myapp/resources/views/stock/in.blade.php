@@ -24,13 +24,6 @@
                 </div>
                 <div class="card-body">
 
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-
                     <form action="{{ route('stock.in.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 

@@ -5,55 +5,210 @@
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/calendar.css') }}">
 <style>
-    #calendar { height: 700px; }
+    .calendar-shell {
+        border: 1px solid #e7edf3;
+        box-shadow: 0 10px 28px rgba(22, 31, 45, 0.06);
+    }
 
-    /* ── Legend ── */
-    .calendar-legend {
+    .calendar-shell .card-body {
+        padding: 0;
+    }
+
+    .calendar-toolbar {
         display: flex;
-        gap: 18px;
+        justify-content: space-between;
         align-items: center;
+        gap: 16px;
         flex-wrap: wrap;
-        padding: 10px 0 14px 0;
-        border-bottom: 1px solid #f1f1f1;
-        margin-bottom: 16px;
+        padding: 18px 22px;
+        border-bottom: 1px solid #e7edf3;
+        background: #f8fafc;
     }
-    .legend-item {
-        display: flex;
+
+    .calendar-nav,
+    .calendar-view-toggle {
+        display: inline-flex;
         align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .calendar-icon-btn,
+    .calendar-today-btn,
+    .calendar-view-btn {
+        height: 36px;
+        border-radius: 6px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         gap: 6px;
-        font-size: 13px;
-        font-weight: 500;
-        color: #444;
-    }
-    .legend-dot {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        flex-shrink: 0;
+        line-height: 1;
     }
 
-    /* ── Controls ── */
-    #menu-navi {
-        padding: 10px 0;
-        border-bottom: 1px solid #f1f1f1;
-        margin-bottom: 16px;
-    }
-    #renderRange {
-        font-size: 16px;
-        font-weight: 600;
-        color: #333;
-        margin-left: 8px;
+    .calendar-icon-btn {
+        width: 36px;
+        padding: 0;
+        gap: 0;
     }
 
-    /* View buttons active state */
-    .view-btn.active,
-    .view-btn:focus {
-        background-color: #5867dd !important;
-        border-color: #5867dd !important;
+    .calendar-today-btn {
+        padding: 0 16px;
+    }
+
+    .calendar-view-btn {
+        min-width: 92px;
+    }
+
+    .calendar-view-btn.is-active {
+        background: #24695c !important;
+        border-color: #24695c !important;
         color: #fff !important;
     }
 
-    /* ── Detail Popup ── */
+    .calendar-range {
+        min-width: 210px;
+        color: #1f2937;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .calendar-insights {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        border-bottom: 1px solid #e7edf3;
+        background: #fff;
+    }
+
+    .calendar-insight {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 22px;
+        border-right: 1px solid #e7edf3;
+    }
+
+    .calendar-insight:last-child {
+        border-right: 0;
+    }
+
+    .calendar-insight-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 17px;
+        flex: 0 0 auto;
+    }
+
+    .calendar-insight-icon-warm {
+        background: #9f714a;
+    }
+
+    .calendar-insight-icon-deep {
+        background: #17433b;
+    }
+
+    .calendar-toolbar .fa,
+    .calendar-insight-icon .fa {
+        font-family: FontAwesome !important;
+        font-weight: normal;
+        line-height: 1;
+        color: inherit;
+    }
+
+    .calendar-toolbar .btn-outline-primary {
+        color: #24695c !important;
+        border-color: #24695c !important;
+    }
+
+    .calendar-toolbar .btn-outline-primary .fa {
+        color: #24695c !important;
+    }
+
+    .calendar-toolbar .btn-outline-primary:hover,
+    .calendar-toolbar .btn-outline-primary:focus,
+    .calendar-toolbar .btn-outline-primary.is-active {
+        background: #24695c !important;
+        border-color: #24695c !important;
+        color: #fff !important;
+    }
+
+    .calendar-toolbar .btn-outline-primary:hover .fa,
+    .calendar-toolbar .btn-outline-primary:focus .fa,
+    .calendar-toolbar .btn-outline-primary.is-active .fa {
+        color: #fff !important;
+    }
+
+    .calendar-toolbar .btn-primary .fa {
+        color: #fff !important;
+    }
+
+    [dir="rtl"] .calendar-toolbar .fa-chevron-left,
+    [dir="rtl"] .calendar-toolbar .fa-chevron-right,
+    [dir="rtl"] .calendar-toolbar .fa-list,
+    [dir="rtl"] .calendar-toolbar .fa-columns {
+        transform: scaleX(-1);
+    }
+
+    .calendar-insight small {
+        display: block;
+        color: #687385;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+
+    .calendar-insight strong {
+        display: block;
+        color: #1f2937;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .calendar-surface {
+        padding: 18px;
+    }
+
+    #calendar {
+        min-height: 680px;
+        height: calc(100vh - 290px);
+    }
+
+    #calendar .tui-full-calendar-layout {
+        border: 1px solid #e7edf3;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    #calendar .tui-full-calendar-month-dayname {
+        background: #f8fafc;
+        color: #4b5563;
+        font-weight: 800;
+    }
+
+    #calendar .tui-full-calendar-weekday-grid-line,
+    #calendar .tui-full-calendar-month-week-item {
+        border-color: #e8edf3 !important;
+    }
+
+    #calendar .tui-full-calendar-weekday-schedule {
+        border-radius: 5px !important;
+        padding: 2px 7px !important;
+        font-weight: 700;
+        box-shadow: 0 3px 8px rgba(22, 31, 45, 0.08);
+    }
+
+    #calendar .tui-full-calendar-weekday-schedule-title {
+        font-size: 12px !important;
+    }
+
     .cal-detail-popup {
         position: fixed;
         top: 50%;
@@ -61,47 +216,80 @@
         transform: translate(-50%, -50%);
         background: #fff;
         border-radius: 10px;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        padding: 24px 28px;
+        box-shadow: 0 24px 70px rgba(22, 31, 45, 0.22);
+        padding: 0;
         z-index: 9999;
-        min-width: 320px;
-        max-width: 440px;
+        width: min(460px, calc(100vw - 32px));
         display: none;
+        overflow: hidden;
     }
+
     .cal-detail-popup.show { display: block; }
+
     .cal-detail-popup h6 {
+        margin: 0;
+        padding: 18px 48px 18px 22px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e7edf3;
+        color: #1f2937;
         font-weight: 700;
-        font-size: 15px;
-        margin-bottom: 14px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #f1f1f1;
+        font-size: 16px;
     }
-    .cal-detail-popup table { width: 100%; }
-    .cal-detail-popup table tr td {
-        padding: 5px 0;
-        vertical-align: middle;
+
+    .cal-detail-popup table {
+        display: block;
+        width: calc(100% - 44px);
+        margin: 16px 22px 22px;
     }
+
+    .cal-detail-popup table tbody,
+    .cal-detail-popup table tr,
+    .cal-detail-popup table td {
+        display: block;
+        width: 100%;
+    }
+
+    .cal-detail-popup table tr {
+        padding: 10px 0;
+    }
+
+    .cal-detail-popup table tr+tr {
+        border-top: 1px solid #eef2f6;
+    }
+
+    .cal-detail-popup table td {
+        padding: 0;
+    }
+
     .cal-detail-popup table td:first-child {
-        color: #888;
-        font-size: 12px;
+        color: #687385;
+        font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: .3px;
-        padding-right: 16px;
-        white-space: nowrap;
+        letter-spacing: .4px;
+        white-space: normal;
+        margin-bottom: 4px;
     }
+
     .cal-detail-popup table td:last-child {
-        font-weight: 500;
-        font-size: 13px;
-        color: #333;
+        font-weight: 700;
+        font-size: 14px;
+        color: #1f2937;
+        text-align: left;
+        overflow-wrap: anywhere;
+        word-break: normal;
     }
+
     .cal-detail-close {
         position: absolute;
-        top: 12px;
-        right: 16px;
+        top: 13px;
+        right: 14px;
         cursor: pointer;
-        font-size: 20px;
-        color: #aaa;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 22px;
+        color: #687385;
         background: none;
         border: none;
         line-height: 1;
@@ -112,21 +300,79 @@
     .cal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0,0,0,0.25);
+        background: rgba(15, 23, 42, 0.34);
         z-index: 9998;
         display: none;
         backdrop-filter: blur(2px);
     }
+
     .cal-overlay.show { display: block; }
-    outline-primary:focus, .btn-outline-primary:active, .btn-outline-primary.active {
-        color: white !important;
-        background-color: #17433b !important;
-        border-color: #17433b !important;
+
+    [dir="rtl"] .calendar-insight {
+        border-right: 0;
+        border-left: 1px solid #e7edf3;
     }
-    fa fa-chevron-left:hover, .fa fa-chevron-right:hover {
-        color: #ffffff!important;
+
+    [dir="rtl"] .calendar-insight:last-child {
+        border-left: 0;
     }
-    
+
+    [dir="rtl"] .cal-detail-popup h6 {
+        padding: 18px 22px 18px 48px;
+    }
+
+    [dir="rtl"] .cal-detail-close {
+        right: auto;
+        left: 14px;
+    }
+
+    [dir="rtl"] .cal-detail-popup table td:last-child {
+        text-align: right;
+    }
+
+    @media (max-width: 767.98px) {
+        .calendar-toolbar {
+            align-items: stretch;
+        }
+
+        .calendar-range {
+            order: -1;
+            width: 100%;
+            text-align: left;
+        }
+
+        [dir="rtl"] .calendar-range {
+            text-align: right;
+        }
+
+        .calendar-nav,
+        .calendar-view-toggle {
+            width: 100%;
+        }
+
+        .calendar-view-toggle .calendar-view-btn {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .calendar-insights {
+            grid-template-columns: 1fr;
+        }
+
+        .calendar-insight {
+            border-right: 0;
+            border-bottom: 1px solid #e7edf3;
+        }
+
+        .calendar-insight:last-child {
+            border-bottom: 0;
+        }
+
+        #calendar {
+            height: 640px;
+            min-height: 640px;
+        }
+    }
 </style>
 @endpush
 
@@ -148,7 +394,7 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="card">
+            <div class="card calendar-shell">
                 <div class="card-body calendar-basic">
 
                     {{-- مطلوب من app.js --}}
@@ -158,69 +404,76 @@
                         </div>
                     </div>
 
-                    {{-- Legend --}}
-                    <div class="calendar-legend mb-3">
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background:#51bb25;"></div>
-                            <span>{{ __('app.stock_in') }}</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background:#dc3545;"></div>
-                            <span>{{ __('app.stock_out') }}</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background:#ffc107;"></div>
-                            <span>{{ __('app.low_stock') }}</span>
-                        </div>
-                    </div>
-
                     {{-- Controls --}}
-                    <div id="menu" class="mb-3">
-                        <div id="menu-navi" class="d-flex align-items-center gap-2 flex-wrap">
+                    <div id="menu-navi" class="calendar-toolbar">
+                        <div class="calendar-nav">
+                            <button class="btn btn-primary calendar-today-btn"
+                                    type="button" data-action="move-today">
+                                {{ __('app.today') }}
+                            </button>
+                            <button class="btn btn-outline-primary calendar-icon-btn"
+                                    type="button" data-action="move-prev">
+                                <i class="fa fa-chevron-left" data-action="move-prev"></i>
+                            </button>
+                            <button class="btn btn-outline-primary calendar-icon-btn"
+                                    type="button" data-action="move-next">
+                                <i class="fa fa-chevron-right" data-action="move-next"></i>
+                            </button>
+                        </div>
 
-                            {{-- Today + Arrows --}}
-                            <div class="d-flex align-items-center gap-1">
-                                <button class="btn btn-primary btn-sm move-today"
-                                        type="button" data-action="move-today">
-                                    {{ __('app.today') }}
-                                </button>
-                                <button class="btn btn-outline-primary btn-sm move-day "
-                                        type="button" data-action="move-prev"
-                                        style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center; ">
-                                    <i class="fa fa-chevron-left" style="color:#24695c" data-action="move-prev"></i>
-                                </button>
-                                <button class="btn btn-outline-primary btn-sm move-day"
-                                        type="button" data-action="move-next"
-                                        style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;">
-                                    <i class="fa fa-chevron-right" style="color:#24695c" data-action="move-next"></i>
-                                </button>
-                            </div>
+                        <strong id="renderRange" class="calendar-range"></strong>
 
-                            {{-- Current range --}}
-                            <strong id="renderRange" style="font-size:16px; color:#333;"></strong>
-
-                            {{-- View toggle --}}
-                            <div class="ms-auto">
-                                <div class="btn-group" role="group">
-                                    <button class="btn btn-sm btn-primary view-btn"
-                                            data-action="toggle-monthly">
-                                        <i class="fa fa-th me-1"></i>{{ __('app.monthly') }}
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-primary view-btn"
-                                            data-action="toggle-weekly">
-                                        <i class="fa fa-th-large me-1"></i>{{ __('app.weekly') }}
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-primary view-btn"
-                                            data-action="toggle-daily">
-                                        <i class="fa fa-bars me-1"></i>{{ __('app.daily') }}
-                                    </button>
-                                </div>
-                            </div>
-
+                        <div class="calendar-view-toggle" role="group">
+                            <button class="btn btn-outline-primary calendar-view-btn view-btn is-active"
+                                    data-action="toggle-monthly">
+                                <i class="fa fa-calendar me-1"></i>{{ __('app.monthly') }}
+                            </button>
+                            <button class="btn btn-outline-primary calendar-view-btn view-btn"
+                                    data-action="toggle-weekly">
+                                <i class="fa fa-columns me-1"></i>{{ __('app.weekly') }}
+                            </button>
+                            <button class="btn btn-outline-primary calendar-view-btn view-btn"
+                                    data-action="toggle-daily">
+                                <i class="fa fa-list me-1"></i>{{ __('app.daily') }}
+                            </button>
                         </div>
                     </div>
+
+                    <div class="calendar-insights">
+                        <div class="calendar-insight">
+                            <span class="calendar-insight-icon bg-primary"><i class="fa fa-arrow-down"></i></span>
+                            <div>
+                                <small>{{ __('app.stock_in') }}</small>
+                                <strong class="num-ltr">{{ $calendarStats['in'] ?? 0 }}</strong>
+                            </div>
+                        </div>
+                        <div class="calendar-insight">
+                            <span class="calendar-insight-icon bg-secondary"><i class="fa fa-arrow-up"></i></span>
+                            <div>
+                                <small>{{ __('app.stock_out') }}</small>
+                                <strong class="num-ltr">{{ $calendarStats['out'] ?? 0 }}</strong>
+                            </div>
+                        </div>
+                        <div class="calendar-insight">
+                            <span class="calendar-insight-icon calendar-insight-icon-warm"><i class="fa fa-exclamation-triangle"></i></span>
+                            <div>
+                                <small>{{ __('app.low_stock') }}</small>
+                                <strong class="num-ltr">{{ $calendarStats['low'] ?? 0 }}</strong>
+                            </div>
+                        </div>
+                        <div class="calendar-insight">
+                            <span class="calendar-insight-icon calendar-insight-icon-deep"><i class="fa fa-calendar-check-o"></i></span>
+                            <div>
+                                <small>{{ __('app.public_holidays') }}</small>
+                                <strong class="num-ltr">{{ $calendarStats['holidays'] ?? 0 }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- Calendar --}}
-                    <div id="calendar"></div>
+                    <div class="calendar-surface">
+                        <div id="calendar"></div>
+                    </div>
 
                 </div>
             </div>
@@ -250,6 +503,8 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
 (function () {
     // ── البيانات من Laravel ───────────────────────────────────────────────────
     var events = {!! $events !!};
+    var calendarLocale = @json($calendarLocale);
+    var calendarDayNames = @json($calendarDayNames);
 
     // ── إنشاء الـ Calendar ────────────────────────────────────────────────────
     var cal = new tui.Calendar('#calendar', {
@@ -258,10 +513,17 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
         useDetailPopup: false,
         isReadOnly: true,
         calendars: [
-            { id: 'IN',  name: '{{ __('app.stock_in') }}',  bgColor: '#51bb25', borderColor: '#3d8f1c', color: '#fff' },
-            { id: 'OUT', name: '{{ __('app.stock_out') }}', bgColor: '#dc3545', borderColor: '#a71d2a', color: '#fff' },
-            { id: 'LOW', name: '{{ __('app.low_stock') }}', bgColor: '#ffc107', borderColor: '#d39e00', color: '#212529' },
+            { id: 'IN',  name: '{{ __('app.stock_in') }}',  bgColor: '#24695c', borderColor: '#17433b', color: '#fff' },
+            { id: 'OUT', name: '{{ __('app.stock_out') }}', bgColor: '#ba895d', borderColor: '#9f714a', color: '#fff' },
+            { id: 'LOW', name: '{{ __('app.low_stock') }}', bgColor: '#9f714a', borderColor: '#805538', color: '#fff' },
+            { id: 'HOLIDAY', name: '{{ __('app.public_holidays') }}', bgColor: '#17433b', borderColor: '#12352f', color: '#ffffff' },
         ],
+        month: {
+            daynames: calendarDayNames,
+        },
+        week: {
+            daynames: calendarDayNames,
+        },
     });
 
     // ── إضافة الأحداث ─────────────────────────────────────────────────────────
@@ -271,22 +533,26 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
     function setRenderRange() {
         var viewName = cal.getViewName();
         var html = '';
+        var monthFormatter = new Intl.DateTimeFormat(calendarLocale, { month: 'long', year: 'numeric' });
+        var dayFormatter = new Intl.DateTimeFormat(calendarLocale, { day: '2-digit', month: 'short', year: 'numeric' });
+        var shortDayFormatter = new Intl.DateTimeFormat(calendarLocale, { day: '2-digit', month: 'short' });
+
         if (viewName === 'day') {
-            html = moment([
+            html = dayFormatter.format(new Date(
                 cal.getDate().getFullYear(),
                 cal.getDate().getMonth(),
                 cal.getDate().getDate()
-            ]).format('DD MMM YYYY');
+            ));
         } else if (viewName === 'month') {
-            html = moment([
+            html = monthFormatter.format(new Date(
                 cal.getDate().getFullYear(),
                 cal.getDate().getMonth(),
                 1
-            ]).format('MMMM YYYY');
+            ));
         } else {
-            html = moment(cal.getDateRangeStart().getTime()).format('DD MMM')
+            html = shortDayFormatter.format(new Date(cal.getDateRangeStart().getTime()))
                  + ' – '
-                 + moment(cal.getDateRangeEnd().getTime()).format('DD MMM YYYY');
+                 + dayFormatter.format(new Date(cal.getDateRangeEnd().getTime()));
         }
         document.getElementById('renderRange').innerHTML = html;
     }
@@ -307,10 +573,11 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
         if (action === 'toggle-weekly')  { cal.changeView('week', true); }
         if (action === 'toggle-daily')   { cal.changeView('day', true); }
 
-        // active class على الأزرار
-        document.querySelectorAll('.view-btn').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-action') === action);
-        });
+        if (action.indexOf('toggle-') === 0) {
+            document.querySelectorAll('.view-btn').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-action') === action);
+            });
+        }
 
         setRenderRange();
     });
@@ -354,6 +621,10 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
             rows += row('{{ __('app.product') }}',       raw.product);
             rows += row('{{ __('app.quantity') }}',      raw.stock);
             rows += row('{{ __('app.minimum_quantity') }}', raw.min);
+        } else if (raw.type === 'HOLIDAY') {
+            rows += row('{{ __('app.type') }}', raw.kind);
+            rows += row('{{ __('app.name') }}', raw.name);
+            rows += row('{{ __('app.date') }}', raw.date);
         }
 
         document.getElementById('cal-detail-body').innerHTML = rows;

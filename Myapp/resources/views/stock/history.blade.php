@@ -313,9 +313,27 @@
                                             </td>
                                             <td>{{ $movement->block_number ?? '—' }}</td>
                                             <td>{{ $movement->bon_number ?? '—' }}</td>
-                                            <td>{{ $movement->price_total ?? '—' }}</td>
-                                            <td>{{ $movement->price_paid ?? '—' }}</td>
-                                            <td>{{ $movement->price_rest ?? '—' }}</td>
+                                            <td>
+                                                @if($movement->price_total !== null)
+                                                    <span class="num-ltr">{{ $movement->price_total }}</span>
+                                                @else
+                                                    —
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($movement->price_paid !== null)
+                                                    <span class="num-ltr">{{ $movement->price_paid }}</span>
+                                                @else
+                                                    —
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($movement->price_rest !== null)
+                                                    <span class="num-ltr">{{ $movement->price_rest }}</span>
+                                                @else
+                                                    —
+                                                @endif
+                                            </td>
                                             <td>
                                                 @if($movement->image_bon_sortie)
                                                     <a href="{{ asset('storage/'.$movement->image_bon_sortie) }}" target="_blank">

@@ -15,6 +15,7 @@ class StockMovement extends Model
         'type',
         'bon_number',
         'block_number',
+        'customer_name',
         'image_bon_entree',
         'image_bon_sortie',
         'date_entre_stock',

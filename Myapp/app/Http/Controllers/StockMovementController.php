@@ -95,6 +95,7 @@ class StockMovementController extends Controller
             'quantity'        => 'required|numeric|min:0',
             'bon_number'      => 'nullable|string|max:255',
             'block_number'    => 'nullable|string|max:255',
+            'customer_name'   => 'nullable|string|max:255',
             'date_sortee_stock' => 'required|date',
             'price_total'     => 'nullable|numeric|min:0',
             'price_paid'      => 'nullable|numeric|min:0',
@@ -136,6 +137,7 @@ class StockMovementController extends Controller
             'type'            => 'OUT',
             'bon_number'      => $request->bon_number,
             'block_number'    => $request->block_number,
+            'customer_name'   => $request->customer_name,
             'image_bon_sortie' => $imagePath,
             'date_sortee_stock' => $request->date_sortee_stock,
             'price_total'     => $priceTotal,
@@ -172,6 +174,7 @@ class StockMovementController extends Controller
         $request->validate([
             'bon_number'        => 'nullable|string|max:255',
             'block_number'      => 'nullable|string|max:255',
+            'customer_name'     => 'nullable|string|max:255',
             'date_entre_stock'  => 'nullable|date',
             'date_sortee_stock' => 'nullable|date',
             'price_total'       => 'nullable|numeric|min:0',
@@ -239,6 +242,7 @@ class StockMovementController extends Controller
 
         if ($stockMovement->type === 'OUT') {
             $movementData['block_number'] = $request->block_number;
+            $movementData['customer_name'] = $request->customer_name;
             $movementData['date_sortee_stock'] = $request->date_sortee_stock;
             $movementData['price_total'] = $priceTotal;
             $movementData['price_paid'] = $pricePaid;

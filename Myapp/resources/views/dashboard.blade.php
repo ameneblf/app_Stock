@@ -28,7 +28,7 @@
                         <div class="align-self-center text-center"><i data-feather="box"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.total_products') }}</span>
-                            <h4 class="mb-0 counter">{{ $totalProducts }}</h4>
+                            <h4 class="mb-0 counter num-ltr">{{ $totalProducts }}</h4>
                             <i class="icon-bg" data-feather="box"></i>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                         <div class="align-self-center text-center"><i data-feather="tag"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.total_categories') }}</span>
-                            <h4 class="mb-0 counter">{{ $totalCategories }}</h4>
+                            <h4 class="mb-0 counter num-ltr">{{ $totalCategories }}</h4>
                             <i class="icon-bg" data-feather="tag"></i>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                         <div class="align-self-center text-center"><i data-feather="layers"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.total_quantity') }}</span>
-                            <h4 class="mb-0 counter">{{ $totalQuantity }}</h4>
+                            <h4 class="mb-0 counter num-ltr">{{ $totalQuantity }}</h4>
                             <i class="icon-bg" data-feather="layers"></i>
                         </div>
                     </div>
@@ -73,7 +73,7 @@
                         <div class="align-self-center text-center"><i data-feather="alert-triangle"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.low_stock') }}</span>
-                            <h4 class="mb-0 counter">{{ $lowStock }}</h4>
+                            <h4 class="mb-0 counter num-ltr">{{ $lowStock }}</h4>
                             <i class="icon-bg" data-feather="alert-triangle"></i>
                         </div>
                     </div>
@@ -88,11 +88,11 @@
             <div class="card o-hidden border-0">
                 <div class="bg-primary b-r-4 card-body">
                     <div class="media static-top-widget">
-                        <div class="align-self-center text-center"><i data-feather="dollar-sign"></i></div>
+                        <div class="align-self-center text-center"><span class="mad-currency-icon">DH</span></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.stock_out_total_price') }}</span>
-                            <h4 class="mb-0">{{ number_format($stockOutTotalPrice, 2, ',', ' ') }}</h4>
-                            <i class="icon-bg" data-feather="dollar-sign"></i>
+                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutTotalPrice, 2, ',', ' ') }}</h4>
+                            <span class="icon-bg mad-currency-bg">DH</span>
                         </div>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                         <div class="align-self-center text-center"><i data-feather="credit-card"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.stock_out_paid_price') }}</span>
-                            <h4 class="mb-0">{{ number_format($stockOutPaidPrice, 2, ',', ' ') }}</h4>
+                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutPaidPrice, 2, ',', ' ') }}</h4>
                             <i class="icon-bg" data-feather="credit-card"></i>
                         </div>
                     </div>
@@ -121,7 +121,7 @@
                         <div class="align-self-center text-center"><i data-feather="clock"></i></div>
                         <div class="media-body">
                             <span class="m-0">{{ __('app.stock_out_rest_price') }}</span>
-                            <h4 class="mb-0">{{ number_format($stockOutRestPrice, 2, ',', ' ') }}</h4>
+                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutRestPrice, 2, ',', ' ') }}</h4>
                             <i class="icon-bg" data-feather="clock"></i>
                         </div>
                     </div>

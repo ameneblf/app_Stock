@@ -7,6 +7,7 @@
 <link rel="stylesheet" type="text/css" href="{{asset('assets/css/flag-icon.css')}}">
 <!-- Feather icon-->
 <link rel="stylesheet" type="text/css" href="{{asset('assets/css/feather-icon.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('assets/css/animate.css')}}">
 <!-- Plugins css start-->
 @stack('css')
 <!-- Plugins css Ends-->

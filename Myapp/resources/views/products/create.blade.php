@@ -41,6 +41,16 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ __('app.reference') }}</label>
+                                <input type="text" name="reference"
+                                       class="form-control @error('reference') is-invalid @enderror"
+                                       value="{{ old('reference') }}">
+                                @error('reference')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('app.category') }} <span class="text-danger">*</span></label>
                                 <select name="category_id"
                                         class="form-select @error('category_id') is-invalid @enderror">
@@ -54,6 +64,14 @@
                                 </select>
                                 @error('category_id')
                                     <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ __('app.color') }}</label>
+                                @include('products.partials.color-picker', ['selectedColor' => old('color')])
+                                @error('color')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -138,6 +156,19 @@
                                        class="form-control @error('image') is-invalid @enderror">
                                 @error('image')
                                     <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ __('app.product_images') }}</label>
+                                <input type="file" name="images[]" accept="image/*" multiple
+                                       class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                                <small class="text-muted">{{ __('app.product_images_hint') }}</small>
+                                @error('images')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                                @error('images.*')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
 

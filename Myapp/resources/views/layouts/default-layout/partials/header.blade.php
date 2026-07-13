@@ -51,38 +51,50 @@
                   <span class="dot-animated"></span>
               @endif
           </div>
-          <ul class="notification-dropdown onhover-show-div">
-              <li>
-                  <p class="f-w-700 mb-0">
-                      {{ __('app.low_stock_alerts') }}
-                      <span class="pull-right badge badge-danger badge-pill">{{ $lowStockCount }}</span>
-                  </p>
+          <ul class="notification-dropdown onhover-show-div low-stock-dropdown">
+              <li class="low-stock-head">
+                  <h6>{{ __('app.low_stock_alerts') }}</h6>
+                  <span class="low-stock-count">{{ $lowStockCount }}</span>
               </li>
               @php
                   $lowStockProducts = \App\Models\Product::whereColumn('quantity', '<=', 'minimum_quantity')
                       ->latest()->take(5)->get();
               @endphp
               @forelse($lowStockProducts as $product)
-              <li class="noti-danger">
-                  <div class="media">
-                      <span class="notification-bg bg-light-danger">
+              @php
+                  $minimumQuantity = (float) $product->minimum_quantity;
+                  $quantity = (float) $product->quantity;
+                  $stockPercent = $minimumQuantity > 0 ? min(100, max(0, ($quantity / $minimumQuantity) * 100)) : 0;
+              @endphp
+              <li class="low-stock-item">
+                  <a href="{{ route('products.edit', $product) }}" class="low-stock-product">
+                      <span class="low-stock-icon">
                           <i data-feather="alert-triangle"></i>
                       </span>
-                      <div class="media-body">
-                          <p>{{ $product->name }}</p>
-                          <span>{{ __('app.quantity') }}: {{ $product->quantity }} / {{ __('app.minimum_quantity') }}: {{ $product->minimum_quantity }}</span>
+                      <div class="low-stock-body">
+                          <div class="low-stock-row">
+                              <span class="low-stock-name">{{ $product->name }}</span>
+                              <span class="low-stock-values">{{ $product->quantity }} / {{ $product->minimum_quantity }}</span>
+                          </div>
+                          <div class="low-stock-meta">
+                              {{ __('app.quantity') }} / {{ __('app.minimum_quantity') }}
+                          </div>
+                          <div class="low-stock-progress" aria-hidden="true">
+                              <span style="width: {{ $stockPercent }}%;"></span>
+                          </div>
                       </div>
-                      <a href="{{ route('stock.in') }}" class="f-12 text-danger">{{ __('app.add_stock') }}</a>
-                  </div>
+                  </a>
+                  <a href="{{ route('stock.in') }}" class="low-stock-action">{{ __('app.add_stock') }}</a>
               </li>
               @empty
-              <li class="text-center text-muted">
-                  <p class="mb-0">{{ __('app.no_low_stock') }}</p>
+              <li class="low-stock-empty">
+                  <i data-feather="check-circle"></i>
+                  <p>{{ __('app.no_low_stock') }}</p>
               </li>
               @endforelse
               @if($lowStockCount > 5)
-              <li class="text-center">
-                  <a class="f-w-700" href="{{ route('products.index') }}">
+              <li class="low-stock-footer">
+                  <a href="{{ route('products.index') }}">
                       {{ __('app.see_all_alerts', ['count' => $lowStockCount]) }}
                   </a>
               </li>
@@ -169,12 +181,16 @@
         product:  'box',
         category: 'tag',
         user:     'user',
+        debt:     'credit-card',
+        stock:    'archive',
     };
 
     const labels = {
         product:  '{{ __("app.products") }}',
         category: '{{ __("app.categories") }}',
         user:     '{{ __("app.users") }}',
+        debt:     '{{ __("app.debts") }}',
+        stock:    '{{ __("app.history") }}',
     };
 
     input.addEventListener('input', function () {

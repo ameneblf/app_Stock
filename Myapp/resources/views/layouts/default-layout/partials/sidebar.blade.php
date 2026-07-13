@@ -39,11 +39,11 @@
 
                     {{-- Stock Management --}}
                     <li class="dropdown">
-                        <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history']) ? 'active' : '' }}"
+                        <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history','debts.index']) ? 'active' : '' }}"
                            href="javascript:void(0)">
                             <i data-feather="package"></i><span>{{ __('app.stock_management') }}</span>
                         </a>
-                        <ul class="nav-submenu menu-content" style="display: {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history']) ? 'block' : 'none' }};">
+                        <ul class="nav-submenu menu-content" style="display: {{ in_array(Route::currentRouteName(), ['stock.in','stock.out','stock.history','debts.index']) ? 'block' : 'none' }};">
                             <li>
                                 <a href="{{ route('stock.in') }}"
                                    class="{{ Route::currentRouteName() == 'stock.in' ? 'active' : '' }}">
@@ -60,6 +60,12 @@
                                 <a href="{{ route('stock.history') }}"
                                    class="{{ Route::currentRouteName() == 'stock.history' ? 'active' : '' }}">
                                     <i data-feather="clock"></i> {{ __('app.history') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('debts.index') }}"
+                                   class="{{ Route::currentRouteName() == 'debts.index' ? 'active' : '' }}">
+                                    <i data-feather="credit-card"></i> {{ __('app.debts') }}
                                 </a>
                             </li>
                         </ul>

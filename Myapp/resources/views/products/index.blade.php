@@ -34,21 +34,16 @@
                 </div>
                 <div class="card-body">
 
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-
                     <div class="dt-ext table-responsive">
                         <table class="display" id="products-table">
                             <thead>
                                 <tr>
                                     <th>#</th>
                                     <th>{{ __('app.image') }}</th>
+                                    <th>{{ __('app.reference') }}</th>
                                     <th>{{ __('app.name') }}</th>
                                     <th>{{ __('app.category') }}</th>
+                                    <th>{{ __('app.color') }}</th>
                                     <th>{{ __('app.quantity') }}</th>
                                     <th>{{ __('app.minimum_quantity') }}</th>
                                     <th>{{ __('app.status') }}</th>
@@ -68,8 +63,10 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
+                                    <td>{{ $product->reference ?? '—' }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->category->name ?? '—' }}</td>
+                                    <td>@include('products.partials.color-pill', ['color' => $product->color])</td>
                                     <td>
                                         @if($product->quantity <= $product->minimum_quantity)
                                             <span class="badge badge-light-danger">{{ $product->quantity }}</span>
@@ -86,6 +83,11 @@
                                         @endif
                                     </td>
                                     <td>
+                                        <a href="{{ route('products.show', $product) }}"
+                                           class="btn btn-info">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+
                                         <a href="{{ route('products.edit', $product) }}"
                                            class="btn btn-warning">
                                             <i class="fa fa-pencil"></i>
@@ -105,7 +107,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="9" class="text-center text-muted">{{ __('app.no_products') }}</td>
+                                    <td colspan="10" class="text-center text-muted">{{ __('app.no_products') }}</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -137,7 +139,7 @@
             buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
             responsive: true,
             columnDefs: [
-                { orderable: false, targets: [1, 8] }
+                { orderable: false, targets: [1, 9] }
             ]
         });
     });
