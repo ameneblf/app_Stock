@@ -68,27 +68,88 @@
                                 {{ $stockMovement->type === 'IN' ? __('app.bon_number_in') : __('app.bon_number_out') }}
                             </label>
                             <div class="col-sm-9">
-                                <input type="text" name="bon_number"
-                                       class="form-control @error('bon_number') is-invalid @enderror"
-                                       value="{{ old('bon_number', $stockMovement->bon_number) }}">
-                                @error('bon_number')
+                                @php
+                                    $bonField = $stockMovement->type === 'IN' ? 'bon_number' : 'delivery_note_number';
+                                    $bonValue = $stockMovement->type === 'IN'
+                                        ? $stockMovement->bon_number
+                                        : $stockMovement->delivery_note_number;
+                                @endphp
+                                <input type="text" name="{{ $bonField }}"
+                                       class="form-control @error($bonField) is-invalid @enderror"
+                                       value="{{ old($bonField, $bonValue) }}">
+                                @error($bonField)
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
 
-                        {{-- Quantity --}}
-                        <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">{{ __('app.quantity') }}</label>
-                            <div class="col-sm-9">
-                                <input type="text" name="quantity" inputmode="decimal"
-                                       class="form-control @error('quantity') is-invalid @enderror"
-                                       value="{{ old('quantity', $stockMovement->quantity) }}">
-                                @error('quantity')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                        @if(in_array($stockMovement->type, ['IN', 'OUT'], true))
+                            @php
+                                $hasSavedDimensions = $stockMovement->out_length && $stockMovement->out_width;
+                                $defaultLength = $hasSavedDimensions ? $stockMovement->out_length : 1;
+                                $defaultWidth = $hasSavedDimensions ? $stockMovement->out_width : 1;
+                                $defaultPieces = $hasSavedDimensions
+                                    ? ($stockMovement->piece_count ?? round(((float) $stockMovement->quantity) / ((float) $defaultLength * (float) $defaultWidth), 2))
+                                    : $stockMovement->quantity;
+                            @endphp
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.length') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="out_length" inputmode="decimal"
+                                           class="form-control stock-calc-input @error('out_length') is-invalid @enderror"
+                                           value="{{ old('out_length', $defaultLength) }}">
+                                    @error('out_length')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
-                        </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.width') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="out_width" inputmode="decimal"
+                                           class="form-control stock-calc-input @error('out_width') is-invalid @enderror"
+                                           value="{{ old('out_width', $defaultWidth) }}">
+                                    @error('out_width')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.piece_count') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="piece_count" inputmode="decimal"
+                                           class="form-control stock-calc-input @error('piece_count') is-invalid @enderror"
+                                           value="{{ old('piece_count', $defaultPieces) }}">
+                                    @error('piece_count')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.final_quantity') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" id="final-quantity-preview" class="form-control" readonly
+                                           value="{{ $stockMovement->quantity }}">
+                                </div>
+                            </div>
+                        @else
+                            {{-- Quantity --}}
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.quantity') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="quantity" inputmode="decimal"
+                                           class="form-control @error('quantity') is-invalid @enderror"
+                                           value="{{ old('quantity', $stockMovement->quantity) }}">
+                                    @error('quantity')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                        @endif
 
                         @if($stockMovement->type === 'IN')
                             <div class="form-group row">
@@ -105,6 +166,18 @@
                         @endif
 
                         @if($stockMovement->type === 'OUT')
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">{{ __('app.bon_commande') }}</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="order_note_number"
+                                           class="form-control @error('order_note_number') is-invalid @enderror"
+                                           value="{{ old('order_note_number', $stockMovement->order_note_number) }}">
+                                    @error('order_note_number')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
                             <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">{{ __('app.block_number') }}</label>
                                 <div class="col-sm-9">
@@ -238,7 +311,7 @@
 @endsection
 
 @push('scripts')
-@if($stockMovement->type === 'OUT')
+@if(in_array($stockMovement->type, ['IN', 'OUT'], true))
 <script>
     function parseDecimal(value) {
         if (!value) {
@@ -254,16 +327,32 @@
     }
 
     function updatePriceRest() {
+        if (!document.querySelector('[name="price_total"]')) {
+            return;
+        }
+
         const total = parseDecimal(document.querySelector('[name="price_total"]').value);
         const paid = parseDecimal(document.querySelector('[name="price_paid"]').value);
         document.getElementById('price-rest-preview').value = (total - paid).toFixed(2);
+    }
+
+    function updateFinalQuantity() {
+        const length = parseDecimal(document.querySelector('[name="out_length"]').value);
+        const width = parseDecimal(document.querySelector('[name="out_width"]').value);
+        const pieces = parseDecimal(document.querySelector('[name="piece_count"]').value);
+        document.getElementById('final-quantity-preview').value = (length * width * pieces).toFixed(2);
     }
 
     document.querySelectorAll('.price-input').forEach((input) => {
         input.addEventListener('input', updatePriceRest);
     });
 
+    document.querySelectorAll('.stock-calc-input').forEach((input) => {
+        input.addEventListener('input', updateFinalQuantity);
+    });
+
     updatePriceRest();
+    updateFinalQuantity();
 </script>
 @endif
 @endpush

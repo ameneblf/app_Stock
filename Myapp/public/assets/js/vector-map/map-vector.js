@@ -11,7 +11,7 @@
             hoverColor: !1,
             regionStyle: {
                 initial: {
-                    fill: "#24695c"
+                    fill: "#6B4F3A"
                 }
             },
             backgroundColor: "transparent",
@@ -20,7 +20,7 @@
             backgroundColor: "transparent",
             regionStyle: {
                 initial: {
-                    fill: "#ba895d"
+                    fill: "#D4C9B8"
                 } 
             }
         }), maps("#india").vectorMap({

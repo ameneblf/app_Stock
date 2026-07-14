@@ -61,8 +61,8 @@
     }
 
     .calendar-view-btn.is-active {
-        background: #24695c !important;
-        border-color: #24695c !important;
+        background: #6B4F3A !important;
+        border-color: #6B4F3A !important;
         color: #fff !important;
     }
 
@@ -112,7 +112,7 @@
     }
 
     .calendar-insight-icon-deep {
-        background: #17433b;
+        background: #C2A99A;
     }
 
     .calendar-toolbar .fa,
@@ -124,19 +124,19 @@
     }
 
     .calendar-toolbar .btn-outline-primary {
-        color: #24695c !important;
-        border-color: #24695c !important;
+        color: #6B4F3A !important;
+        border-color: #6B4F3A !important;
     }
 
     .calendar-toolbar .btn-outline-primary .fa {
-        color: #24695c !important;
+        color: #6B4F3A !important;
     }
 
     .calendar-toolbar .btn-outline-primary:hover,
     .calendar-toolbar .btn-outline-primary:focus,
     .calendar-toolbar .btn-outline-primary.is-active {
-        background: #24695c !important;
-        border-color: #24695c !important;
+        background: #6B4F3A !important;
+        border-color: #6B4F3A !important;
         color: #fff !important;
     }
 
@@ -513,10 +513,10 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
         useDetailPopup: false,
         isReadOnly: true,
         calendars: [
-            { id: 'IN',  name: '{{ __('app.stock_in') }}',  bgColor: '#24695c', borderColor: '#17433b', color: '#fff' },
-            { id: 'OUT', name: '{{ __('app.stock_out') }}', bgColor: '#ba895d', borderColor: '#9f714a', color: '#fff' },
+            { id: 'IN',  name: '{{ __('app.stock_in') }}',  bgColor: '#6B4F3A', borderColor: '#C2A99A', color: '#fff' },
+            { id: 'OUT', name: '{{ __('app.stock_out') }}', bgColor: '#D4C9B8', borderColor: '#9f714a', color: '#fff' },
             { id: 'LOW', name: '{{ __('app.low_stock') }}', bgColor: '#9f714a', borderColor: '#805538', color: '#fff' },
-            { id: 'HOLIDAY', name: '{{ __('app.public_holidays') }}', bgColor: '#17433b', borderColor: '#12352f', color: '#ffffff' },
+            { id: 'HOLIDAY', name: '{{ __('app.public_holidays') }}', bgColor: '#C2A99A', borderColor: '#12352f', color: '#ffffff' },
         ],
         month: {
             daynames: calendarDayNames,
@@ -612,6 +612,7 @@ moment.locale('{{ app()->getLocale() === 'ar' ? 'ar' : (app()->getLocale() === '
             rows += row('{{ __('app.product') }}',       raw.product);
             rows += row('{{ __('app.quantity') }}',      raw.quantity);
             rows += row('{{ __('app.bon_sortie') }}',    raw.bon);
+            rows += row('{{ __('app.bon_commande') }}',  raw.order_note);
             rows += row('{{ __('app.block_number') }}',  raw.block);
             rows += row('{{ __('app.price_total') }}',   raw.price_total);
             rows += row('{{ __('app.price_paid') }}',    raw.price_paid);

@@ -9200,9 +9200,9 @@ var mmin = Math.min;
  *       id: '1',
  *       name: 'My Calendar',
  *       color: '#ffffff',
- *       bgColor: '#24695c',
- *       dragBgColor: '#24695c',
- *       borderColor: '#24695c'
+ *       bgColor: '#6B4F3A',
+ *       dragBgColor: '#6B4F3A',
+ *       borderColor: '#6B4F3A'
  *     },
  *     {
  *       id: '2',
@@ -18778,7 +18778,7 @@ module.exports = ScheduleViewModel;
 var theme = {
     'common.border': '1px solid #e5e5e5',
     'common.backgroundColor': 'white',
-    'common.holiday.color': '#ba895d',
+    'common.holiday.color': '#D4C9B8',
     'common.saturday.color': '#333',
     'common.dayname.color': '#333',
     'common.today.color': '#333',
@@ -19025,7 +19025,7 @@ module.exports = Theme;
  var themeConfig = {
     'common.border': '1px solid #e5e5e5',
     'common.backgroundColor': 'white',
-    'common.holiday.color': '#ba895d',
+    'common.holiday.color': '#D4C9B8',
     'common.saturday.color': '#333',
     'common.dayname.color': '#333',
     'common.today.color': '#333',
@@ -19145,7 +19145,7 @@ module.exports = Theme;
 var themeConfig = {
     'common.border': '1px solid #e5e5e5',
     'common.backgroundColor': 'white',
-    'common.holiday.color': '#ba895d',
+    'common.holiday.color': '#D4C9B8',
     'common.saturday.color': '#333',
     'common.dayname.color': '#333',
     'common.today.color': '#333',

@@ -64,7 +64,25 @@
 
     /* ── Table ── */
     .dt-ext table { width: 100% !important; }
-    .dt-ext th, .dt-ext td { vertical-align: middle; white-space: nowrap; }
+    .dt-ext th,
+    .dt-ext td {
+        vertical-align: middle;
+        white-space: nowrap;
+        border-right: 1px solid #e6edef;
+    }
+    .dt-ext th:first-child,
+    .dt-ext td:first-child {
+        border-left: 1px solid #e6edef;
+    }
+    .dt-ext thead th {
+        border-top: 1px solid #e6edef;
+        border-bottom: 2px solid #e6edef !important;
+        background: #fff;
+    }
+    .dt-ext .dataTables_scrollBody {
+        border-bottom: 1px solid #e6edef;
+        overflow-x: auto !important;
+    }
 
     .history-export-actions {
         display: flex;
@@ -101,19 +119,19 @@
                 <div class="card-header pb-0">
                     <ul class="nav nav-tabs border-tab nav-primary" id="history-tab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" id="tab-in-tab"
-                               data-bs-toggle="tab" href="#tab-in" role="tab">
-                                <i data-feather="arrow-down-circle"></i>
-                                {{ __('app.stock_in') }}
-                                <span class="badge badge-light-success ms-1">{{ $movementsIn->count() }}</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" id="tab-out-tab"
+                            <a class="nav-link active" id="tab-out-tab"
                                data-bs-toggle="tab" href="#tab-out" role="tab">
                                 <i data-feather="arrow-up-circle"></i>
                                 {{ __('app.stock_out') }}
                                 <span class="badge badge-light-danger ms-1">{{ $movementsOut->count() }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-in-tab"
+                               data-bs-toggle="tab" href="#tab-in" role="tab">
+                                <i data-feather="arrow-down-circle"></i>
+                                {{ __('app.stock_in') }}
+                                <span class="badge badge-light-success ms-1">{{ $movementsIn->count() }}</span>
                             </a>
                         </li>
                     </ul>
@@ -123,7 +141,7 @@
                     <div class="tab-content" id="history-tabContent">
 
                         {{-- ══════════════════ TAB IN ══════════════════ --}}
-                        <div class="tab-pane fade show active" id="tab-in" role="tabpanel">
+                        <div class="tab-pane fade" id="tab-in" role="tabpanel">
 
                             {{-- Filters IN --}}
                             <div class="history-filters mt-3">
@@ -166,8 +184,6 @@
                                             <th>{{ __('app.reference') }}</th>
                                             <th>{{ __('app.product') }}</th>
                                             <th>{{ __('app.quantity') }}</th>
-                                            <th>{{ __('app.before') }}</th>
-                                            <th>{{ __('app.after') }}</th>
                                             <th>{{ __('app.date_entre_stock') }}</th>
                                             <th>{{ __('app.bon_entree') }}</th>
                                             <th class="no-export">{{ __('app.image') }}</th>
@@ -185,9 +201,14 @@
                                             <td></td>
                                             <td>{{ $movement->id }}</td>
                                             <td>{{ $movement->product->name ?? '—' }}</td>
-                                            <td>{{ $movement->quantity }}</td>
-                                            <td>{{ $movement->stock_before }}</td>
-                                            <td>{{ $movement->stock_after }}</td>
+                                            <td>
+                                                <span class="num-ltr">{{ $movement->quantity }}</span>
+                                                @if($movement->out_length && $movement->out_width && $movement->piece_count)
+                                                    <small class="d-block text-muted num-ltr">
+                                                        {{ $movement->out_length }} × {{ $movement->out_width }} × {{ $movement->piece_count }}
+                                                    </small>
+                                                @endif
+                                            </td>
                                             <td data-order="{{ optional($movement->date_entre_stock)->timestamp ?? 0 }}">
                                                 {{ optional($movement->date_entre_stock)->format('d/m/Y') ?? '—' }}
                                             </td>
@@ -228,7 +249,7 @@
                                         </tr>
                                         @empty
                                         <tr>
-                                            <td colspan="13" class="text-center text-muted">
+                                            <td colspan="{{ auth()->user() && auth()->user()->hasRole('Admin') ? 11 : 10 }}" class="text-center text-muted">
                                                 {{ __('app.no_movements') }}
                                             </td>
                                         </tr>
@@ -239,7 +260,7 @@
                         </div>
 
                         {{-- ══════════════════ TAB OUT ══════════════════ --}}
-                        <div class="tab-pane fade" id="tab-out" role="tabpanel">
+                        <div class="tab-pane fade show active" id="tab-out" role="tabpanel">
 
                             {{-- Filters OUT --}}
                             <div class="history-filters mt-3">
@@ -279,20 +300,19 @@
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>{{ __('app.reference') }}</th>
-                                            <th>{{ __('app.product') }}</th>
-                                            <th>{{ __('app.quantity') }}</th>
-                                            <th>{{ __('app.before') }}</th>
-                                            <th>{{ __('app.after') }}</th>
                                             <th>{{ __('app.date_sortee_stock') }}</th>
+                                            <th>{{ __('app.chambre') }}</th>
+                                            <th>{{ __('app.quantity') }}</th>
+                                            <th>{{ __('app.reason') }}</th>
                                             <th>{{ __('app.block_number') }}</th>
+                                            <th>{{ __('app.bon_commande') }}</th>
                                             <th>{{ __('app.bon_sortie') }}</th>
                                             <th>{{ __('app.price_total') }}</th>
+                                            <th>{{ __('app.customer') }}</th>
                                             <th>{{ __('app.price_paid') }}</th>
                                             <th>{{ __('app.price_rest') }}</th>
-                                            <th class="no-export">{{ __('app.image') }}</th>
                                             <th>{{ __('app.user') }}</th>
-                                            <th>{{ __('app.reason') }}</th>
+                                            <th class="no-export">{{ __('app.image') }}</th>
                                             <th>{{ __('app.date') }}</th>
                                             @role('Admin')
                                                 <th class="no-export">{{ __('app.actions') }}</th>
@@ -303,16 +323,22 @@
                                         @forelse($movementsOut as $movement)
                                         <tr>
                                             <td></td>
-                                            <td>{{ $movement->id }}</td>
-                                            <td>{{ $movement->product->name ?? '—' }}</td>
-                                            <td>{{ $movement->quantity }}</td>
-                                            <td>{{ $movement->stock_before }}</td>
-                                            <td>{{ $movement->stock_after }}</td>
                                             <td data-order="{{ optional($movement->date_sortee_stock)->timestamp ?? 0 }}">
                                                 {{ optional($movement->date_sortee_stock)->format('d/m/Y') ?? '—' }}
                                             </td>
+                                            <td>{{ $movement->product->name ?? '—' }}</td>
+                                            <td>
+                                                <span class="num-ltr">{{ $movement->quantity }}</span>
+                                                @if($movement->out_length && $movement->out_width && $movement->piece_count)
+                                                    <small class="d-block text-muted num-ltr">
+                                                        {{ $movement->out_length }} × {{ $movement->out_width }} × {{ $movement->piece_count }}
+                                                    </small>
+                                                @endif
+                                            </td>
+                                            <td>{{ $movement->reason ?? '—' }}</td>
                                             <td>{{ $movement->block_number ?? '—' }}</td>
-                                            <td>{{ $movement->bon_number ?? '—' }}</td>
+                                            <td>{{ $movement->order_note_number ?? '—' }}</td>
+                                            <td>{{ $movement->delivery_note_number ?? '—' }}</td>
                                             <td>
                                                 @if($movement->price_total !== null)
                                                     <span class="num-ltr">{{ $movement->price_total }}</span>
@@ -320,6 +346,7 @@
                                                     —
                                                 @endif
                                             </td>
+                                            <td>{{ $movement->customer_name ?? '—' }}</td>
                                             <td>
                                                 @if($movement->price_paid !== null)
                                                     <span class="num-ltr">{{ $movement->price_paid }}</span>
@@ -334,6 +361,7 @@
                                                     —
                                                 @endif
                                             </td>
+                                            <td>{{ $movement->user->name ?? '—' }}</td>
                                             <td>
                                                 @if($movement->image_bon_sortie)
                                                     <a href="{{ asset('storage/'.$movement->image_bon_sortie) }}" target="_blank">
@@ -345,8 +373,6 @@
                                                     <span class="text-muted">—</span>
                                                 @endif
                                             </td>
-                                            <td>{{ $movement->user->name ?? '—' }}</td>
-                                            <td>{{ $movement->reason ?? '—' }}</td>
                                             <td data-order="{{ $movement->created_at->timestamp }}">
                                                 {{ $movement->created_at->format('d/m/Y H:i') }}
                                             </td>
@@ -370,7 +396,7 @@
                                         </tr>
                                         @empty
                                         <tr>
-                                            <td colspan="17" class="text-center text-muted">
+                                            <td colspan="{{ auth()->user() && auth()->user()->hasRole('Admin') ? 16 : 15 }}" class="text-center text-muted">
                                                 {{ __('app.no_movements') }}
                                             </td>
                                         </tr>
@@ -397,16 +423,13 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/buttons.html5.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/buttons.print.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
-<script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
-<script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
 
 <script>
 $(document).ready(function () {
 
     // ─── Custom date range filter ─────────────────────────────────────────────
-    // يشتغل على date_entre_stock (col 6) لـ IN
-    // و date_sortee_stock (col 6) لـ OUT
+    // يشتغل على date_entre_stock لـ IN و date_sortee_stock لـ OUT
     $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
         const tableId = settings.nTable.id;
 
@@ -424,8 +447,8 @@ $(document).ready(function () {
 
         if (!dateFrom && !dateTo) return true;
 
-        // col index 6 في كلا الـ tables = date_entre_stock أو date_sortee_stock
-        const cell  = settings.aoData[dataIndex].anCells?.[6];
+        const dateColumnIndex = tableId === 'table-in' ? 4 : 1;
+        const cell  = settings.aoData[dataIndex].anCells?.[dateColumnIndex];
         const rowTs = cell ? parseInt(cell.getAttribute('data-order') || 0) : 0;
 
         // سجل بدون تاريخ — ما يظهرش عند الفلترة
@@ -492,80 +515,92 @@ $(document).ready(function () {
         if (typeof feather !== 'undefined') feather.replace();
     }
 
-    // ─── DataTable IN ─────────────────────────────────────────────────────────
-    const dtIn = $('#table-in').DataTable({
+    // ─── DataTable OUT ────────────────────────────────────────────────────────
+    const dtOut = $('#table-out').DataTable({
         dom: "<'history-export-actions'B><'row'<'col-sm-6'l><'col-sm-6'f>>" +
              "<'row'<'col-sm-12'tr>>" +
              "<'row'<'col-sm-5'i><'col-sm-7'p>>",
-        buttons: makeButtons('Stock_IN', '{{ __('app.stock_in') }}'),
-        responsive: true,
+        buttons: makeButtons('Stock_OUT', '{{ __('app.stock_out') }}'),
+        scrollX: true,
+        autoWidth: false,
         pageLength: 15,
         lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
-        order: [[11, 'desc']],
+        order: [[1, 'desc']],
         columnDefs: [
-            { orderable: false, searchable: false, targets: [0, 8] },
+            { orderable: false, searchable: false, targets: [0, 13] },
             @role('Admin')
-            { orderable: false, searchable: false, targets: [12] },
+            { orderable: false, searchable: false, targets: [15] },
             @endrole
         ],
         drawCallback: drawCallback
     });
+    setTimeout(function () {
+        dtOut.columns.adjust();
+    }, 0);
 
-    // فلاتر IN
-    $('#filter-in-product').on('change', function () {
-        dtIn.column(2).search(this.value).draw();
+    // فلاتر OUT
+    $('#filter-out-product').on('change', function () {
+        dtOut.column(2).search(this.value).draw();
     });
-    $('#filter-in-user').on('change', function () {
-        dtIn.column(9).search(this.value).draw();
+    $('#filter-out-user').on('change', function () {
+        dtOut.column(12).search(this.value).draw();
     });
-    $('#filter-in-date-from, #filter-in-date-to').on('change', function () {
-        dtIn.draw();
+    $('#filter-out-date-from, #filter-out-date-to').on('change', function () {
+        dtOut.draw();
     });
-    $('#reset-in').on('click', function () {
-        $('#filter-in-product, #filter-in-user').val('');
-        $('#filter-in-date-from, #filter-in-date-to').val('');
-        dtIn.search('').columns().search('').draw();
+    $('#reset-out').on('click', function () {
+        $('#filter-out-product, #filter-out-user').val('');
+        $('#filter-out-date-from, #filter-out-date-to').val('');
+        dtOut.search('').columns().search('').draw();
     });
 
-    // ─── DataTable OUT — lazy init ────────────────────────────────────────────
-    let dtOut = null;
+    // ─── DataTable IN — lazy init ─────────────────────────────────────────────
+    let dtIn = null;
 
-    $('#tab-out-tab').on('shown.bs.tab', function () {
-        if (dtOut) return;
+    $('#tab-in-tab').on('shown.bs.tab', function () {
+        if (dtIn) return;
 
-        dtOut = $('#table-out').DataTable({
+        dtIn = $('#table-in').DataTable({
             dom: "<'history-export-actions'B><'row'<'col-sm-6'l><'col-sm-6'f>>" +
                  "<'row'<'col-sm-12'tr>>" +
                  "<'row'<'col-sm-5'i><'col-sm-7'p>>",
-            buttons: makeButtons('Stock_OUT', '{{ __('app.stock_out') }}'),
-            responsive: true,
+            buttons: makeButtons('Stock_IN', '{{ __('app.stock_in') }}'),
+            scrollX: true,
+            autoWidth: false,
             pageLength: 15,
             lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
-            order: [[15, 'desc']],
+            order: [[9, 'desc']],
             columnDefs: [
-                { orderable: false, searchable: false, targets: [0, 12] },
+                { orderable: false, searchable: false, targets: [0, 6] },
                 @role('Admin')
-                { orderable: false, searchable: false, targets: [16] },
+                { orderable: false, searchable: false, targets: [10] },
                 @endrole
             ],
             drawCallback: drawCallback
         });
 
-        // فلاتر OUT
-        $('#filter-out-product').on('change', function () {
-            dtOut.column(2).search(this.value).draw();
+        dtIn.columns.adjust();
+
+        // فلاتر IN
+        $('#filter-in-product').on('change', function () {
+            dtIn.column(2).search(this.value).draw();
         });
-        $('#filter-out-user').on('change', function () {
-            dtOut.column(13).search(this.value).draw();
+        $('#filter-in-user').on('change', function () {
+            dtIn.column(7).search(this.value).draw();
         });
-        $('#filter-out-date-from, #filter-out-date-to').on('change', function () {
-            dtOut.draw();
+        $('#filter-in-date-from, #filter-in-date-to').on('change', function () {
+            dtIn.draw();
         });
-        $('#reset-out').on('click', function () {
-            $('#filter-out-product, #filter-out-user').val('');
-            $('#filter-out-date-from, #filter-out-date-to').val('');
-            dtOut.search('').columns().search('').draw();
+        $('#reset-in').on('click', function () {
+            $('#filter-in-product, #filter-in-user').val('');
+            $('#filter-in-date-from, #filter-in-date-to').val('');
+            dtIn.search('').columns().search('').draw();
         });
+    });
+
+    $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
+        dtOut.columns.adjust();
+        if (dtIn) dtIn.columns.adjust();
     });
 
 });

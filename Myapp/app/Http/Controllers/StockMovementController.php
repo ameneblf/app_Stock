@@ -42,11 +42,17 @@ class StockMovementController extends Controller
 
     public function storeIn(Request $request)
     {
-        $this->normalizeDecimalInputs($request, ['quantity']);
+        $this->normalizeDecimalInputs($request, [
+            'out_length',
+            'out_width',
+            'piece_count',
+        ]);
 
         $request->validate([
             'product_id'       => 'required|exists:products,id',
-            'quantity'         => 'required|numeric|min:0',
+            'out_length'       => 'required|numeric|min:0.01',
+            'out_width'        => 'required|numeric|min:0.01',
+            'piece_count'      => 'required|numeric|min:0.01',
             'bon_number'       => 'nullable|string|max:255',
             'date_entre_stock' => 'required|date',
             'image_bon_entree' => 'nullable|image|max:4048',
@@ -55,7 +61,10 @@ class StockMovementController extends Controller
 
         $product = Product::findOrFail($request->product_id);
         $before  = $product->quantity;
-        $quantity = (float) $request->quantity;
+        $outLength = (float) $request->out_length;
+        $outWidth = (float) $request->out_width;
+        $pieceCount = (float) $request->piece_count;
+        $quantity = $this->calculateStockQuantity($outLength, $outWidth, $pieceCount);
 
         $product->quantity += $quantity;
         $product->save();
@@ -73,6 +82,9 @@ class StockMovementController extends Controller
             'image_bon_entree' => $imagePath,
             'date_entre_stock' => $request->date_entre_stock,
             'quantity'         => $quantity,
+            'out_length'       => $outLength,
+            'out_width'        => $outWidth,
+            'piece_count'      => $pieceCount,
             'stock_before'     => $before,
             'stock_after'      => $product->quantity,
             'reason'           => $request->reason,
@@ -85,15 +97,20 @@ class StockMovementController extends Controller
     public function storeOut(Request $request)
     {
         $this->normalizeDecimalInputs($request, [
-            'quantity',
+            'out_length',
+            'out_width',
+            'piece_count',
             'price_total',
             'price_paid',
         ]);
 
         $request->validate([
             'product_id'      => 'required|exists:products,id',
-            'quantity'        => 'required|numeric|min:0',
-            'bon_number'      => 'nullable|string|max:255',
+            'out_length'      => 'required|numeric|min:0.01',
+            'out_width'       => 'required|numeric|min:0.01',
+            'piece_count'     => 'required|numeric|min:0.01',
+            'delivery_note_number' => 'nullable|string|max:255',
+            'order_note_number' => 'nullable|string|max:255',
             'block_number'    => 'nullable|string|max:255',
             'customer_name'   => 'nullable|string|max:255',
             'date_sortee_stock' => 'required|date',
@@ -113,11 +130,14 @@ class StockMovementController extends Controller
         }
 
         $product = Product::findOrFail($request->product_id);
-        $quantity = (float) $request->quantity;
+        $outLength = (float) $request->out_length;
+        $outWidth = (float) $request->out_width;
+        $pieceCount = (float) $request->piece_count;
+        $quantity = $this->calculateStockQuantity($outLength, $outWidth, $pieceCount);
 
         if ($quantity > $product->quantity) {
             return back()
-                ->withErrors(['quantity' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
+                ->withErrors(['piece_count' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
                 ->withInput();
         }
 
@@ -135,7 +155,8 @@ class StockMovementController extends Controller
             'product_id'      => $product->id,
             'user_id'         => auth()->id(),
             'type'            => 'OUT',
-            'bon_number'      => $request->bon_number,
+            'delivery_note_number' => $request->delivery_note_number,
+            'order_note_number' => $request->order_note_number,
             'block_number'    => $request->block_number,
             'customer_name'   => $request->customer_name,
             'image_bon_sortie' => $imagePath,
@@ -144,6 +165,9 @@ class StockMovementController extends Controller
             'price_paid'      => $pricePaid,
             'price_rest'      => $this->calculatePriceRest($priceTotal, $pricePaid),
             'quantity'        => $quantity,
+            'out_length'      => $outLength,
+            'out_width'       => $outWidth,
+            'piece_count'     => $pieceCount,
             'stock_before'    => $before,
             'stock_after'     => $product->quantity,
             'reason'          => $request->reason,
@@ -167,12 +191,17 @@ class StockMovementController extends Controller
 
         $this->normalizeDecimalInputs($request, [
             'quantity',
+            'out_length',
+            'out_width',
+            'piece_count',
             'price_total',
             'price_paid',
         ]);
 
-        $request->validate([
+        $rules = [
             'bon_number'        => 'nullable|string|max:255',
+            'delivery_note_number' => 'nullable|string|max:255',
+            'order_note_number' => 'nullable|string|max:255',
             'block_number'      => 'nullable|string|max:255',
             'customer_name'     => 'nullable|string|max:255',
             'date_entre_stock'  => 'nullable|date',
@@ -182,10 +211,30 @@ class StockMovementController extends Controller
             'quantity'          => 'required|numeric|min:0',
             'reason'            => 'nullable|string|max:255',
             'image_bon'         => 'nullable|image|max:4048',
-        ]);
+        ];
+
+        if (in_array($stockMovement->type, ['IN', 'OUT'], true)) {
+            unset($rules['quantity']);
+            $rules['out_length'] = 'required|numeric|min:0.01';
+            $rules['out_width'] = 'required|numeric|min:0.01';
+            $rules['piece_count'] = 'required|numeric|min:0.01';
+        }
+
+        $request->validate($rules);
 
         $product = $stockMovement->product;
+        $outLength = null;
+        $outWidth = null;
+        $pieceCount = null;
         $quantity = (float) $request->quantity;
+
+        if (in_array($stockMovement->type, ['IN', 'OUT'], true)) {
+            $outLength = (float) $request->out_length;
+            $outWidth = (float) $request->out_width;
+            $pieceCount = (float) $request->piece_count;
+            $quantity = $this->calculateStockQuantity($outLength, $outWidth, $pieceCount);
+        }
+
         $diff    = $quantity - $stockMovement->quantity;
 
         $priceTotal = $request->filled('price_total') ? (float) $request->price_total : null;
@@ -199,7 +248,7 @@ class StockMovementController extends Controller
 
         if ($stockMovement->type === 'OUT' && $diff > $product->quantity) {
             return back()
-                ->withErrors(['quantity' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
+                ->withErrors(['piece_count' => __('app.quantity_exceeds', ['stock' => $product->quantity])])
                 ->withInput();
         }
 
@@ -229,7 +278,6 @@ class StockMovementController extends Controller
         );
 
         $movementData = [
-            'bon_number'  => $request->bon_number,
             'quantity'    => $quantity,
             'reason'      => $request->reason,
             'stock_after' => $newStockAfter,
@@ -237,16 +285,25 @@ class StockMovementController extends Controller
         ];
 
         if ($stockMovement->type === 'IN') {
+            $movementData['bon_number'] = $request->bon_number;
             $movementData['date_entre_stock'] = $request->date_entre_stock;
+            $movementData['out_length'] = $outLength;
+            $movementData['out_width'] = $outWidth;
+            $movementData['piece_count'] = $pieceCount;
         }
 
         if ($stockMovement->type === 'OUT') {
+            $movementData['delivery_note_number'] = $request->delivery_note_number;
+            $movementData['order_note_number'] = $request->order_note_number;
             $movementData['block_number'] = $request->block_number;
             $movementData['customer_name'] = $request->customer_name;
             $movementData['date_sortee_stock'] = $request->date_sortee_stock;
             $movementData['price_total'] = $priceTotal;
             $movementData['price_paid'] = $pricePaid;
             $movementData['price_rest'] = $this->calculatePriceRest($priceTotal, $pricePaid);
+            $movementData['out_length'] = $outLength;
+            $movementData['out_width'] = $outWidth;
+            $movementData['piece_count'] = $pieceCount;
         }
 
         $stockMovement->update($movementData);
@@ -371,5 +428,10 @@ class StockMovementController extends Controller
         }
 
         return ($priceTotal ?? 0) - ($pricePaid ?? 0);
+    }
+
+    private function calculateStockQuantity(float $length, float $width, float $pieceCount): float
+    {
+        return round($length * $width * $pieceCount, 2);
     }
 }

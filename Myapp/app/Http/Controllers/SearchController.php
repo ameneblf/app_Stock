@@ -31,6 +31,8 @@ class SearchController extends Controller
                     ->orWhereHas('movements', function ($movement) use ($query) {
                         $movement->where('block_number', 'LIKE', "%{$query}%")
                             ->orWhere('bon_number', 'LIKE', "%{$query}%")
+                            ->orWhere('delivery_note_number', 'LIKE', "%{$query}%")
+                            ->orWhere('order_note_number', 'LIKE', "%{$query}%")
                             ->orWhere('customer_name', 'LIKE', "%{$query}%")
                             ->orWhere('reason', 'LIKE', "%{$query}%");
                     });
@@ -48,7 +50,8 @@ class SearchController extends Controller
             ->where('type', 'OUT')
             ->where(function ($builder) use ($query) {
                 $builder->where('block_number', 'LIKE', "%{$query}%")
-                    ->orWhere('bon_number', 'LIKE', "%{$query}%")
+                    ->orWhere('delivery_note_number', 'LIKE', "%{$query}%")
+                    ->orWhere('order_note_number', 'LIKE', "%{$query}%")
                     ->orWhere('customer_name', 'LIKE', "%{$query}%")
                     ->orWhere('reason', 'LIKE', "%{$query}%")
                     ->orWhereHas('product', function ($product) use ($query) {
@@ -61,7 +64,7 @@ class SearchController extends Controller
             ->limit(5)->get()
             ->map(fn($m) => [
                 'type'  => $m->price_rest > 0 ? 'debt' : 'stock',
-                'label' => ($m->product->name ?? __('app.product')) . ' · ' . ($m->bon_number ?? $m->block_number ?? '#'.$m->id),
+                'label' => ($m->product->name ?? __('app.product')) . ' · ' . ($m->delivery_note_number ?? $m->block_number ?? '#'.$m->id),
                 'sub'   => collect([
                     $m->block_number ? __('app.block_number') . ': ' . $m->block_number : null,
                     $m->customer_name ? __('app.customer') . ': ' . $m->customer_name : null,

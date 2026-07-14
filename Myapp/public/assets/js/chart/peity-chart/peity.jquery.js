@@ -102,7 +102,7 @@
   peity.register(
     'pie',
     {
-      fill: ['#24695c', '#ba895d', '#222222'],
+      fill: ['#6B4F3A', '#D4C9B8', '#222222'],
       radius: 8
     },
     function(opts) {
@@ -242,10 +242,10 @@
     "line",
     {
       delimiter: ",",
-      fill: "#24695c",
+      fill: "#6B4F3A",
       height: 16,
       min: 0,
-      stroke: "#ba895d",
+      stroke: "#D4C9B8",
       strokeWidth: 1,
       width: 32
     },

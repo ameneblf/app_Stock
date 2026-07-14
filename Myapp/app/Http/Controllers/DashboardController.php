@@ -17,6 +17,9 @@ class DashboardController extends Controller
         $stockOutTotalPrice = StockMovement::where('type', 'OUT')->sum('price_total');
         $stockOutPaidPrice  = StockMovement::where('type', 'OUT')->sum('price_paid');
         $stockOutRestPrice  = StockMovement::where('type', 'OUT')->sum('price_rest');
+        $stockOutTotalPriceShort = $this->compactAmount($stockOutTotalPrice);
+        $stockOutPaidPriceShort  = $this->compactAmount($stockOutPaidPrice);
+        $stockOutRestPriceShort  = $this->compactAmount($stockOutRestPrice);
 
         $recentMovements = StockMovement::with(['product', 'user'])
             ->latest()
@@ -49,10 +52,37 @@ class DashboardController extends Controller
             'stockOutTotalPrice',
             'stockOutPaidPrice',
             'stockOutRestPrice',
+            'stockOutTotalPriceShort',
+            'stockOutPaidPriceShort',
+            'stockOutRestPriceShort',
             'recentMovements',
             'chartLabels',
             'chartIn',
             'chartOut'
         ));
+    }
+
+    private function compactAmount(float|int $value): string
+    {
+        $abs = abs((float) $value);
+
+        if ($abs >= 1000000) {
+            return $this->formatCompactNumber($value / 1000000) . 'M';
+        }
+
+        if ($abs >= 1000) {
+            return $this->formatCompactNumber($value / 1000) . 'K';
+        }
+
+        return number_format((float) $value, 2, ',', ' ');
+    }
+
+    private function formatCompactNumber(float $value): string
+    {
+        $formatted = abs($value) >= 100
+            ? number_format($value, 0, ',', ' ')
+            : number_format($value, 1, ',', ' ');
+
+        return rtrim(rtrim($formatted, '0'), ',');
     }
 }

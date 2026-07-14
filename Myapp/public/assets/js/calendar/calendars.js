@@ -50,9 +50,9 @@ function hexToRGBA(hex) {
     calendar.id = String(id);
     calendar.name = 'My Calendar';
     calendar.color = '#ffffff';
-    calendar.bgColor = '#24695c';
-    calendar.dragBgColor = '#24695c';
-    calendar.borderColor = '#24695c';
+    calendar.bgColor = '#6B4F3A';
+    calendar.dragBgColor = '#6B4F3A';
+    calendar.borderColor = '#6B4F3A';
     addCalendar(calendar);
 
     calendar = new CalendarInfo();
@@ -60,9 +60,9 @@ function hexToRGBA(hex) {
     calendar.id = String(id);
     calendar.name = 'Company';
     calendar.color = '#ffffff';
-    calendar.bgColor = '#ba895d';
-    calendar.dragBgColor = '#ba895d';
-    calendar.borderColor = '#ba895d';
+    calendar.bgColor = '#D4C9B8';
+    calendar.dragBgColor = '#D4C9B8';
+    calendar.borderColor = '#D4C9B8';
     addCalendar(calendar);
 
     calendar = new CalendarInfo();
@@ -90,9 +90,9 @@ function hexToRGBA(hex) {
     calendar.id = String(id);
     calendar.name = 'Travel';
     calendar.color = '#ffffff';
-    calendar.bgColor = '#1b4c43';
-    calendar.dragBgColor = '#1b4c43';
-    calendar.borderColor = '#1b4c43';
+    calendar.bgColor = '#6B4F3A';
+    calendar.dragBgColor = '#6B4F3A';
+    calendar.borderColor = '#6B4F3A';
     addCalendar(calendar);
 
     calendar = new CalendarInfo();

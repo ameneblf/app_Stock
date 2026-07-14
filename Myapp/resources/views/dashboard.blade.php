@@ -4,6 +4,90 @@
 
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/chartist.css') }}">
+<style>
+    .dashboard-stat-grid > [class*="col-"] {
+        display: flex;
+    }
+
+    .dashboard-stat-grid .card {
+        width: 100%;
+    }
+
+    .dashboard-stat-card {
+        min-height: 104px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 20px 28px;
+    }
+
+    .dashboard-stat-card .static-top-widget {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .dashboard-stat-card .align-self-center {
+        width: 42px;
+        min-width: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dashboard-stat-card .align-self-center svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .dashboard-stat-card .media-body {
+        min-width: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dashboard-stat-label {
+        display: block;
+        max-width: 190px;
+        font-size: 14px;
+        line-height: 1.25;
+        font-weight: 700;
+        white-space: normal;
+    }
+
+    .dashboard-stat-value {
+        display: block;
+        margin-top: 4px;
+        font-size: 28px;
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .dashboard-stat-card .icon-bg {
+        opacity: .18;
+        transform: scale(.92);
+    }
+
+    .dashboard-stat-card .mad-currency-bg {
+        font-size: 62px;
+        line-height: 1;
+        opacity: .14;
+    }
+
+    @media (max-width: 575.98px) {
+        .dashboard-stat-card {
+            min-height: 104px;
+            padding: 18px 22px;
+        }
+
+        .dashboard-stat-value {
+            font-size: 25px;
+        }
+    }
+</style>
 @endpush
 
 @section('content')
@@ -20,15 +104,15 @@
     </div>
 
     {{-- Stats Cards --}}
-    <div class="row">
-        <div class="col-sm-6 col-xl-3 col-lg-6">
+    <div class="row dashboard-stat-grid">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-primary b-r-4 card-body">
+                <div class="bg-primary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><i data-feather="box"></i></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.total_products') }}</span>
-                            <h4 class="mb-0 counter num-ltr">{{ $totalProducts }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.total_products') }}</span>
+                            <h4 class="mb-0 counter num-ltr dashboard-stat-value">{{ $totalProducts }}</h4>
                             <i class="icon-bg" data-feather="box"></i>
                         </div>
                     </div>
@@ -36,14 +120,14 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-xl-3 col-lg-6">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-secondary b-r-4 card-body">
+                <div class="bg-secondary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><i data-feather="tag"></i></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.total_categories') }}</span>
-                            <h4 class="mb-0 counter num-ltr">{{ $totalCategories }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.total_categories') }}</span>
+                            <h4 class="mb-0 counter num-ltr dashboard-stat-value">{{ $totalCategories }}</h4>
                             <i class="icon-bg" data-feather="tag"></i>
                         </div>
                     </div>
@@ -51,29 +135,14 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-xl-3 col-lg-6">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-primary b-r-4 card-body">
-                    <div class="media static-top-widget">
-                        <div class="align-self-center text-center"><i data-feather="layers"></i></div>
-                        <div class="media-body">
-                            <span class="m-0">{{ __('app.total_quantity') }}</span>
-                            <h4 class="mb-0 counter num-ltr">{{ $totalQuantity }}</h4>
-                            <i class="icon-bg" data-feather="layers"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-sm-6 col-xl-3 col-lg-6">
-            <div class="card o-hidden border-0">
-                <div class="bg-secondary b-r-4 card-body">
+                <div class="bg-secondary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><i data-feather="alert-triangle"></i></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.low_stock') }}</span>
-                            <h4 class="mb-0 counter num-ltr">{{ $lowStock }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.low_stock') }}</span>
+                            <h4 class="mb-0 counter num-ltr dashboard-stat-value">{{ $lowStock }}</h4>
                             <i class="icon-bg" data-feather="alert-triangle"></i>
                         </div>
                     </div>
@@ -83,15 +152,17 @@
     </div>
 
     {{-- Stock Out Finance Widgets --}}
-    <div class="row">
-        <div class="col-md-4">
+    <div class="row dashboard-stat-grid">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-primary b-r-4 card-body">
+                <div class="bg-primary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><span class="mad-currency-icon">DH</span></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.stock_out_total_price') }}</span>
-                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutTotalPrice, 2, ',', ' ') }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.stock_out_total_price') }}</span>
+                            <h4 class="mb-0 num-ltr dashboard-stat-value" title="{{ number_format($stockOutTotalPrice, 2, ',', ' ') }}">
+                                {{ $stockOutTotalPriceShort }}
+                            </h4>
                             <span class="icon-bg mad-currency-bg">DH</span>
                         </div>
                     </div>
@@ -99,14 +170,16 @@
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-secondary b-r-4 card-body">
+                <div class="bg-secondary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><i data-feather="credit-card"></i></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.stock_out_paid_price') }}</span>
-                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutPaidPrice, 2, ',', ' ') }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.stock_out_paid_price') }}</span>
+                            <h4 class="mb-0 num-ltr dashboard-stat-value" title="{{ number_format($stockOutPaidPrice, 2, ',', ' ') }}">
+                                {{ $stockOutPaidPriceShort }}
+                            </h4>
                             <i class="icon-bg" data-feather="credit-card"></i>
                         </div>
                     </div>
@@ -114,14 +187,16 @@
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-4 col-sm-6">
             <div class="card o-hidden border-0">
-                <div class="bg-primary b-r-4 card-body">
+                <div class="bg-primary b-r-4 card-body dashboard-stat-card">
                     <div class="media static-top-widget">
                         <div class="align-self-center text-center"><i data-feather="clock"></i></div>
                         <div class="media-body">
-                            <span class="m-0">{{ __('app.stock_out_rest_price') }}</span>
-                            <h4 class="mb-0 num-ltr">{{ number_format($stockOutRestPrice, 2, ',', ' ') }}</h4>
+                            <span class="m-0 dashboard-stat-label">{{ __('app.stock_out_rest_price') }}</span>
+                            <h4 class="mb-0 num-ltr dashboard-stat-value" title="{{ number_format($stockOutRestPrice, 2, ',', ' ') }}">
+                                {{ $stockOutRestPriceShort }}
+                            </h4>
                             <i class="icon-bg" data-feather="clock"></i>
                         </div>
                     </div>

@@ -20,6 +20,11 @@ class CategorySeeder extends Seeder
                 'description' => 'Produits polis et finis.',
                 'status'      => '1',
             ],
+            [
+                'name'        => 'CARREAUX',
+                'description' => 'Produits en carreaux.',
+                'status'      => '1',
+            ],
         ];
 
         foreach ($categories as $category) {

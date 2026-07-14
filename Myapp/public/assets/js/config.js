@@ -1,5 +1,5 @@
-var primary = localStorage.getItem("primary") || '#24695c';
-var secondary = localStorage.getItem("secondary") || '#ba895d';
+var primary = localStorage.getItem("primary") || '#6B4F3A';
+var secondary = localStorage.getItem("secondary") || '#D4C9B8';
 
 window.vihoAdminConfig = {
 	// Theme Primary Color

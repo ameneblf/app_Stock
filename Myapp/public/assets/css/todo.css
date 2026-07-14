@@ -24,9 +24,9 @@
       font-size: 20px;
       vertical-align: -5px; }
       .todo .action-box.large .icon .icon-trash {
-        color: #24695c; }
+        color: #6B4F3A; }
       .todo .action-box.large .icon .icon-check {
-        color: #24695c; }
+        color: #6B4F3A; }
 
 .todo .todo-list-wrapper {
   width: 100%;
@@ -48,12 +48,12 @@
       .todo .todo-list-wrapper .mark-all-tasks .mark-all-btn#mark-all-finished {
         color: #d22d3d; }
       .todo .todo-list-wrapper .mark-all-tasks .mark-all-btn#mark-all-incomplete {
-        color: #1b4c43; }
+        color: #6B4F3A; }
         .todo .todo-list-wrapper .mark-all-tasks .mark-all-btn#mark-all-incomplete .action-box {
-          border: 2px solid #1b4c43;
+          border: 2px solid #6B4F3A;
           border-radius: 4px; }
           .todo .todo-list-wrapper .mark-all-tasks .mark-all-btn#mark-all-incomplete .action-box .icon {
-            color: #1b4c43; }
+            color: #6B4F3A; }
       .todo .todo-list-wrapper .mark-all-tasks .mark-all-btn.move-up {
         -webkit-transform: translateY(-30px);
                 transform: translateY(-30px);
@@ -78,11 +78,11 @@
       opacity: 0;
       display: none; }
     .todo .todo-list-wrapper .todo-list-footer .add-task-btn:hover {
-      background: #24695c; }
+      background: #6B4F3A; }
       .todo .todo-list-wrapper .todo-list-footer .add-task-btn:hover .icon {
         color: #e6edef; }
     .todo .todo-list-wrapper .todo-list-footer .add-task-btn .icon {
-      color: #24695c;
+      color: #6B4F3A;
       font-size: 20px; }
     .todo .todo-list-wrapper .todo-list-footer .new-task-wrapper {
       -webkit-transition: all 300ms ease;
@@ -168,18 +168,18 @@
           -webkit-transition: all 0.3s ease;
           transition: all 0.3s ease; }
       .todo .todo-list-wrapper #todo-list li.completed .task-container .complete-btn {
-        border: 1px solid #1b4c43;
+        border: 1px solid #6B4F3A;
         border-radius: 4px; }
         .todo .todo-list-wrapper #todo-list li.completed .task-container .complete-btn .icon {
           font-weight: bold; }
         .todo .todo-list-wrapper #todo-list li.completed .task-container .complete-btn:hover {
           background: #fff;
-          border: 1px solid #1b4c43; }
+          border: 1px solid #6B4F3A; }
           .todo .todo-list-wrapper #todo-list li.completed .task-container .complete-btn:hover .icon {
             color: #fff; }
       .todo .todo-list-wrapper #todo-list li.completed .task-container .task-label {
         text-decoration: line-through;
-        color: #24695c; }
+        color: #6B4F3A; }
       .todo .todo-list-wrapper #todo-list li.new .task-container {
         -webkit-animation: taskHighlighter 2000ms linear 1;
                 animation: taskHighlighter 2000ms linear 1; }
@@ -193,8 +193,8 @@
   right: 10px;
   width: 300px;
   display: inline-block;
-  background: #1b4c43;
-  border: 1px solid #1b4c43;
+  background: #6B4F3A;
+  border: 1px solid #6B4F3A;
   color: #fff;
   padding: 20px;
   opacity: 0.9;
@@ -204,8 +204,8 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease; }
   .todo .notification-popup.success {
-    background: #1b4c43;
-    border: 1px solid #1b4c43; }
+    background: #6B4F3A;
+    border: 1px solid #6B4F3A; }
   .todo .notification-popup p {
     margin-top: 0;
     margin-bottom: 0; }
