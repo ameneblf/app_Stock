@@ -432,6 +432,6 @@ class StockMovementController extends Controller
 
     private function calculateStockQuantity(float $length, float $width, float $pieceCount): float
     {
-        return round($length * $width * $pieceCount, 2);
+        return round(($length / 100) * ($width / 100) * $pieceCount, 2);
     }
 }

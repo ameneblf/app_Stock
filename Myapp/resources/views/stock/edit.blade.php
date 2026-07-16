@@ -86,10 +86,10 @@
                         @if(in_array($stockMovement->type, ['IN', 'OUT'], true))
                             @php
                                 $hasSavedDimensions = $stockMovement->out_length && $stockMovement->out_width;
-                                $defaultLength = $hasSavedDimensions ? $stockMovement->out_length : 1;
-                                $defaultWidth = $hasSavedDimensions ? $stockMovement->out_width : 1;
+                                $defaultLength = $hasSavedDimensions ? $stockMovement->out_length : 100;
+                                $defaultWidth = $hasSavedDimensions ? $stockMovement->out_width : 100;
                                 $defaultPieces = $hasSavedDimensions
-                                    ? ($stockMovement->piece_count ?? round(((float) $stockMovement->quantity) / ((float) $defaultLength * (float) $defaultWidth), 2))
+                                    ? ($stockMovement->piece_count ?? round(((float) $stockMovement->quantity) / (((float) $defaultLength / 100) * ((float) $defaultWidth / 100)), 2))
                                     : $stockMovement->quantity;
                             @endphp
 
@@ -340,7 +340,7 @@
         const length = parseDecimal(document.querySelector('[name="out_length"]').value);
         const width = parseDecimal(document.querySelector('[name="out_width"]').value);
         const pieces = parseDecimal(document.querySelector('[name="piece_count"]').value);
-        document.getElementById('final-quantity-preview').value = (length * width * pieces).toFixed(2);
+        document.getElementById('final-quantity-preview').value = ((length / 100) * (width / 100) * pieces).toFixed(2);
     }
 
     document.querySelectorAll('.price-input').forEach((input) => {

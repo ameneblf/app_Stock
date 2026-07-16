@@ -63,7 +63,18 @@
     }
 
     /* ── Table ── */
-    .dt-ext table { width: 100% !important; }
+    .dt-ext {
+        overflow-x: auto;
+    }
+    .dt-ext table {
+        width: 100% !important;
+    }
+    #table-in {
+        min-width: 1280px;
+    }
+    #table-out {
+        min-width: 1900px;
+    }
     .dt-ext th,
     .dt-ext td {
         vertical-align: middle;
@@ -79,11 +90,6 @@
         border-bottom: 2px solid #e6edef !important;
         background: #fff;
     }
-    .dt-ext .dataTables_scrollBody {
-        border-bottom: 1px solid #e6edef;
-        overflow-x: auto !important;
-    }
-
     .history-export-actions {
         display: flex;
         flex-wrap: wrap;
@@ -205,7 +211,7 @@
                                                 <span class="num-ltr">{{ $movement->quantity }}</span>
                                                 @if($movement->out_length && $movement->out_width && $movement->piece_count)
                                                     <small class="d-block text-muted num-ltr">
-                                                        {{ $movement->out_length }} × {{ $movement->out_width }} × {{ $movement->piece_count }}
+                                                        ({{ $movement->out_length }} / 100) × ({{ $movement->out_width }} / 100) × {{ $movement->piece_count }}
                                                     </small>
                                                 @endif
                                             </td>
@@ -331,7 +337,7 @@
                                                 <span class="num-ltr">{{ $movement->quantity }}</span>
                                                 @if($movement->out_length && $movement->out_width && $movement->piece_count)
                                                     <small class="d-block text-muted num-ltr">
-                                                        {{ $movement->out_length }} × {{ $movement->out_width }} × {{ $movement->piece_count }}
+                                                        ({{ $movement->out_length }} / 100) × ({{ $movement->out_width }} / 100) × {{ $movement->piece_count }}
                                                     </small>
                                                 @endif
                                             </td>
@@ -521,7 +527,6 @@ $(document).ready(function () {
              "<'row'<'col-sm-12'tr>>" +
              "<'row'<'col-sm-5'i><'col-sm-7'p>>",
         buttons: makeButtons('Stock_OUT', '{{ __('app.stock_out') }}'),
-        scrollX: true,
         autoWidth: false,
         pageLength: 15,
         lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
@@ -534,9 +539,6 @@ $(document).ready(function () {
         ],
         drawCallback: drawCallback
     });
-    setTimeout(function () {
-        dtOut.columns.adjust();
-    }, 0);
 
     // فلاتر OUT
     $('#filter-out-product').on('change', function () {
@@ -565,7 +567,6 @@ $(document).ready(function () {
                  "<'row'<'col-sm-12'tr>>" +
                  "<'row'<'col-sm-5'i><'col-sm-7'p>>",
             buttons: makeButtons('Stock_IN', '{{ __('app.stock_in') }}'),
-            scrollX: true,
             autoWidth: false,
             pageLength: 15,
             lengthMenu: [[10, 15, 25, 50, -1], [10, 15, 25, 50, '{{ __('app.view_all') }}']],
@@ -578,8 +579,6 @@ $(document).ready(function () {
             ],
             drawCallback: drawCallback
         });
-
-        dtIn.columns.adjust();
 
         // فلاتر IN
         $('#filter-in-product').on('change', function () {
@@ -596,11 +595,6 @@ $(document).ready(function () {
             $('#filter-in-date-from, #filter-in-date-to').val('');
             dtIn.search('').columns().search('').draw();
         });
-    });
-
-    $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
-        dtOut.columns.adjust();
-        if (dtIn) dtIn.columns.adjust();
     });
 
 });

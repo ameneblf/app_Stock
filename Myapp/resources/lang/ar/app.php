@@ -134,7 +134,7 @@ return [
     'width'  => 'العرض',
     'piece_count' => 'عدد القطع',
     'final_quantity' => 'الكمية النهائية',
-    'final_quantity_hint' => 'الحساب: الطول × العرض × عدد القطع',
+    'final_quantity_hint' => 'الحساب: (الطول / 100) × (العرض / 100) × عدد القطع',
     'image_bon_entree' => 'صورة سند الإدخال',
     'image_bon_sortie' => 'صورة سند التسليم',
     'price_total'      => 'السعر الإجمالي',

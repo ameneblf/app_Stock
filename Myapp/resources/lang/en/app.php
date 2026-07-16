@@ -134,7 +134,7 @@ return [
     'width'  => 'Width',
     'piece_count' => 'Pieces',
     'final_quantity' => 'Final quantity',
-    'final_quantity_hint' => 'Calculation: Length × Width × Pieces',
+    'final_quantity_hint' => 'Calculation: (Length / 100) × (Width / 100) × Pieces',
     'image_bon_entree' => 'Bon Entrée Image',
     'image_bon_sortie' => 'Delivery note image',
     'price_total'      => 'Total price',

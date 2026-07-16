@@ -251,7 +251,7 @@
         const length = parseDecimal(document.querySelector('[name="out_length"]').value);
         const width = parseDecimal(document.querySelector('[name="out_width"]').value);
         const pieces = parseDecimal(document.querySelector('[name="piece_count"]').value);
-        document.getElementById('final-quantity-preview').value = (length * width * pieces).toFixed(2);
+        document.getElementById('final-quantity-preview').value = ((length / 100) * (width / 100) * pieces).toFixed(2);
     }
 
     function fillProductDimensions() {
