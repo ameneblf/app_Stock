@@ -68,10 +68,19 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('app.color') }}</label>
-                                @include('products.partials.color-picker', ['selectedColor' => old('color')])
-                                @error('color')
-                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                <label class="form-label">{{ __('app.texture') }}</label>
+                                <select name="texture_id"
+                                        class="form-select @error('texture_id') is-invalid @enderror">
+                                    <option value="">{{ __('app.select_texture') }}</option>
+                                    @foreach($textures as $texture)
+                                        <option value="{{ $texture->id }}"
+                                            {{ old('texture_id') == $texture->id ? 'selected' : '' }}>
+                                            {{ $texture->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('texture_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 

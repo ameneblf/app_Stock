@@ -11,8 +11,9 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::with('roles')->latest()->paginate(10);
-        return view('users.index', compact('users'));
+        $users = User::with('roles')->latest()->get();
+        $roles = Role::orderBy('name')->get();
+        return view('users.index', compact('users', 'roles'));
     }
 
     public function create()

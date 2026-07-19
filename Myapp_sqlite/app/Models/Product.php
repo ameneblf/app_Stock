@@ -11,10 +11,10 @@ class Product extends Model
 
     protected $fillable = [
         'category_id',
+        'texture_id',
         'name',
         'reference',
         'description',
-        'color',
         'quantity',
         'minimum_quantity',
         'length',
@@ -37,6 +37,11 @@ class Product extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function texture()
+    {
+        return $this->belongsTo(Texture::class);
     }
 
     public function movements()

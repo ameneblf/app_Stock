@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\Category;
+use App\Models\Texture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -12,8 +13,11 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::with('category')->latest()->paginate(10);
-        return view('products.index', compact('products'));
+        $products = Product::with(['category', 'texture'])->latest()->get();
+        $categories = Category::where('status', 1)->orderBy('name')->get();
+        $textures = Texture::where('status', 1)->orderBy('name')->get();
+
+        return view('products.index', compact('products', 'categories', 'textures'));
     }
 
     public function store(Request $request)
@@ -32,10 +36,10 @@ class ProductController extends Controller
 
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
+            'texture_id'       => 'nullable|exists:textures,id',
             'name'             => 'required|string|max:255',
             'reference'        => 'nullable|string|max:255',
             'description'      => 'nullable|string',
-            'color'            => 'nullable|string|max:255',
             'quantity'         => 'required|numeric|min:0',
             'minimum_quantity' => 'required|numeric|min:0',
             'width'            => 'nullable|numeric|min:0',
@@ -50,10 +54,10 @@ class ProductController extends Controller
 
         $data = $request->only([
             'category_id',
+            'texture_id',
             'name',
             'reference',
             'description',
-            'color',
             'quantity',
             'minimum_quantity',
             'width',
@@ -91,10 +95,10 @@ class ProductController extends Controller
 
         $request->validate([
             'category_id'      => 'required|exists:categories,id',
+            'texture_id'       => 'nullable|exists:textures,id',
             'name'             => 'required|string|max:255',
             'reference'        => 'nullable|string|max:255',
             'description'      => 'nullable|string',
-            'color'            => 'nullable|string|max:255',
             'quantity'         => 'required|numeric|min:0',
             'minimum_quantity' => 'required|numeric|min:0',
             'width'            => 'nullable|numeric|min:0',
@@ -109,10 +113,10 @@ class ProductController extends Controller
 
         $data = $request->only([
             'category_id',
+            'texture_id',
             'name',
             'reference',
             'description',
-            'color',
             'quantity',
             'minimum_quantity',
             'width',
@@ -143,12 +147,13 @@ class ProductController extends Controller
     public function create()
     {
         $categories = Category::where('status', 1)->get();
-        return view('products.create', compact('categories'));
+        $textures = Texture::where('status', 1)->orderBy('name')->get();
+        return view('products.create', compact('categories', 'textures'));
     }
 
     public function show(Product $product)
     {
-        $product->load(['category', 'images']);
+        $product->load(['category', 'texture', 'images']);
         return view('products.show', compact('product'));
     }
 
@@ -157,8 +162,9 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::where('status', 1)->get();
+        $textures = Texture::where('status', 1)->orderBy('name')->get();
         $product->load('images');
-        return view('products.edit', compact('product', 'categories'));
+        return view('products.edit', compact('product', 'categories', 'textures'));
     }
 
 

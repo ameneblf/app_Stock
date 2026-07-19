@@ -180,6 +180,7 @@
     const icons = {
         product:  'box',
         category: 'tag',
+        texture:  'grid',
         user:     'user',
         debt:     'credit-card',
         stock:    'archive',
@@ -188,6 +189,7 @@
     const labels = {
         product:  '{{ __("app.products") }}',
         category: '{{ __("app.categories") }}',
+        texture:  '{{ __("app.textures") }}',
         user:     '{{ __("app.users") }}',
         debt:     '{{ __("app.debts") }}',
         stock:    '{{ __("app.history") }}',

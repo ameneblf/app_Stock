@@ -98,6 +98,47 @@
         border-bottom: 2px solid #e6edef !important;
         background: #fff;
     }
+
+    .table-filters {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    .table-filters .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 160px;
+    }
+    .table-filters label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin: 0;
+    }
+    .table-filters select,
+    .table-filters input {
+        height: 34px;
+        font-size: 13px;
+        padding: 0 8px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+    .table-filters .btn-reset {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
 </style>
 @endpush
 
@@ -173,6 +214,47 @@
                     <h5>{{ __('app.debts_list') }}</h5>
                 </div>
                 <div class="card-body">
+                    <div class="table-filters mb-3">
+                        <div class="filter-group">
+                            <label for="filter-debt-product">{{ __('app.product') }}</label>
+                            <select id="filter-debt-product">
+                                <option value="">{{ __('app.all_products') }}</option>
+                                @foreach($products as $product)
+                                    <option value="{{ $product->name }}">{{ $product->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-debt-customer">{{ __('app.customer') }}</label>
+                            <select id="filter-debt-customer">
+                                <option value="">{{ __('app.all_customers') }}</option>
+                                @foreach($debts->pluck('customer_name')->filter()->unique()->sort() as $customerName)
+                                    <option value="{{ $customerName }}">{{ $customerName }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-debt-user">{{ __('app.user') }}</label>
+                            <select id="filter-debt-user">
+                                <option value="">{{ __('app.all_users') }}</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->name }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-debt-date-from">{{ __('app.from') }}</label>
+                            <input type="date" id="filter-debt-date-from">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-debt-date-to">{{ __('app.to') }}</label>
+                            <input type="date" id="filter-debt-date-to">
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-reset" id="reset-debts-filters">
+                            <i data-feather="x-circle"></i> {{ __('app.reset') }}
+                        </button>
+                    </div>
+
                     <div class="dt-ext table-responsive">
                         <table class="display table table-striped table-hover nowrap" id="debts-table">
                             <thead>
@@ -244,12 +326,38 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/jszip.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/buttons.html5.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/buttons.print.min.js') }}"></script>
-<script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
-<script>
+    <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.bootstrap4.min.js') }}"></script>
+    <script>
     $(document).ready(function() {
+        $.fn.dataTable.ext.search.push(function(settings, data) {
+            if (settings.nTable.id !== 'debts-table') {
+                return true;
+            }
+
+            const from = $('#filter-debt-date-from').val();
+            const to = $('#filter-debt-date-to').val();
+
+            if (!from && !to) {
+                return true;
+            }
+
+            const parts = (data[1] || '').split('/');
+            if (parts.length !== 3) {
+                return true;
+            }
+
+            const rowDate = new Date(parts[2], parts[1] - 1, parts[0]);
+            const fromDate = from ? new Date(from) : null;
+            const toDate = to ? new Date(to) : null;
+
+            return (!fromDate || rowDate >= fromDate) && (!toDate || rowDate <= toDate);
+        });
+
         const debtsTable = $('#debts-table').DataTable({
             dom: 'Bfrtip',
             buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, '{{ __('app.all') }}']],
             scrollX: true,
             autoWidth: false,
             order: [[1, 'desc']],
@@ -260,6 +368,31 @@
         setTimeout(function () {
             debtsTable.columns.adjust();
         }, 0);
+
+        const exactColumnSearch = (column, value) => {
+            debtsTable
+                .column(column)
+                .search(value ? '^' + $.fn.dataTable.util.escapeRegex(value) + '$' : '', true, false)
+                .draw();
+        };
+
+        $('#filter-debt-product').on('change', function () {
+            exactColumnSearch(2, this.value);
+        });
+        $('#filter-debt-customer').on('change', function () {
+            exactColumnSearch(3, this.value);
+        });
+        $('#filter-debt-user').on('change', function () {
+            exactColumnSearch(11, this.value);
+        });
+        $('#filter-debt-date-from, #filter-debt-date-to').on('change', function () {
+            debtsTable.draw();
+        });
+        $('#reset-debts-filters').on('click', function () {
+            $('#filter-debt-product, #filter-debt-customer, #filter-debt-user').val('');
+            $('#filter-debt-date-from, #filter-debt-date-to').val('');
+            debtsTable.search('').columns().search('').draw();
+        });
     });
 </script>
 @endpush

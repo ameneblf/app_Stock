@@ -5,6 +5,47 @@
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatable-extension.css') }}">
+<style>
+    .table-filters {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    .table-filters .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 160px;
+    }
+    .table-filters label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin: 0;
+    }
+    .table-filters select {
+        height: 34px;
+        font-size: 13px;
+        padding: 0 8px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+    .table-filters .btn-reset {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+</style>
 @endpush
 
 @section('content')
@@ -33,6 +74,28 @@
                     <h5>{{ __('app.all_users') }}</h5>
                 </div>
                 <div class="card-body">
+                    <div class="table-filters mb-3">
+                        <div class="filter-group">
+                            <label for="filter-user-role">{{ __('app.role') }}</label>
+                            <select id="filter-user-role">
+                                <option value="">{{ __('app.all_roles') }}</option>
+                                @foreach($roles as $role)
+                                    <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-user-status">{{ __('app.status') }}</label>
+                            <select id="filter-user-status">
+                                <option value="">{{ __('app.all_statuses') }}</option>
+                                <option value="{{ __('app.active') }}">{{ __('app.active') }}</option>
+                                <option value="{{ __('app.inactive') }}">{{ __('app.inactive') }}</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-reset" id="reset-users-filters">
+                            <i data-feather="x-circle"></i> {{ __('app.reset') }}
+                        </button>
+                    </div>
 
                     <div class="dt-ext table-responsive">
                         <table class="display" id="users-table">
@@ -53,7 +116,7 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td>{{ $user->roles->pluck('name')->join(', ') ?: '—' }}</td>
-                                    <td>
+                                    <td data-search="{{ $user->status == 1 ? __('app.active') : __('app.inactive') }}">
                                         @if($user->status == 1)
                                             <span class="badge badge-light-success">{{ __('app.active') }}</span>
                                         @else
@@ -106,15 +169,35 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
 
-<script>
+    <script>
     $(document).ready(function() {
-        $('#users-table').DataTable({
+        const usersTable = $('#users-table').DataTable({
             dom: 'Bfrtip',
             buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, '{{ __('app.all') }}']],
             responsive: true,
             columnDefs: [
                 { orderable: false, targets: 5 }
             ]
+        });
+
+        const exactColumnSearch = (column, value) => {
+            usersTable
+                .column(column)
+                .search(value ? '^' + $.fn.dataTable.util.escapeRegex(value) + '$' : '', true, false)
+                .draw();
+        };
+
+        $('#filter-user-role').on('change', function () {
+            exactColumnSearch(3, this.value);
+        });
+        $('#filter-user-status').on('change', function () {
+            exactColumnSearch(4, this.value);
+        });
+        $('#reset-users-filters').on('click', function () {
+            $('#filter-user-role, #filter-user-status').val('');
+            usersTable.search('').columns().search('').draw();
         });
         
     });

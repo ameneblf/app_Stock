@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\StockMovement;
+use App\Models\Texture;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -18,15 +19,17 @@ class SearchController extends Controller
             return response()->json([]);
         }
 
-        $products = Product::with('category')
+        $products = Product::with(['category', 'texture'])
             ->where(function ($builder) use ($query) {
                 $builder->where('name', 'LIKE', "%{$query}%")
                     ->orWhere('reference', 'LIKE', "%{$query}%")
-                    ->orWhere('color', 'LIKE', "%{$query}%")
                     ->orWhere('location', 'LIKE', "%{$query}%")
                     ->orWhere('description', 'LIKE', "%{$query}%")
                     ->orWhereHas('category', function ($category) use ($query) {
                         $category->where('name', 'LIKE', "%{$query}%");
+                    })
+                    ->orWhereHas('texture', function ($texture) use ($query) {
+                        $texture->where('name', 'LIKE', "%{$query}%");
                     })
                     ->orWhereHas('movements', function ($movement) use ($query) {
                         $movement->where('block_number', 'LIKE', "%{$query}%")
@@ -41,7 +44,7 @@ class SearchController extends Controller
             ->map(fn($p) => [
                 'type'  => 'product',
                 'label' => $p->name,
-                'sub'   => collect([$p->reference, $p->color, $p->location, optional($p->category)->name])->filter()->join(' · '),
+                'sub'   => collect([$p->reference, optional($p->texture)->name, $p->location, optional($p->category)->name])->filter()->join(' · '),
                 'url'   => route('products.edit', $p->id),
                 'icon'  => 'box',
             ]);
@@ -57,8 +60,10 @@ class SearchController extends Controller
                     ->orWhereHas('product', function ($product) use ($query) {
                         $product->where('name', 'LIKE', "%{$query}%")
                             ->orWhere('reference', 'LIKE', "%{$query}%")
-                            ->orWhere('color', 'LIKE', "%{$query}%")
-                            ->orWhere('location', 'LIKE', "%{$query}%");
+                            ->orWhere('location', 'LIKE', "%{$query}%")
+                            ->orWhereHas('texture', function ($texture) use ($query) {
+                                $texture->where('name', 'LIKE', "%{$query}%");
+                            });
                     });
             })
             ->limit(5)->get()
@@ -85,6 +90,16 @@ class SearchController extends Controller
                 'icon'  => 'tag',
             ]);
 
+        $textures = Texture::where('name', 'LIKE', "%{$query}%")
+            ->limit(5)->get()
+            ->map(fn($texture) => [
+                'type' => 'texture',
+                'label' => $texture->name,
+                'sub' => $texture->description ?? __('app.textures'),
+                'url' => route('textures.edit', $texture->id),
+                'icon' => 'grid',
+            ]);
+
         $users = User::where('name', 'LIKE', "%{$query}%")
             ->orWhere('email', 'LIKE', "%{$query}%")
             ->limit(5)->get()
@@ -100,6 +115,7 @@ class SearchController extends Controller
             ->merge($products)
             ->merge($stockMovements)
             ->merge($categories)
+            ->merge($textures)
             ->merge($users)
             ->values();
 

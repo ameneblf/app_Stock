@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\StockMovement;
+use App\Models\Product;
+use App\Models\User;
 
 class DebtController extends Controller
 {
@@ -20,9 +22,17 @@ class DebtController extends Controller
         $totalRestShort = $this->compactAmount($totalRest);
         $totalPaidShort = $this->compactAmount($totalPaid);
         $totalPriceShort = $this->compactAmount($totalPrice);
+        $products = Product::whereIn('id', $debts->pluck('product_id')->filter()->unique())
+            ->orderBy('name')
+            ->get();
+        $users = User::whereIn('id', $debts->pluck('user_id')->filter()->unique())
+            ->orderBy('name')
+            ->get();
 
         return view('debts.index', compact(
             'debts',
+            'products',
+            'users',
             'totalRest',
             'totalPaid',
             'totalPrice',

@@ -5,6 +5,47 @@
 @push('css')
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatables.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/datatable-extension.css') }}">
+<style>
+    .table-filters {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    .table-filters .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 160px;
+    }
+    .table-filters label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin: 0;
+    }
+    .table-filters select {
+        height: 34px;
+        font-size: 13px;
+        padding: 0 8px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+    .table-filters .btn-reset {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+</style>
 @endpush
 
 @section('content')
@@ -33,6 +74,19 @@
                     <h5>{{ __('app.all_categories') }}</h5>
                 </div>
                 <div class="card-body">
+                    <div class="table-filters mb-3">
+                        <div class="filter-group">
+                            <label for="filter-category-status">{{ __('app.status') }}</label>
+                            <select id="filter-category-status">
+                                <option value="">{{ __('app.all_statuses') }}</option>
+                                <option value="{{ __('app.active') }}">{{ __('app.active') }}</option>
+                                <option value="{{ __('app.inactive') }}">{{ __('app.inactive') }}</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-reset" id="reset-categories-filters">
+                            <i data-feather="x-circle"></i> {{ __('app.reset') }}
+                        </button>
+                    </div>
 
                     <div class="dt-ext table-responsive">
                         <table class="display" id="categories-table">
@@ -51,7 +105,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $category->name }}</td>
                                     <td>{{ $category->description ?? '—' }}</td>
-                                    <td>
+                                    <td data-search="{{ $category->status == 1 ? __('app.active') : __('app.inactive') }}">
                                         @if($category->status == 1)
                                             <span class="badge badge-light-success">{{ __('app.active') }}</span>
                                         @else
@@ -111,15 +165,30 @@
 <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.responsive.min.js') }}"></script>
 <script src="{{ asset('assets/js/datatable/datatable-extension/responsive.bootstrap4.min.js') }}"></script>
 <script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
-<script>
+    <script>
     $(document).ready(function() {
-        $('#categories-table').DataTable({
+        const categoriesTable = $('#categories-table').DataTable({
             dom: 'Bfrtip',
             buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, '{{ __('app.all') }}']],
             responsive: true,
             columnDefs: [
                 { orderable: false, targets: 4 }
             ]
+        });
+
+        $('#filter-category-status').on('change', function () {
+            const value = this.value;
+            categoriesTable
+                .column(3)
+                .search(value ? '^' + $.fn.dataTable.util.escapeRegex(value) + '$' : '', true, false)
+                .draw();
+        });
+
+        $('#reset-categories-filters').on('click', function () {
+            $('#filter-category-status').val('');
+            categoriesTable.search('').columns().search('').draw();
         });
     });
 

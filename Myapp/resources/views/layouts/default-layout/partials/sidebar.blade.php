@@ -29,6 +29,14 @@
                         </a>
                     </li>
 
+                    {{-- Textures --}}
+                    <li class="dropdown">
+                        <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['textures.index','textures.create','textures.edit']) ? 'active' : '' }}"
+                           href="{{ route('textures.index') }}">
+                            <i data-feather="grid"></i><span>{{ __('app.textures') }}</span>
+                        </a>
+                    </li>
+
                     {{-- Products --}}
                     <li class="dropdown">
                         <a class="nav-link menu-title {{ in_array(Route::currentRouteName(), ['products.index','products.create','products.edit']) ? 'active' : '' }}"

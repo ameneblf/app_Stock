@@ -66,8 +66,8 @@
                             <strong>{{ $product->category->name ?? '—' }}</strong>
                         </div>
                         <div>
-                            <span>{{ __('app.color') }}</span>
-                            <strong>@include('products.partials.color-pill', ['color' => $product->color])</strong>
+                            <span>{{ __('app.texture') }}</span>
+                            <strong>{{ $product->texture->name ?? '—' }}</strong>
                         </div>
                         <div>
                             <span>{{ __('app.quantity') }}</span>
