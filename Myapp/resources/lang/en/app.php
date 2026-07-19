@@ -11,6 +11,7 @@ return [
     'categories'       => 'Type',
     'textures'         => 'Textures',
     'products'         => 'Products',
+    'catalog'          => 'Catalog',
     'stock_management' => 'Stock Management',
     'stock_in'         => 'Stock In',
     'stock_out'        => 'Stock Out',
@@ -21,6 +22,13 @@ return [
     'roles'            => 'Roles',
     'profile'          => 'Profile',
     'logout'           => 'Log out',
+    'section_main'     => 'Main',
+    'section_main_hint' => 'Overview',
+    'section_catalog'  => 'Catalog',
+    'section_catalog_hint' => 'Products and references',
+    'section_operations' => 'Operations',
+    'section_operations_hint' => 'Stock and receivables',
+    'section_admin_hint' => 'Access and users',
 
     // Dashboard widgets
     'total_products'   => 'Total Products',

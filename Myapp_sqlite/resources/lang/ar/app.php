@@ -11,6 +11,7 @@ return [
     'categories'       => 'النوع',
     'textures'         => 'الملمس',
     'products'         => 'المنتجات',
+    'catalog'          => 'الكتالوج',
     'stock_management' => 'إدارة المخزون',
     'stock_in'         => 'إدخال المخزون',
     'stock_out'        => 'إخراج المخزون',
@@ -21,6 +22,13 @@ return [
     'roles'            => 'الأدوار',
     'profile'          => 'الملف الشخصي',
     'logout'           => 'تسجيل الخروج',
+    'section_main'     => 'الرئيسي',
+    'section_main_hint' => 'نظرة عامة',
+    'section_catalog'  => 'الكتالوج',
+    'section_catalog_hint' => 'المنتجات والمراجع',
+    'section_operations' => 'العمليات',
+    'section_operations_hint' => 'المخزون والمستحقات',
+    'section_admin_hint' => 'الصلاحيات والمستخدمون',
 
     // Dashboard widgets
     'total_products'   => 'إجمالي المنتجات',
